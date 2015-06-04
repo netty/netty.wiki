@@ -49,7 +49,10 @@ To build the native transport, you need to use Linux with 64-bit kernel 2.6 or h
 
 ```bash
 # RHEL/CentOS/Fedora:
-sudo yum install autoconf automake libtool glibc-devel.i686 glibc-devel libaio-devel libgcc.i686 make tar
+sudo yum install autoconf automake libtool make tar \
+                 glibc-devel libaio-devel \
+                 libgcc.i686 glibc-devel.i686
 # Debian/Ubuntu:
-sudo apt-get install autoconf automake libtool make gcc-multilib libaio-dev tar
+sudo apt-get install autoconf automake libtool make tar \
+                     gcc-multilib libaio-dev
 ```
