@@ -36,10 +36,11 @@ Because the native transport is not part of the Netty core, you need to pull the
 
 Note that you must specify the proper classifier for the dependency.  `os-maven-plugin` in the `extensions` section in the `pom.xml` file will set `os.detected.classifier` property automatically.  For more information. refer to [the homepage of the `os-maven-plugin`](https://github.com/trustin/os-maven-plugin).
 
-For using the native transport in a sbt project,please add line below to you libraryDependencies
+For using the native transport in a [sbt](http://www.scala-sbt.org/) project, please add line below to your `libraryDependencies`:
 ```
 "io.netty" % "netty-transport-native-epoll" % "${project.version}" classifier "linux-x86_64"
 ```
+
 ## Building the native transport
 
 If you already have the JAR file of the native transport, you should not need to build the native transport by yourself because the JAR file already contains the necessary shared library files (e.g. `.so`, `.dll`, `.dynlib`) and they will be loaded automatically.
@@ -48,7 +49,7 @@ To build the native transport, you need to use Linux with 64-bit kernel 2.6 or h
 
 ```bash
 # RHEL/CentOS/Fedora:
-sudo yum install autoconf automake libtool glibc-devel.i686 glibc-devel libgcc.i686 make tar
+sudo yum install autoconf automake libtool glibc-devel.i686 glibc-devel libaio-devel libgcc.i686 make tar
 # Debian/Ubuntu:
-sudo apt-get install autoconf automake libtool make gcc-multilib tar
+sudo apt-get install autoconf automake libtool make gcc-multilib libaio-dev tar
 ```
