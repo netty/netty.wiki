@@ -42,6 +42,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Peregrine](http://peregrine_mapreduce.bitbucket.org/) is a map reduce framework designed for running iterative jobs across partitions of data. Peregrine is designed to be FAST for executing map reduce jobs by supporting a number of optimizations and features not present in other map reduce frameworks.
 * [Play Framework](http://www.playframework.org) is a clean alternative web application framework to J2EE stack, which focuses on developer productivity and targets RESTful architecture.
 * [PS3 Media Server](http://code.google.com/p/ps3mediaserver) is a DLNA compliant UPNP Media Server for PS3 which transcodes and streams any kind of media files.
+* [Protobuf-RPC-Pro](https://github.com/pjklauser/protobuf-rpc-pro) is a Java implementation for Google's Protocol Buffer RPC services.
 * [Pushy](http://relayrides.github.io/pushy/) is a Java library for sending APNs (iOS/OS X) push notifications.
 * [Ratpack](http://www.ratpack.io/) is a simple, capable, toolkit for creating high performance web applications.
 * [Redisson](https://github.com/mrniko/redisson) provides a distributed and scalable Java data structures (Set, SortedSet, Map, ConcurrentMap, List, Queue, Deque, Lock, AtomicLong, CountDownLatch, Publish / Subscribe, HyperLogLog) on top of Redis server.
