@@ -527,7 +527,7 @@ protected void decode(ChannelHandlerContext ctx, ByteBuf in, List<Object> out) {
         return;
     }
 
-    out.add(new UnixTime(in.readInt()));
+    out.add(new UnixTime(in.readUnsignedInt()));
 }
 ```
 
@@ -562,7 +562,7 @@ public class TimeEncoder extends ChannelHandlerAdapter {
     public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) {
         UnixTime m = (UnixTime) msg;
         ByteBuf encoded = ctx.alloc().buffer(4);
-        encoded.writeLong(m.value());
+        encoded.writeInt((int) m.value());
         ctx.write(encoded, promise); // (1)
     }
 }
@@ -580,7 +580,7 @@ To simplify even further, you can make use of [`MessageToByteEncoder`]:
 public class TimeEncoder extends MessageToByteEncoder<UnixTime> {
     @Override
     protected void encode(ChannelHandlerContext ctx, UnixTime msg, ByteBuf out) {
-        out.writeLong(msg.value());
+        out.writeInt((int) msg.value());
     }
 }
 
