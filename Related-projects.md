@@ -35,7 +35,9 @@ Make sure the list contains only open source projects documented in English and 
 * [Netty-ICAP Codec](https://github.com/jmimo/netty-icap) is a high performance full RFC3507 compliant ICAP codec implementation. This protocol is mostly used in proxy environments in order to offload work to external servers.
 * [Netty-Livereload](https://github.com/alexvictoor/netty-livereload) is the [Livereload](http://livereload.com/) protocol implementation on Netty WebSocket implementation.
 * [Netty-SocketIO](https://github.com/mrniko/netty-socketio) is a Socket.IO server written on top of Netty
-* [Netty-ZMTP](https://github.com/spotify/netty-zmtp) is a collection of Netty channel handlers that aims to implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
+* [Netty-ZMTP](https://github.com/spotify/netty-zmtp) is a collection of Netty channel handlers that aims to 
+implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
+* [SocketIO4j](https://github.com/servicefabric/socketio) Ultra Fast Socket.IO server based on Netty.
 * [Nifty](https://github.com/facebook/nifty) is a Netty-based Thrift transport implementation.
 * [NIOSMTP](https://github.com/normanmaurer/niosmtp) is an asynchronous SMTP client implementation.
 * [OpenTSDB](http://opentsdb.net) is a distributed, scalable, Time Series Database written on top of HBase to store, index, and serve the metrics collected from computer systems.
@@ -48,7 +50,6 @@ Make sure the list contains only open source projects documented in English and 
 * [Redisson](https://github.com/mrniko/redisson) provides a distributed and scalable Java data structures (Set, SortedSet, Map, ConcurrentMap, List, Queue, Deque, Lock, AtomicLong, CountDownLatch, Publish / Subscribe, HyperLogLog) on top of Redis server.
 * [RESTExpress](https://github.com/RestExpress/RestExpress) is a lightweight, fast, micro-framework for building stand-alone REST services in Java. It supports JSON and XML serialization automagically as well as ISO 8601 date formats.
 * [RHQ collectd decoder](https://github.com/rhq-project/netty-collectd) decodes collectd UDP datagrams.
-* [SocketIO4j](https://github.com/socketIo4Netty) is a Socket.IO server based on Netty.
 * [Spigot](http://www.spigotmc.org/) is a high performance Minecraft server based on CraftBukkit designed to provide the highest possible performance and reliability. It uses Netty for its custom network stack.
 * [Spinach](https://github.com/mp911de/spinach) is a scalable thread-safe [Disque](https://github.com/antirez/disque) client providing both synchronous and asynchronous connections.
 * [Teiid](http://www.jboss.org/teiid) is a data virtualization system that allows applications to use data from multiple, heterogenous data stores.
