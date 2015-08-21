@@ -39,6 +39,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Netty-ZMTP](https://github.com/spotify/netty-zmtp) is a collection of Netty channel handlers that aims to 
 implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Service Fabric Socket-IO](https://github.com/servicefabric/socketio) Ultra Fast Socket.IO server based on Netty.
+* [Service Fabric Cluster](https://github.com/servicefabric/servicefabric) Service Fabric Cluster provides a fault-tolerant decentralized cluster membership service using gossip protocols and an automatic failure detector.
 * [Nifty](https://github.com/facebook/nifty) is a Netty-based Thrift transport implementation.
 * [NIOSMTP](https://github.com/normanmaurer/niosmtp) is an asynchronous SMTP client implementation.
 * [OpenTSDB](http://opentsdb.net) is a distributed, scalable, Time Series Database written on top of HBase to store, index, and serve the metrics collected from computer systems.
