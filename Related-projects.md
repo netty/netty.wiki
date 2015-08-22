@@ -8,7 +8,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Async HTTP Client](https://github.com/AsyncHttpClient/async-http-client) is a simple-to-use library that allows you to execute HTTP requests and process the HTTP responses asynchronously.
 * [BungeeCord](http://www.spigotmc.org/threads/392/) is the de facto proxy solution for combining multiple Minecraft servers into a cloud / hub system.
 * [Couchbase](http://www.couchbase.com) is a distributed NoSQL document-oriented database that is optimized for interactive applications.
-* [Cluster Service Fabric](https://github.com/servicefabric/servicefabric) Service Fabric Cluster provides a fault-tolerant decentralized peer-to-peer based cluster membership service with no single point of failure or single point of bottleneck. It does this using gossip protocols and an automatic failure detector. 
+* [Cluster - Service Fabric I/O](https://github.com/servicefabric/servicefabric) Service Fabric Cluster provides a fault-tolerant decentralized peer-to-peer based cluster membership service with no single point of failure or single point of bottleneck. It does this using gossip protocols and an automatic failure detector. 
 * [Elastic Search](http://www.elasticsearch.org) is a distributed RESTful search engine built on top of Lucene.
 * [Eucalyptus](http://open.eucalyptus.com) is a software infrastructure for implementing on-premise cloud computing using an organization's own IT infrastructure, without modification, special-purpose hardware or reconfiguration.
 * [Finagle](http://twitter.github.io/finagle/) is an extensible RPC system for the JVM, used to construct high-concurrency servers.
@@ -38,7 +38,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Netty-SocketIO](https://github.com/mrniko/netty-socketio) is a Socket.IO server written on top of Netty
 * [Netty-ZMTP](https://github.com/spotify/netty-zmtp) is a collection of Netty channel handlers that aims to 
 implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
-* [Service Fabric Socket-IO](https://github.com/servicefabric/socketio) Ultra Fast Socket.IO server based on Netty.
+* [Socket-IO - Service Fabric I/O](https://github.com/servicefabric/socketio) Ultra Fast Socket.IO server based on Netty.
 * [Nifty](https://github.com/facebook/nifty) is a Netty-based Thrift transport implementation.
 * [NIOSMTP](https://github.com/normanmaurer/niosmtp) is an asynchronous SMTP client implementation.
 * [OpenTSDB](http://opentsdb.net) is a distributed, scalable, Time Series Database written on top of HBase to store, index, and serve the metrics collected from computer systems.
