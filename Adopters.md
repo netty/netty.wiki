@@ -61,7 +61,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Kakao Talk](http://www.kakao.com/talk)
   * A mobile messenger over 100 million people use.  They built their Android push server with Netty.
 * [LiquidLabs LogScape](http://www.liquidlabs.com/)
-  * A high performance log visualization tool that scales to thousands of machines; suitable for grid, cloud or SOA applications
+  * A high performance log visualization tool that scales to thousands of machines; suitable for grid, cloud or 
+SOA applications
 * [Maginatics](https://maginatics.com/)
   * Delivers software-only storage platform natively designed for software-defined data centers and the cloud providers.
   * [A tweet by @diwakergupta](https://twitter.com/diwakergupta/status/491338718834196480)
@@ -77,6 +78,9 @@ This page lists the organizations who adopted Netty in their projects or product
   * [A tweet by @justinshort](https://twitter.com/justinshort/status/491438156877529088)
 * [Outbrain](http://www.outbrain.com/)
   * [OB1K](http://de.slideshare.net/eranharel/ob1k-new-better-faster-devops-friendly-java-container-by-outbrain)
+* [Playtech](http://playtech.com/)
+  * uses netty as the communication layer as part of an API-Gateway for all gaming clients and specifically [Socket.io](https://github.com/servicefabric/socketio) for HTML5/mobile clients. 
+  * uses netty for micro-services provisioning and communication and cluster management. 
 * [Pivotal](http://gopivotal.com)
   * [Project Reactor](https://github.com/reactor/reactor) -  a foundation for reactive fastdata applications on the JVM
 * [Red Hat](http://www.redhat.com)
