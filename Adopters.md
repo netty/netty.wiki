@@ -80,7 +80,7 @@ SOA applications
   * [OB1K](http://de.slideshare.net/eranharel/ob1k-new-better-faster-devops-friendly-java-container-by-outbrain)
 * [Playtech](http://playtech.com/)
   * uses netty as the communication layer as part of an API-Gateway for all gaming clients and specifically [Socket.io](https://github.com/servicefabric/socketio) for HTML5/mobile clients. 
-  * uses netty for micro-services provisioning and communication and cluster management. 
+  * uses netty for micro-services provisioning, communication and cluster management. 
 * [Pivotal](http://gopivotal.com)
   * [Project Reactor](https://github.com/reactor/reactor) -  a foundation for reactive fastdata applications on the JVM
 * [Red Hat](http://www.redhat.com)
