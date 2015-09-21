@@ -467,8 +467,9 @@ ch.write(b);
 // From EventLoop Thread
 ch.write(c);
 
-// The order a, b, and c will be written to the underlying transport is not well defined. If order is important,
-// and this threading interaction occurs, it is the user's responsibility to enforce ordering.
+// The order a, b, and c will be written to the underlying transport is not well
+// defined. If order is important, and this threading interaction occurs, it is
+// the user's responsibility to enforce ordering.
 ```
 
 ### No more `ExecutionHandler` - it's in the core.
