@@ -273,7 +273,7 @@ BoringSSL is a fork of OpenSSL created by Google. It is part of [Chromium](https
 
 The instructions in this section are for *nix. For platform-specific instructions for building netty-tcnative, see the [section above](#how-to-build).
 
-Since BoringSSL is not guaranteed to be API/ABI compatible, we statically link against BoringSSL. To use dynamic linking would open the door to issues that might be difficult to debug.
+Since BoringSSL is not guaranteed to be API/ABI compatible, we statically link against BoringSSL. To use dynamic linking would open the door to compatibility issues that might be difficult to debug.
 
 ### How to build BoringSSL
 
