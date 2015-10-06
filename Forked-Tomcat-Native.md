@@ -53,7 +53,7 @@ osx-x86_64 | Mac distribution
 linux-x86_64 | Used for non-Fedora derivatives of Linux
 linux-x86_64-fedora | Used for Fedora derivatives
 
-If you have other native dependencies in your build which rely on the `os-maven-plugin`-generated classifier, you can use the `antrun` plugin to configure the version for Linux.
+Using `classifierWithLikes` will configure the `os-maven-plugin` to alter the generated `os.detected.classifier` property. If your build contains other dependencies that rely on `os.detected.classifier`, you can manually create the netty-tcnative classifier with the `antrun` plugin:
 
 ```xml
 <project>
