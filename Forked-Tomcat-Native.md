@@ -303,7 +303,7 @@ You can verify that the library has been statically linked by running:
 ```bash
 ldd target/native-lib-only/META-INF/native/<os type>/libnetty-tcnative.so
 ```
-Just make sure that libcrypto, libdecript, and libel are not listed in the dependencies.
+Just make sure that libcrypto, libdecrypt, and libssl are not listed in the dependencies.
 
 ## Creating a new fork
 
