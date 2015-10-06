@@ -6,19 +6,24 @@
 
 To minimize the maintenance burden, we create a dedicated branch for each stable upstream release and apply our own changes on top of it, while keeping the number of maintained branches to minimum.
 
-## How to use
+## How to download
 
 In your application's `pom.xml`, add the `os-maven-plugin` extension and `netty-tcnative` dependency:
 
 ```xml
 <project>
+  <properties>
+    <!-- Configure the os-maven-plugin extension to expand the classifier on -->
+    <!-- Fedora-"like" systems. -->
+     <os.detection.classifierWithLikes>fedora</os.detection.classifierWithLikes>
+  </properties>
   ...
   <dependencies>
     ...
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative</artifactId>
-      <version>1.1.30.Fork1</version>
+      <version>1.1.33.Fork9</version>
       <classifier>${os.detected.classifier}</classifier>
     </dependency>
     ...
@@ -38,6 +43,68 @@ In your application's `pom.xml`, add the `os-maven-plugin` extension and `netty-
   ...
 </project>
 ```
+
+Netty-tcnative uses classifiers when deploying to [Maven Central](http://repo1.maven.org/maven2/io/netty/netty-tcnative/) to provide distributions for the various platforms. On Linux it should be noted that OpenSSL uses a different soname for Fedora derivatives than other Linux releases. Starting with version `1.1.33.Fork7`, we work around this limitation by deploying two separate versions for Linux (see the table below).
+
+Classifier | Description
+---------------- | -----------
+windows-x86_64 | Windows distribution
+osx-x86_64 | Mac distribution
+linux-x86_64 | Used for non-Fedora derivatives of Linux
+linux-x86_64-fedora | Used for Fedora derivatives
+
+If you have other native dependencies in your build which rely on the `os-maven-plugin`-generated classifier, you can use the `antrun` plugin to configure the version for Linux.
+
+```xml
+<project>
+  <dependencies>
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-tcnative</artifactId>
+      <version>1.1.33.Fork9</version>
+      <classifier>${tcnative.classifier}</classifier>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <extensions>
+      <!-- Use os-maven-plugin to initialize the "os.detected" properties -->
+      <extension>
+        <groupId>kr.motd.maven</groupId>
+        <artifactId>os-maven-plugin</artifactId>
+        <version>1.4.0.Final</version>
+      </extension>
+    </extensions>
+    <plugins>
+      <!-- Use Ant to configure the appropriate "tcnative.classifier" property -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>initialize</phase>
+            <configuration>
+              <exportAntProperties>true</exportAntProperties>
+              <target>
+                <condition property="tcnative.classifier"
+                           value="${os.detected.classifier}-fedora"
+                           else="${os.detected.classifier}">
+                  <isset property="os.detected.release.fedora"/>
+                </condition>
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+```
+
+## How to use
 
 To use the OpenSSL-based `SSLEngine` implementation, use `io.netty.handler.ssl.SslContext` class:
 
@@ -81,7 +148,7 @@ Note that the shared library is dynamically linked against Apache Portable Runti
 
 ## How to build
 
-You don't usually need to build `netty-tcnative` by yourself because we officially ship the JARs with the native libraries for Linux x86_64, Mac OS X x86_64, and Windows x86_64.  If you are looking for a SNAPSHOT build, browse [our CI server](http://clinker.netty.io/jenkins/view/TCNative/).
+You don't usually need to build `netty-tcnative` by yourself because we officially ship the JARs with the native libraries for `Linux x86_64`, `Mac OS X x86_64`, and `Windows x86_64`.  If you are looking for a SNAPSHOT build, browse [our CI server](http://clinker.netty.io/jenkins/view/TCNative/).
 
 If you are on a platform we don't ship the JARs with the native libraries, such as Windows x86_32, follow the instructions in this section.
 
@@ -101,70 +168,11 @@ Build the package and install it into your local Maven repository:
 ```bash
 git clone https://github.com/netty/netty-tcnative.git
 cd netty-tcnative
-# To build a specific version: (e.g. netty-tcnative-1.1.30.Fork2)
+# To build a specific version: (e.g. netty-tcnative-1.1.33.Fork9)
 git checkout netty-tcnative-[version]
-# To build a snapshot: (e.g. 1.1.30)
+# To build a snapshot: (e.g. 1.1.33)
 git checkout [branch]
 mvn clean install
-```
-
-#### Version 'libssl.so.10' not found (required by libnetty-tcnative.so)
-
-If you are on Debian or its derived distributions such as Ubuntu, you might see an error message as follows when trying to use the OpenSSL provider:
-
-```
-java.lang.UnsatisfiedLinkError: /tmp/libnetty-tcnative8018331010701115954.so: /usr/lib/x86_64-linux-gnu/libssl.so.10: version `libssl.so.10' not found (required by /tmp/libnetty-tcnative8018331010701115954.so)
-        at java.lang.ClassLoader$NativeLibrary.load(Native Method)
-        at java.lang.ClassLoader.loadLibrary1(ClassLoader.java:1965)
-        at java.lang.ClassLoader.loadLibrary0(ClassLoader.java:1890)
-        at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1851)
-        at java.lang.Runtime.load0(Runtime.java:795)
-        at java.lang.System.load(System.java:1062)
-        at io.netty.util.internal.NativeLibraryLoader.load(NativeLibraryLoader.java:193)
-        at io.netty.handler.ssl.OpenSsl.<clinit>(OpenSsl.java:39)
-```
-
-It is because RHEL and Debian use different [soname](http://en.wikipedia.org/wiki/Soname) for `libssl.so` and `libcrypto.so`.  The simplest workaround is to build and install netty-tcnative locally, so that `libnetty-tcnative.so` is linked for Debian.  Alternatively, you can build and install OpenSSL locally, with the following instructions:
-
-```
-$ tar xvf openssl-<version>.tar.gz
-$ cd openssl-<version>
-
-$ perl -pi -e 's/\.so\.\\\$\(SHLIB_MAJOR\)\.\\\$\(SHLIB_MINOR\)/\.so\.\\\$\(SHLIB_SONAMEVER\)/g' Configure
-$ perl -pi -e 's/\$sotmp\.\\\$\(SHLIB_MAJOR\) /\$sotmp\.\\\$\(SHLIB_SONAMEVER\) /g' Configure
-$ perl -pi -e 's/^(SHLIB_MAJOR=)/SHLIB_SONAMEVER=10\n$1/' Makefile.org
-$ perl -pi -e 's/=\$\(SHLIB_MAJOR\)\.\$\(SHLIB_MINOR\)/=\$\(SHLIB_SONAMEVER\)/g' Makefile.org
-
-$ export CFLAGS='-fPIC'
-$ ./config --openssldir=/usr/local/openssl \
-           zlib enable-camellia enable-seed enable-tlsext enable-rfc3779 enable-cms enable-md2 \
-           no-mdc2 no-gost no-srp shared
-
-$ make depend
-$ make all
-$ sudo make install
-```
-
-Note the `perl` commands that replace the soname of the shared libraries.  If all worked as expected, you should see that the shared libraries with the corrected sonames are located at `/usr/local/openssl/lib`:
-
-```
-$ ls -l /usr/local/openssl/lib
-total 7320
-drwxr-sr-x 2 root staff    4096 Jan  6 11:20 engines
-drwxr-sr-x 2 root staff    4096 Jan  6 11:01 pkgconfig
--rw-r--r-- 1 root staff 3987218 Jan  6 11:20 libcrypto.a
-lrwxrwxrwx 1 root staff      15 Jan  6 11:20 libcrypto.so -> libcrypto.so.10
--r-xr-xr-x 1 root staff 2282847 Jan  6 11:20 libcrypto.so.10
--rw-r--r-- 1 root staff  732856 Jan  6 11:20 libssl.a
-lrwxrwxrwx 1 root staff      12 Jan  6 11:20 libssl.so -> libssl.so.10
--r-xr-xr-x 1 root staff  477873 Jan  6 11:20 libssl.so.10
-```
-
-Now, export the `LD_LIBRARY_PATH` environment variable so that the dynamic linker picks the OpenSSL shared libraries:
-
-```
-export LD_LIBRARY_PATH="/usr/local/openssl/lib"
-java ... com.example.my_netty_app.Main
 ```
 
 ### Building on Mac OS X
@@ -192,9 +200,9 @@ Build the package and install it into your local Maven repository:
 ```bash
 git clone https://github.com/netty/netty-tcnative.git
 cd netty-tcnative
-# To build a specific version: (e.g. netty-tcnative-1.1.30.Fork2)
+# To build a specific version: (e.g. netty-tcnative-1.1.33.Fork9)
 git checkout netty-tcnative-[version]
-# To build a snapshot: (e.g. 1.1.30)
+# To build a snapshot: (e.g. 1.1.33)
 git checkout [branch]
 mvn clean install
 ```
@@ -253,12 +261,49 @@ Clone `netty-tcnative` and build it:
 ```bat
 git clone https://github.com/netty/netty-tcnative.git
 cd netty-tcnative
-REM To build a specific version: (e.g. netty-tcnative-1.1.30.Fork2)
+REM To build a specific version: (e.g. netty-tcnative-1.1.33.Fork9)
 git checkout netty-tcnative-[version]
-REM To build a snapshot: (e.g. 1.1.30)
+REM To build a snapshot: (e.g. 1.1.33.Fork9)
 git checkout [branch]
 mvn clean install
 ```
+## Using BoringSSL
+
+BoringSSL is a fork of OpenSSL created by Google. It is part of [Chromium](https://www.chromium.org/) and is also integrated into the Android platform. BoringSSL implements the majority of the core OpenSSL API, but it is guaranteed to be API or ABI compatible with OpenSSL.
+
+The instructions in this section are for *nix. For platform-specific instructions for building netty-tcnative, see the [section above](#how-to-build).
+
+Since BoringSSL is not guaranteed to be API/ABI compatible, we statically link against BoringSSL. To use dynamic linking would open the door to issues that might be difficult to debug.
+
+### How to build BoringSSL
+
+```bash
+git clone https://boringssl.googlesource.com/boringssl
+cd boringssl
+mkdir build
+cd build
+cmake .. -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE && make
+```
+
+### How to build netty-tcnative with BoringSSL
+
+Before building netty-tcnative, you'll need to configure the build environment to use BoringSSL:
+
+```bash
+export BORINGSSL_HOME=<path to boringssl>
+export LDFLAGS="-L$BORINGSSL_HOME/build/ssl -L$BORINGSSL_HOME/build/crypto -L$BORINGSSL_HOME/build/decrepit -ldecrepit -lssl -lcrypto"
+export CPPFLAGS="-DHAVE_OPENSSL -I$BORINGSSL_HOME/include"
+```
+
+Now you can build netty-tcnative in the standard way:
+```bash
+mvn clean install
+```
+You can verify that the library has been statically linked by running:
+```bash
+ldd target/native-lib-only/META-INF/native/<os type>/libnetty-tcnative.so
+```
+Just make sure that libcrypto, libdecript, and libel are not listed in the dependencies.
 
 ## Creating a new fork
 
