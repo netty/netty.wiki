@@ -269,7 +269,7 @@ mvn clean install
 ```
 ## Using BoringSSL
 
-BoringSSL is a fork of OpenSSL created by Google. It is part of [Chromium](https://www.chromium.org/) and is also integrated into the Android platform. BoringSSL implements the majority of the core OpenSSL API, but it is guaranteed to be API or ABI compatible with OpenSSL.
+BoringSSL is a fork of OpenSSL created by Google. It is part of [Chromium](https://www.chromium.org/) and is also integrated into the Android platform. BoringSSL implements the majority of the core OpenSSL API, but it is **not** guaranteed to be API or ABI compatible with OpenSSL.
 
 The instructions in this section are for *nix. For platform-specific instructions for building netty-tcnative, see the [section above](#how-to-build).
 
