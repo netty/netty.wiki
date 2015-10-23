@@ -4,6 +4,7 @@ TODO: Highlight recommended readings
 
 ## 2015
 
+* [Netty at Layer: Powering Client API](https://medium.com/@mubarak.seyed/netty-at-layer-powering-client-api-2a6ca3617d48) by Mubarak Seyed
 * [Netty: A Different Kind of Web(Socket) Server](https://keyholesoftware.com/2015/03/16/netty-a-different-kind-of-websocket-server/) by John Boardman
 
 ## 2014
