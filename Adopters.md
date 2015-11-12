@@ -38,6 +38,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [ESN Planet](http://www.esn.me/product/planet/)
   * A feature-rich social real-time web platform which scales horizontally and vertically
   * [Useful tools for Netty](http://pushingtheweb.com/2010/06/useful-tools-for-jboss-netty/)
+* [Exzeo](https://exzeo.com)
+  * Uses for its high performance, http based, dynamic search system
 * [Facebook](https://www.facebook.com/)
   * [Nifty](https://github.com/facebook/nifty) - Netty-based Thrift transport implementation
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
