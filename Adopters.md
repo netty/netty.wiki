@@ -19,6 +19,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Between](http://between.us/)
   * A private mobile app for couples with over 5 million users to store and share their memories, providing an exclusive communication channel just between the two
   * [Between system architecture](http://engineering.vcnc.co.kr/2013/04/between-system-architecture/) (Korean; they built their API and messaging server with Netty.)
+* [Blynk](http://www.blynk.cc/)
+  * Open Source [Blynk Server](https://github.com/blynkkk/blynk-server)
 * [Boundary](http://www.boundary.com/)
   * Monitors the continuously changing environment of distributed applications in real-time.
   * [Know a delay: Nagle's algorithm and you](http://boundary.com/blog/2012/05/02/know-a-delay-nagles-algorithm-and-you/)
