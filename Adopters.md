@@ -7,6 +7,7 @@ This page lists the organizations who adopted Netty in their projects or product
   * General purpose cluster compute framework - using Netty for shuffle data communication
 * [Apple](http://apple.com) 
   * Using Netty for various services.
+  * [Netty @ Apple: Large Scale Deployment / Connectivity](https://speakerdeck.com/normanmaurer/connectivity)
 * [ArkaSoft](http://www.arkasoft.com)
   * [Freddo/DTalk](https://code.google.com/p/freddo/)
   * [Freddo Telephony](https://github.com/chillblox/freddo-telephony/)
