@@ -67,7 +67,7 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Layer](https://layer.com/)
   * Uses Netty as the communication layer for [client API](http://blog.layer.com/introducing-layer-client-api/) (a [REST](https://developer.layer.com/docs/client/rest) and [WebSocket API](https://developer.layer.com/docs/client/websockets)) for messaging platform
 * [LeanCloud](https://leancloud.cn/)
-  * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSocket communication for clients from various platform
+  * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
 * [LiquidLabs LogScape](http://www.liquidlabs.com/)
   * A high performance log visualization tool that scales to thousands of machines; suitable for grid, cloud or 
 SOA applications
