@@ -38,6 +38,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
 * [Elasticsearch](http://elasticsearch.com/)
   * [Open Source, Distributed, RESTful Search Engine](https://github.com/elasticsearch/elasticsearch/)
+* [Epeizhen](http://epeizhen.com) 
+  * Using Netty for backbone message exchange services and proxies.
 * [ESN Planet](http://www.esn.me/product/planet/)
   * A feature-rich social real-time web platform which scales horizontally and vertically
   * [Useful tools for Netty](http://pushingtheweb.com/2010/06/useful-tools-for-jboss-netty/)
