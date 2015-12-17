@@ -138,6 +138,8 @@ SOA applications
   * [Tweet by @ddossot](https://twitter.com/ddossot/status/453536628342923264)
 * [Urban Airship](http://urbanairship.com)
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
+* [VMware](http://vmware.com)
+  * [Xenon](https://github.com/vmware/xenon)
 * [Wasted IO](http://wasted.io)
   * [Netflow](https://github.com/wasted/netflow)
 * [Yahoo](http://www.yahoo.com/)
