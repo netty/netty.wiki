@@ -62,6 +62,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Instagram](http://instagram.com)
   * Used for IG Direct
   * [A tweet by @rbanson](https://twitter.com/rbranson/status/411368634573795328)
+* [Instana](http://www.instana.com)
+  * Agent connectivity
 * [K3P0](https://github.com/kaazing/robot)
   * A network protocol testing toolkit used to certify compliance and functionality
 * [Kaazing](http://kaazing.com)
