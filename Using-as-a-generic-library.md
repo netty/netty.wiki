@@ -211,4 +211,4 @@ Netty focuses on providing the constructs required for:
   * Access to the proprietary intrinsic operations
   * Platform-dependent behaviors
 
-Java sometimes advances by adopting ideas that subsume constructs provided by Netty.  For example, JDK 8 adds [`CompletableFuture`](http://download.java.net/jdk8/docs/api/java/util/concurrent/CompletableFuture.html) which somewhat overlaps `io.netty.util.concurrent.Future`. In such a case, Netty's constructs provide a good migration path to you; We will diligently update the API with future migration in mind.
+Java sometimes advances by adopting ideas that subsume constructs provided by Netty.  For example, JDK 8 adds [`CompletableFuture`](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/CompletableFuture.html) which somewhat overlaps `io.netty.util.concurrent.Future`. In such a case, Netty's constructs provide a good migration path to you; We will diligently update the API with future migration in mind.
