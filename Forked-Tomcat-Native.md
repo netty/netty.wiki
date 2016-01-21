@@ -35,7 +35,7 @@ In your application's `pom.xml`, add the `os-maven-plugin` extension and `netty-
       <extension>
         <groupId>kr.motd.maven</groupId>
         <artifactId>os-maven-plugin</artifactId>
-        <version>1.2.3.Final</version>
+        <version>1.4.0.Final</version>
       </extension>
     </extensions>
     ...
