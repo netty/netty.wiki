@@ -232,7 +232,9 @@ Now, start the command prompt (`cmd.exe`) and load the environment variables req
 
 ```bat
 REM 32-bit Windows:
-"C:\Program Files\Microsoft Visual Studio 10.0\VC\bin\vcvars32.bat"
+"C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\vcvars32.bat"
+REM or "C:\Program Files\Microsoft Visual Studio 10.0\VC\bin\vcvars32.bat"
+
 REM 64-bit Windows:
 CALL "C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd" /Release /x64 /xp
 ```
