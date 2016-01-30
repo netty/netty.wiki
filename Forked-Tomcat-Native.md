@@ -246,6 +246,12 @@ nmake /f Makefile.win ARCH="Win32 Release" PREFIX=..\apr-1.5.2-dist buildall ins
 REM 64-bit Windows
 nmake /f Makefile.win ARCH="x64 Release" PREFIX=..\apr-1.5.2-dist buildall install
 ```
+Copy Win32-specific header files:
+
+```bat
+xcopy include\arch\win32\*.h ..\apr-1.5.2-dist\include /d
+xcopy include\arch\*.h ..\apr-1.5.2-dist /d
+```
 
 Set the required environment variables for building `netty-tcnative` on Windows:
 
