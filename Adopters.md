@@ -3,6 +3,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [1&1](http://1und1.de)
 * [Airbnb](http://www.airbnb.com/)
   * [Plog](https://github.com/airbnb/plog) - Fire-and-forget UDP logging service with custom Netty pipelines & extensive monitoring
+* [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
+  * An asynchronous messaging system, an example of Message Oriented Middleware.
 * [Apache Spark](http://spark.apache.org/)
   * General purpose cluster compute framework - using Netty for shuffle data communication
 * [Apple](http://apple.com) 
