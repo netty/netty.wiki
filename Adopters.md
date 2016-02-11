@@ -6,7 +6,7 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
   * An asynchronous messaging system, an example of Message Oriented Middleware.
 * [Apache Spark](http://spark.apache.org/)
-  * General purpose cluster compute framework - using Netty for shuffle data communication
+  * General purpose cluster compute framework - using Netty for RPC and shuffle data communication
 * [Apple](http://apple.com) 
   * Using Netty for various services.
   * [Netty @ Apple: Large Scale Deployment / Connectivity](https://speakerdeck.com/normanmaurer/connectivity)
