@@ -1,8 +1,12 @@
 <div class="alert alert-danger"><strong>Looking for a tutorial?</strong> Visit [[the documentation home|Home]]. <strong>Got a question?</strong> Ask at <a href="https://stackoverflow.com/questions/tagged/netty">StackOverflow.com</a>.<br>Please note that this guide is <strong>not</strong> a 'user guide'.  It is not intended for the 'users' who build an application using Netty but for the contributors ('dev') who want to develop Netty itself.</div>
 
+## Use 64-bit operating system
+
+You must use 64-bit operating system.
+
 ## Install the necessary build tools
 
-Your must have [Oracle JDK 7](http://java.oracle.com/) or above, [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.  If you are on Linux, you have to install the additional packages mentioned in [[Native-transports]].
+Your must have 64-bit [Oracle JDK 7](http://java.oracle.com/) or above, [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.  If you are on Linux, you have to install the additional packages mentioned in [[Native-transports]].
 
 ## Git line ending configuration
 
@@ -61,13 +65,13 @@ Allow replacing copyright if old copyright contains:
 The Netty project licenses
 ```
 
-## Set up Eclipse with M2E and Java 7
+## Set up Eclipse with M2E and Java 7/8
 
-1. Ensure to use the same-bit version with your OS. e.g. Use 64-bit Eclipse if you are on 64-bit OS.
-1. [Download os-maven-plugin](http://repo1.maven.org/maven2/kr/motd/maven/os-maven-plugin/1.2.0.Final/os-maven-plugin-1.2.0.Final.jar) and put it into `<ECLIPSE_HOME>/plugins` directory to work around the problem where m2e does not evaluate an extension specified in our `pom.xml`.  (Unlike its name, it's both a Maven plugin and an Eclipse plugin.)
+1. Ensure to use the 64-bit version of Eclipse.
+1. [Download os-maven-plugin](http://repo1.maven.org/maven2/kr/motd/maven/os-maven-plugin/1.4.1.Final/os-maven-plugin-1.4.1.Final.jar) and put it into `<ECLIPSE_INSTALLATION_DIR>/plugins` directory to work around the problem where m2e does not evaluate an extension specified in our `pom.xml`.  (Unlike its name, it's both a Maven plugin and an Eclipse plugin.)
 1. Import the project via the 'File → Import... → Existing Maven Projects' menu.
-1. Netty project Maven `pom.xml` settings dictate use of Java SE 1.6, while implicitly using Java 7 (1.7) features if present.  This may result in compilation errors in Eclipse.  There are two ways to work around this problem:
+1. Netty project Maven `pom.xml` settings dictate use of Java SE 1.6, while implicitly using Java 7/8 (1.7/1.8) features if present.  This may result in compilation errors in Eclipse.  There are two ways to work around this problem:
   1. Look in the 'Window → Preferences → Installed JRE' menu:
-    * Make sure you have Java 7 installation available under 'Installed JRE'
-    * Map this Java 7 installation onto Java 6: 'Installed JRE → Execution Environments → Java SE 1.6'
-  1. Alternatively, Java 7 JRE can be selected on per-project basis for each Netty module.
+    * Make sure you have Java 7/8 installation available under 'Installed JRE'
+    * Map this Java 7/8 installation onto Java 6: 'Installed JRE → Execution Environments → Java SE 1.6'
+  1. Alternatively, Java 7/8 JRE can be selected on per-project basis for each Netty module.
