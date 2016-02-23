@@ -11,6 +11,7 @@ To minimize the maintenance burden, we create a dedicated branch for each stable
 `netty-tcnative] is a multi-module project and builds a few artifacts that allow it to be used in a variety of environments.
 
 | ArtifactId | Description | On Maven Central |
+| ---------- | ----------- | ---------------- |
 | netty-tcnative-<os_arch> | This is the "default" artifact which is dynamically linked to both [libapr-1](https://apr.apache.org/) and [OpenSSL](https://www.openssl.org/). To use this artifact, your system must have both libapr-1 and OpenSSL installed and configured. This artifact is useful for production environments where the site administrator is free to upgrade OpenSSL without having to rebuild the application. | yes |
 | boringssl-static-<os_arch> | This artifact is statically linked against Google's [boringssl](https://boringssl.googlesource.com/), which is a fork of OpenSSL that has a reduced code footprint and additional features (such as ALPN) which at the time of this writing have not made an appearance in a stable release of linux. The static linking makes it easier to get started using tcnative on a system without having to worry about additional install steps. | yes |
 | boringssl-static | This is an uber jar that contains the statically linked libraries for all supported `boringssl-static-<os_arch>`. While this tends to be a fairly large jar, it greatly simplifies the getting started experience since an application need not be concerned with obtaining the correct jar for the platform.  | yes |
