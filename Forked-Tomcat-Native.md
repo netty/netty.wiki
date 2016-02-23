@@ -352,43 +352,6 @@ REM To build a snapshot: (e.g. 1.1.33.Fork9)
 git checkout [branch]
 mvn clean install
 ```
-## Using BoringSSL
-
-BoringSSL is a fork of OpenSSL created by Google. It is part of [Chromium](https://www.chromium.org/) and is also integrated into the Android platform. BoringSSL implements the majority of the core OpenSSL API, but it is **not** guaranteed to be API or ABI compatible with OpenSSL.
-
-The instructions in this section are for *nix. For platform-specific instructions for building netty-tcnative, see the [section above](#how-to-build).
-
-Since BoringSSL is not guaranteed to be API/ABI compatible, we statically link against BoringSSL. To use dynamic linking would open the door to compatibility issues that might be difficult to debug.
-
-### How to build BoringSSL
-
-```bash
-git clone https://boringssl.googlesource.com/boringssl
-cd boringssl
-mkdir build
-cd build
-cmake .. -DCMAKE_POSITION_INDEPENDENT_CODE=TRUE && make
-```
-
-### How to build netty-tcnative with BoringSSL
-
-Before building netty-tcnative, you'll need to configure the build environment to use BoringSSL:
-
-```bash
-export BORINGSSL_HOME=<path to boringssl>
-export LDFLAGS="-L$BORINGSSL_HOME/build/ssl -L$BORINGSSL_HOME/build/crypto -L$BORINGSSL_HOME/build/decrepit -ldecrepit -lssl -lcrypto"
-export CPPFLAGS="-DHAVE_OPENSSL -I$BORINGSSL_HOME/include"
-```
-
-Now you can build netty-tcnative in the standard way:
-```bash
-mvn clean install
-```
-You can verify that the library has been statically linked by running:
-```bash
-ldd target/native-lib-only/META-INF/native/<os type>/libnetty-tcnative.so
-```
-Just make sure that libcrypto, libdecrypt, and libssl are not listed in the dependencies.
 
 ## Creating a new fork
 
