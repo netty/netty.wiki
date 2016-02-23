@@ -13,12 +13,73 @@ To minimize the maintenance burden, we create a dedicated branch for each stable
 | ArtifactId | Description | On Maven Central |
 | ---------- | ----------- | ---------------- |
 | netty-tcnative-{os_arch} | This is the "default" artifact which is dynamically linked to both [libapr-1](https://apr.apache.org/) and [OpenSSL](https://www.openssl.org/). To use this artifact, your system must have both libapr-1 and OpenSSL installed and configured. This artifact is useful for production environments where the site administrator is free to upgrade OpenSSL without having to rebuild the application. | yes |
-| boringssl-static-{os_arch} | This artifact is statically linked against Google's [boringssl](https://boringssl.googlesource.com/), which is a fork of OpenSSL that has a reduced code footprint and additional features (such as ALPN) which at the time of this writing have not made an appearance in a stable release of linux. The static linking makes it easier to get started using tcnative on a system without having to worry about additional install steps. | yes |
-| boringssl-static | This is an uber jar that contains the statically linked libraries for all supported `boringssl-static-{os_arch}`. While this tends to be a fairly large jar, it greatly simplifies the getting started experience since an application need not be concerned with obtaining the correct jar for the platform.  | yes |
-| openssl-static-{os_arch} | This artifact is statically linked against both libapr-1 and OpenSSL, making it easier to get started using tcnative on a system without having to worry about additional install steps. | no |
-| libressl-static-{os_arch} | Coming soon. | no |
+| netty-tcnative-boringssl-static-{os_arch} | This artifact is statically linked against Google's [boringssl](https://boringssl.googlesource.com/), which is a fork of OpenSSL that has a reduced code footprint and additional features (such as ALPN) which at the time of this writing have not made an appearance in a stable release of linux. The static linking makes it easier to get started using tcnative on a system without having to worry about additional install steps. | yes |
+| netty-tcnative-boringssl-static | This is an uber jar that contains the statically linked libraries for all supported `netty-tcnative-boringssl-static-{os_arch}`. While this tends to be a fairly large jar, it greatly simplifies the getting started experience since an application need not be concerned with obtaining the correct jar for the platform.  | yes |
+| netty-tcnative-openssl-static-{os_arch} | This artifact is statically linked against both libapr-1 and OpenSSL, making it easier to get started using tcnative on a system without having to worry about additional install steps. | no |
+| netty-tcnative-libressl-static-{os_arch} | Coming soon. | no |
 
-## How to download
+## How to download netty-tcnative-boringssl "uber" jar
+
+This is the simplest dependency to use, since it doesn't require a platform-specific classifier:
+
+```xml
+<project>
+  ...
+  <dependencies>
+    ...
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-tcnative-boringssl-static</artifactId>
+      <version>1.1.33.Fork15</version>
+    </dependency>
+    ...
+  </dependencies>
+  ...
+</project>
+```
+
+## How to download netty-tcnative-boringssl-static
+
+In your application's `pom.xml`, add the `os-maven-plugin` extension and the `netty-tcnative-boringssl-static` dependency appropriate for your platform:
+
+```xml
+<project>
+  ...
+  <dependencies>
+    ...
+    <dependency>
+      <groupId>io.netty</groupId>
+      <artifactId>netty-tcnative-boringssl-static</artifactId>
+      <version>1.1.33.Fork15</version>
+      <classifier>${os.detected.classifier}</classifier>
+    </dependency>
+    ...
+  </dependencies>
+  ...
+  <build>
+    ...
+    <extensions>
+      <extension>
+        <groupId>kr.motd.maven</groupId>
+        <artifactId>os-maven-plugin</artifactId>
+        <version>1.4.0.Final</version>
+      </extension>
+    </extensions>
+    ...
+  </build>
+  ...
+</project>
+```
+
+Netty-tcnative uses classifiers when deploying to [Maven Central](http://repo1.maven.org/maven2/io/netty/netty-tcnative/) and provide distributions for the following platforms:
+
+Classifier | Description
+---------------- | -----------
+windows-x86_64 | Windows distribution
+osx-x86_64 | Mac distribution
+linux-x86_64 | Linux distribution
+
+## How to download netty-tcnative
 
 In your application's `pom.xml`, add the `os-maven-plugin` extension and `netty-tcnative` dependency:
 
@@ -35,7 +96,7 @@ In your application's `pom.xml`, add the `os-maven-plugin` extension and `netty-
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative</artifactId>
-      <version>1.1.33.Fork9</version>
+      <version>1.1.33.Fork14</version>
       <classifier>${os.detected.classifier}</classifier>
     </dependency>
     ...
@@ -145,9 +206,11 @@ public class MyChannelInitializer extends ChannelInitializer<SocketChannel> {
 }
 ```
 
-Netty will unpack the shared library provided by the `netty-tcnative-<version>-<os.detected.classifier>.jar` into a temporary directory and load it using `java.lang.System.load(String)`.
+Netty will unpack the shared library provided by the netty-tcnative-XXX artifact into a temporary directory and load it using `java.lang.System.load(String)`.
 
-Note that the shared library is dynamically linked against Apache Portable Runtime (APR) and OpenSSL.  They must be in the library load path such as system library directories, `$LD_LIBRARY_PATH`, and `%PATH%`.
+### Prerequisites for Dynamically Linked `netty-tcnative`
+
+Note that the shared library in the `netty-tcnative` artifact is dynamically linked against Apache Portable Runtime (APR) and OpenSSL.  They must be in the library load path such as system library directories, `$LD_LIBRARY_PATH`, and `%PATH%`.
 
 * If you are on Linux, you probably don't need to do anything because you can install them using your system's package manager.
 * If you are on Mac, you have to install `openssl` package using [Homebrew](http://brew.sh/).
