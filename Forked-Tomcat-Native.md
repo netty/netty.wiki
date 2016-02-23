@@ -229,14 +229,16 @@ If you are on a platform we don't ship the JARs with the native libraries, such 
 
 ### Building on Linux
 
-Install the required packages:
-
-```bash
-# RHEL/CentOS/Fedora:
-sudo yum install autoconf automake libtool glibc-devel make tar apr-devel openssl-devel
-# Debian/Ubuntu:
-sudo apt-get install autoconf automake libtool make tar libapr1-dev libssl-dev
-```
+Prerequisite | Description
+------------ | -----------
+Basic tools | autoconf, automake, libtool, glibc-devel, make, tar
+APR | apr-devel or libapr1-dev
+OpenSSL | openssl-devel or libssl-dev
+GCC | Require version >= 4.8
+[CMake](https://cmake.org/download/) | Require version >= 2.8.8
+Perl | Require version >= 5.6.1
+[Ninja](https://ninja-build.org/) | Require version >= 1.3.4
+[Go](https://golang.org/dl/) | Require version >= 1.5.1
 
 Build the package and install it into your local Maven repository:
 
@@ -260,7 +262,7 @@ xcode-select --install
 Use [Homebrew](http://brew.sh/) to install the required packages:
 
 ```bash
-brew install autoconf automake libtool openssl
+brew install autoconf automake libtool openssl perl ninja golang cmake
 ```
 
 Add the following exports to your `~/.bash_profile`, so that the compiler and linker finds OpenSSL built by Homebrew.
