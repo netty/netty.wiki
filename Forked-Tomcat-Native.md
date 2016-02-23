@@ -8,7 +8,7 @@ To minimize the maintenance burden, we create a dedicated branch for each stable
 
 ## Artifacts
 
-`netty-tcnative] is a multi-module project and builds a few artifacts that allow it to be used in a variety of environments.
+`netty-tcnative` is a multi-module project and builds a few artifacts that allow it to be used in a variety of environments.
 
 | ArtifactId | Description | On Maven Central |
 | ---------- | ----------- | ---------------- |
