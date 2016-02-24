@@ -296,7 +296,7 @@ Install the following packages:
   * During installation, select `Add CMake to the system PATH for current user`
 * [Perl](http://www.activestate.com/activeperl/downloads/thank-you?dl=http://downloads.activestate.com/ActivePerl/releases/5.22.1.2201/ActivePerl-5.22.1.2201-MSWin32-x64-299574.msi)
 * [Ninja](https://github.com/ninja-build/ninja/releases/download/v1.6.0/ninja-win.zip)
-  * Extract the executable to `C:\Workspaces\` and add C:\Workspaces to `PATH`
+  * Extract the executable to `C:\Workspaces\` and add `C:\Workspaces` to `PATH`
 * [Go](https://storage.googleapis.com/golang/go1.5.3.windows-amd64.msi)
 * [Yasm](http://www.tortall.net/projects/yasm/releases/yasm-1.3.0-win64.exe)
   * Download to `C:\Workspaces`
