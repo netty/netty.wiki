@@ -286,59 +286,42 @@ mvn clean install
 
 ### Building on Windows
 
+This section describes how to build on 64-bit Windows. Some of these steps may have to be tailored when building on 32-bit systems. 
+
 Install the following packages:
 
-* [Visual C++ 2010 Express](https://app.vssps.visualstudio.com/profile/review?download=true&family=VisualStudioCExpress&release=VisualStudio2010&type=web&slcid=0x409)
-* [Windows SDK for Windows 7](http://www.microsoft.com/en-us/download/details.aspx?id=8279)
-  * Uninstall Visual C++ 2010 Redistributable Packages (both x86 and x64) and reboot if installation fails.
-* [Visual Studio 2010 Service Pack 1](http://www.microsoft.com/en-us/download/details.aspx?id=23691)
-* [Visual C++ 2010 Service Pack 1 Compiler Update](http://www.microsoft.com/en-us/download/details.aspx?id=4422)
-* OpenSSL for Windows
-  * If you are on 32-bit Windows:
-    * [Visual C++ 2008 Redistributable Package (x86)](http://www.microsoft.com/en-us/download/details.aspx?id=29)
-    * [Win32 OpenSSL 1.0.2f](http://slproweb.com/download/Win32OpenSSL-1_0_2f.exe)
-  * If you are on 64-bit Windows:
-    * [Visual C++ 2008 Redistributable Package (x64)](http://www.microsoft.com/en-us/download/details.aspx?id=15336)
-    * [Win64 OpenSSL 1.0.2f](http://slproweb.com/download/Win64OpenSSL-1_0_2f.exe)
-  * Set the installation directory to: `C:\Workspaces\openssl-1.0.2a-dist`
-  * Choose 'Copy OpenSSL DLLs to: the OpenSSL binaries (/bin) directory'
+* [Visual C++ 2013 Express](https://www.visualstudio.com/en-us/news/vs2013-community-vs.aspx)
+* [Windows 10 SDK](https://dev.windows.com/en-us/downloads/windows-10-sdk)
+* [CMake](https://cmake.org/files/v3.4/cmake-3.4.3-win32-x86.exe)
+  * During installation, select “Add CMake to the system PATH for current user”.
+* [Perl](http://www.activestate.com/activeperl/downloads/thank-you?dl=http://downloads.activestate.com/ActivePerl/releases/5.22.1.2201/ActivePerl-5.22.1.2201-MSWin32-x64-299574.msi)
+* [Ninja](https://github.com/ninja-build/ninja/releases/download/v1.6.0/ninja-win.zip)
+  * Extract the executable to C:\Workspaces\ and add C:\Workspaces to `PATH`.
+* [Go](https://storage.googleapis.com/golang/go1.5.3.windows-amd64.msi)
+* [Yasm](http://www.tortall.net/projects/yasm/releases/yasm-1.3.0-win64.exe)
+  * Download to C:\Workspaces
+  * Set the environment variable `ASM_NASM=C:\Workspaces\yasm-1.3.0-win64.exe`.
+* [OpenSSL](http://slproweb.com/download/Win64OpenSSL-1_0_2f.exe).
+  * During installation, select "Copy OpenSSL DLLs to: The OpenSSL binaries (/bin) directory"
+  * Set the following environment variables:
+    * `OPENSSL_INCLUDE_DIR=C:\OpenSSL-Win64\include`
+    * `OPENSSL_LIB_DIR=C:\OpenSSL-Win64\lib`
 * [Apache Portable Runtime (APR) 1.5.2](http://www.us.apache.org/dist/apr/apr-1.5.2-win32-src.zip)
-  * Unzip into: `C:\Workspaces\apr-1.5.2`
+  * Extract into: `C:\Workspaces\apr-1.5.2`
+  * Run the following commands in command prompt (`cmd.exe`) from `C:\Workspaces\apr-1.5.2`:
+    * `"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86_amd64`
+    * `nmake /f Makefile.win ARCH="x64 Release" PREFIX=..\apr-1.5.2-dist buildall install`
+    * `xcopy include\arch\win32\*.h ..\apr-1.5.2-dist\include /d`
+    * `xcopy include\arch\*.h ..\apr-1.5.2-dist /d`
+  * Set the following environment variables:
+    * `APR_INCLUDE_DIR=C:\Workspaces\apr-1.5.2-dist\include`
+    * `APR_LIB_DIR=C:\Workspaces\apr-1.5.2-dist\lib`
+
 
 Now, start the command prompt (`cmd.exe`) and load the environment variables required for Visual C++:
 
 ```bat
-REM 32-bit Windows:
-"C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\vcvars32.bat"
-REM or "C:\Program Files\Microsoft Visual Studio 10.0\VC\bin\vcvars32.bat"
-
-REM 64-bit Windows:
-CALL "C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd" /Release /x64 /xp
-```
-
-Build APR:
-
-```bat
-cd "C:\Workspaces\apr-1.5.2"
-REM 32-bit Windows
-nmake /f Makefile.win ARCH="Win32 Release" PREFIX=..\apr-1.5.2-dist buildall install
-REM 64-bit Windows
-nmake /f Makefile.win ARCH="x64 Release" PREFIX=..\apr-1.5.2-dist buildall install
-```
-Copy Win32-specific header files:
-
-```bat
-xcopy include\arch\win32\*.h ..\apr-1.5.2-dist\include /d
-xcopy include\arch\*.h ..\apr-1.5.2-dist /d
-```
-
-Set the required environment variables for building `netty-tcnative` on Windows:
-
-```bat
-set APR_INCLUDE_DIR=C:\Workspaces\apr-1.5.2\include
-set APR_LIB_DIR=C:\Workspaces\apr-1.5.2-dist\lib
-set OPENSSL_INCLUDE_DIR=C:\Workspaces\openssl-1.0.2a-dist\include
-set OPENSSL_LIB_DIR=C:\Workspaces\openssl-1.0.2a-dist\lib\VC
+"C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\vcvarsall.bat" x86_amd64
 ```
 
 Clone `netty-tcnative` and build it:
