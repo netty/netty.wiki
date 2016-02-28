@@ -1,6 +1,7 @@
 Make sure the list contains only open source projects documented in English and the list is sorted alphabetically.  Remove unmaintained projects (no commit activity for last 12 months.)
 
-* [Akka](http://akka.io/) is a Scala-based platform that provides simpler scalability, fault-tolerance, concurrency, and remoting through the actor model and software transactional memory.
+* [Akka](http://akka.io/) is a Scala-based platform that provides simpler scalability, fault-tolerance, concurrency, and remoting through the actor model and software transactional 
+* [Apache Cassandra](http://cassandra.apache.org/) is a column oriented distributed database.
 * [Apache James Server](http://james.apache.org/server) is a modular e-mail server platform that integrates SMTP, POP3, IMAP, and NNTP.
 * [Apache Spark](http://spark.apache.org) is a fast and general purpose cluster compute framework, commonly used for "Big Data" applications.
 * [Apache Tajo](http://tajo.apache.org) is a distributed, fault-tolerance, low-latency, and high throughput SQL engine that provides ETL features and ad-hoc query processing on large-scale data sets. 
