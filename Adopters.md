@@ -78,6 +78,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [LiquidLabs LogScape](http://www.liquidlabs.com/)
   * A high performance log visualization tool that scales to thousands of machines; suitable for grid, cloud or 
 SOA applications
+* [Livefyre](http://www.livefyre.com/)
+  * Uses Netty in various microservices, most importantly for real-time streaming of social media and user generated content to over [a million of concurrent users](https://speakerdeck.com/jayv/scaling-to-1m-concurrent-users-on-the-jvm) for customers such as CNN, Fox News, Coca Cola, ... 
 * [Maginatics](https://maginatics.com/)
   * Delivers software-only storage platform natively designed for software-defined data centers and the cloud providers.
   * [A tweet by @diwakergupta](https://twitter.com/diwakergupta/status/491338718834196480)
