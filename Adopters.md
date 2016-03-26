@@ -29,6 +29,7 @@ This page lists the organizations who adopted Netty in their projects or product
   * [Know a delay: Nagle's algorithm and you](http://boundary.com/blog/2012/05/02/know-a-delay-nagles-algorithm-and-you/)
 * [Buoyant](https://buoyant.io)
   * [linkerd](https://linkerd.io) -- an open source RPC proxy
+  * [Beyond Round Robin: Load Balancing for Latency](https://blog.buoyant.io/2016/03/16/beyond-round-robin-load-balancing-for-latency/)
 * [Cisco](http://cisco.com)
 * [Couchbase](http://couchbase.com)
   * [Couchbase Java SDK Internals](http://blog.couchbase.com/couchbase-java-sdk-internals)
