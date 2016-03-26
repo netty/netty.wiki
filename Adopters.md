@@ -146,6 +146,8 @@ SOA applications
   * [tchannel-java](https://github.com/uber/tchannel-java) - A Java implementation of the TChannel protocol
 * [Unbounce](http://unbounce.com)
   * [Tweet by @ddossot](https://twitter.com/ddossot/status/453536628342923264)
+* [Unify](http://www.unify.com)
+  * [Circuit](http://www.circuit.com) - An enterprise WebRTC based team communication and collaboration cloud service
 * [Urban Airship](http://urbanairship.com)
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
 * [VMware](http://vmware.com)
