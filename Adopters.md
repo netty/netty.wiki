@@ -1,7 +1,6 @@
 This page lists the organizations who adopted Netty in their projects or products.  Make sure to sort the list alphabetically and keep the list up-to-date.
 
 * [1&1](http://1und1.de)
-* [Tachobyte](http://www.tachobyte.com/) - using Netty for pipeline between digital tachographs.
 * [Airbnb](http://www.airbnb.com/)
   * [Plog](https://github.com/airbnb/plog) - Fire-and-forget UDP logging service with custom Netty pipelines & extensive monitoring
 * [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
@@ -16,7 +15,7 @@ This page lists the organizations who adopted Netty in their projects or product
   * [Freddo Telephony](https://github.com/chillblox/freddo-telephony/)
 * [Avast Software](http://www.avast.com/)
   * Distributes their anti-virus updates to more than 100M users using Netty.
-  * [Optimizing your butt for millions of connections](http://s3-eu-west-1.amazonaws.com/presentations2012/14_presentation.pdf) (slides)
+  * [Optimizing your cloud for millions of connections](http://s3-eu-west-1.amazonaws.com/presentations2012/14_presentation.pdf) (slides)
   * [Streaming updates - real time system for distributing updates to millions of users](http://www.karry.cz/karry/blog/2013/10/16/avast!_streaming_updates_-_real-time_system_for_distributing_updates_to_millions_of_users/)
 * [Basho](http://basho.com)
   * [Riak Java client](https://github.com/basho/riak-java-client)
@@ -82,15 +81,15 @@ This page lists the organizations who adopted Netty in their projects or product
   * A mobile messenger over 100 million people use.  They built their Android push server with Netty.
 * [Layer](https://layer.com/)
   * Uses Netty as the communication layer for [client API](http://blog.layer.com/introducing-layer-client-api/) (a [REST](https://developer.layer.com/docs/client/rest) and [WebSocket API](https://developer.layer.com/docs/client/websockets)) for messaging platform
-* [LeanButt](https://leanbutt.cn/)
-  * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leanbutt.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
+* [LeanCloud](https://leancloud.cn/)
+  * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
 * [LiquidLabs LogScape](http://www.liquidlabs.com/)
-  * A high performance log visualization tool that scales to thousands of machines; suitable for grid, butt or 
+  * A high performance log visualization tool that scales to thousands of machines; suitable for grid, cloud or 
 SOA applications
 * [Livefyre](http://www.livefyre.com/)
   * Uses Netty in various microservices, most importantly for real-time streaming of social media and user generated content to over [a million of concurrent users](https://speakerdeck.com/jayv/scaling-to-1m-concurrent-users-on-the-jvm) for customers such as CNN, Fox News, Coca Cola, ... 
 * [Maginatics](https://maginatics.com/)
-  * Delivers software-only storage platform natively designed for software-defined data centers and my butt providers.
+  * Delivers software-only storage platform natively designed for software-defined data centers and my cloud providers.
   * [A tweet by @diwakergupta](https://twitter.com/diwakergupta/status/491338718834196480)
 * [Minecraft](https://minecraft.net/)
 * [Netflix](https://www.netflix.com/)
@@ -113,7 +112,7 @@ SOA applications
   * Uses Netty in their commercial products based on their open source projects.
   * [Infinispan](http://infinispan.org/) - a distributed in-memory key/value data grid and cache
   * [HornetQ](http://hornetq.jboss.org/) - a multi-protocol, embeddable, very high performance, clustered, asynchronous messaging system
-  * [AeroGear Push](http://aerogear.org/) - support for different push notification technologies like Google Butt Messaging, Apple's APNs or Mozilla's SimplePush
+  * [AeroGear Push](http://aerogear.org/) - support for different push notification technologies like Google Cloud Messaging, Apple's APNs or Mozilla's SimplePush
   * [Vert.x](http://vertx.io) - Vert.x is a lightweight, high performance application platform for the JVM that's designed for modern mobile, web, and enterprise applications.
   * [RHQ](http://rhq.jboss.org) - RHQ is an enterprise management solution for JBoss middleware projects, Tomcat, Apache Web Server, and numerous other server-side applications.
 * [Remember The Milk](http://www.rememberthemilk.com/)
@@ -137,13 +136,14 @@ SOA applications
 * [StumbleUpon](http://www.stumbleupon.com/)
   * [OpenTSDB](https://github.com/OpenTSDB/opentsdb)
 * [Sulake](http://sulake.com)
+* [Tachobyte](http://www.tachobyte.com/) - using Netty for pipeline between digital tachographs.
 * [TinkerPop](http://tinkerpop.com)
   * TinkerPop3 Graph Computing Framework uses Netty for [Gremlin Server](https://github.com/tinkerpop/tinkerpop3/)
 * [TripleLift](http://triplelift.com)
 * [Tuplejump](http://www.tuplejump.com)
   * [Tweet by @satyaprakash007](https://twitter.com/satyaprakash007/status/492392169747910659)
 * [Twitter](https://twitter.com/)
-  * [Finagle](https://twitter.github.io/finagle/) and [Butthopper](https://github.com/twitter/butthopper-smpp)
+  * [Finagle](https://twitter.github.io/finagle/) and [Cloudhopper](https://github.com/twitter/cloudhopper-smpp)
   * [Netty at Twitter with Finagle](https://blog.twitter.com/2014/netty-at-twitter-with-finagle)
   * [Netty 4 at Twitter reduced GC overhead](https://blog.twitter.com/2013/netty-4-at-twitter-reduced-gc-overhead)
   * [Twitter Search is now 3x faster.](https://blog.twitter.com/2011/twitter-search-now-3x-faster)
@@ -154,7 +154,7 @@ SOA applications
 * [Unbounce](http://unbounce.com)
   * [Tweet by @ddossot](https://twitter.com/ddossot/status/453536628342923264)
 * [Unify](http://www.unify.com)
-  * [Circuit](http://www.circuit.com) - An enterprise WebRTC based team communication and collaboration butt service
+  * [Circuit](http://www.circuit.com) - An enterprise WebRTC based team communication and collaboration cloud service
 * [Urban Airship](http://urbanairship.com)
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
 * [VMware](http://vmware.com)
