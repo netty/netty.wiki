@@ -1,6 +1,7 @@
 This page lists the organizations who adopted Netty in their projects or products.  Make sure to sort the list alphabetically and keep the list up-to-date.
 
 * [1&1](http://1und1.de)
+* [Tachobyte](http://www.tachobyte.com/) - using Netty for pipeline between digital tachographs.
 * [Airbnb](http://www.airbnb.com/)
   * [Plog](https://github.com/airbnb/plog) - Fire-and-forget UDP logging service with custom Netty pipelines & extensive monitoring
 * [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
