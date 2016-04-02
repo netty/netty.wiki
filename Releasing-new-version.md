@@ -53,7 +53,7 @@ Following the standard Maven release procedure should be enough.
 
 The release procedure must be performed from 64-bit [RHEL 6 or its derivatives] so that we can easily ensure the ABI compatibility of the native libraries we ship. Install the following packages as well:
 
-```bash
+```
 # yum install lsb-core autoconf automake libtool make tar \
               glibc-devel libaio-devel openssl-devel apr-devel \
               lksctp-tools
