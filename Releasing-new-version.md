@@ -51,17 +51,7 @@ Following the standard Maven release procedure should be enough.
 
 ## Netty 4 and beyond
 
-The release procedure must be performed from 64-bit [RHEL 6 or its derivatives] so that we can easily ensure the ABI compatibility of the native libraries we ship. Install the following packages as well:
-
-```
-# yum install lsb-core autoconf automake libtool make tar \
-              glibc-devel libaio-devel openssl-devel apr-devel \
-              lksctp-tools
-
-# apt-get install autoconf automake libtool make tar \
-                  libaio-dev libssl-dev libapr1-dev \
-                  lksctp-tools
-```
+The release procedure must be performed from 64-bit [RHEL 6 or its derivatives] so that we can easily ensure the ABI compatibility of the native libraries we ship. Install [[the required packages|Setting-up-development-environment#install-the-necessary-build-tools]] as well.
 
 ## [[Netty/TomcatNative|Forked-Tomcat-Native]]
 
