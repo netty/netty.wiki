@@ -51,13 +51,23 @@ Following the standard Maven release procedure should be enough.
 
 ## Netty 4 and beyond
 
-The release procedure must be performed from 64-bit [RHEL 6.6 or its derivatives] so that we can easily ensure the ABI compatibility of the native libraries we ship.
+The release procedure must be performed from 64-bit [RHEL 6 or its derivatives] so that we can easily ensure the ABI compatibility of the native libraries we ship. Install the following packages as well:
+
+```bash
+# yum install lsb-core autoconf automake libtool make tar \
+              glibc-devel libaio-devel openssl-devel apr-devel \
+              lksctp-tools
+
+# apt-get install autoconf automake libtool make tar \
+                  libaio-dev libssl-dev libapr1-dev \
+                  lksctp-tools
+```
 
 ## [[Netty/TomcatNative|Forked-Tomcat-Native]]
 
 Because we ship both Linux and Mac OS X artifacts, the release procedure is even more complicated.
 
-1. Perform a release from 64-bit [RHEL 6.6 or its derivatives] like you did for Netty 4.  However, do not close the staging repository just yet. Write down the repository name which was used for staging (like onetty-1102).
+1. Perform a release from 64-bit [RHEL 6 or its derivatives] like you did for Netty 4.  However, do not close the staging repository just yet. Write down the repository name which was used for staging (like onetty-1102).
 1. On your Mac OS X and 64-bit Windows, whose build environment is set up as documented [[here|Forked-Tomcat-Native]], run the following commands to deploy the release artifacts to the staging repository:
 
     ```
