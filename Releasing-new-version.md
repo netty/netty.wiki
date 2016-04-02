@@ -176,4 +176,4 @@ Deploy the new blog post using the `_bin/deploy.sh` script.
 
 Once the new blog post is up, make another announcement via your personal Twitter account, and retweet it using our official Twitter account.
 
-[RHEL 6.6 or its derivatives]: http://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux_derivatives
+[RHEL 6 or its derivatives]: http://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux_derivatives
