@@ -232,6 +232,7 @@ public class TimeServerHandler extends ChannelHandlerAdapter {
         final ChannelFuture f = ctx.writeAndFlush(time); // (3)
         f.addListener(new ChannelFutureListener() {
 
+            @Override
             public void operationComplete(ChannelFuture future) {
                 assert f == future;
                 ctx.close();
