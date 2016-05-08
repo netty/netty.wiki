@@ -348,7 +348,7 @@ public class TimeClientHandler extends ChannelInboundHandlerAdapter {
 }
 ```
 
-1. In TCP/IP, Netty reads the data sent from a peer into a [[`ByteBuf`]].
+1. In TCP/IP, Netty reads the data sent from a peer into a [`ByteBuf`].
 
 It looks very simple and does not look any different from the server side example. However, this handler sometimes will refuse to work raising an `IndexOutOfBoundsException`. We discuss why this happens in the next section. 
 
