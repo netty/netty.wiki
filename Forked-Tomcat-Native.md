@@ -215,7 +215,7 @@ Note that the shared library in the `netty-tcnative` artifact is dynamically lin
 * If you are on Linux, you probably don't need to do anything because you can install them using your system's package manager.
 * If you are on Mac, you have to install `openssl` package using [Homebrew](http://brew.sh/).
 * If you are on Windows, you have to:
-  * Build APR by yourself (or get the 64-bit DLL from [our CI server](http://clinker.netty.io/jenkins/job/apr-windows/lastSuccessfulBuild/artifact/dist/bin/)),
+  * Build APR by yourself,
   * Install [OpenSSL for Windows](http://slproweb.com/products/Win32OpenSSL.html), and
   * Add the directories that contain the .DLL files to `%PATH%`.
 
@@ -223,7 +223,7 @@ Note that the shared library in the `netty-tcnative` artifact is dynamically lin
 
 ## How to build
 
-You don't usually need to build `netty-tcnative` by yourself because we officially ship the JARs with the native libraries for `Linux x86_64`, `Mac OS X x86_64`, and `Windows x86_64`.  If you are looking for a SNAPSHOT build, browse [our CI server](http://clinker.netty.io/jenkins/view/TCNative/).
+You don't usually need to build `netty-tcnative` by yourself because we officially ship the JARs with the native libraries for `Linux x86_64`, `Mac OS X x86_64`, and `Windows x86_64`.  If you are looking for a SNAPSHOT build, browse [Sonatype Snapshots](https://oss.sonatype.org/content/repositories/snapshots/io/netty/).
 
 If you are on a platform we don't ship the JARs with the native libraries, such as Windows x86_32, follow the instructions in this section.
 
