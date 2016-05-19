@@ -30,7 +30,7 @@ This is the simplest dependency to use, since it doesn't require a platform-spec
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative-boringssl-static</artifactId>
-      <version>1.1.33.Fork15</version>
+      <version>1.1.33.Fork16</version>
     </dependency>
     ...
   </dependencies>
@@ -50,7 +50,7 @@ In your application's `pom.xml`, add the `os-maven-plugin` extension and the `ne
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative-boringssl-static</artifactId>
-      <version>1.1.33.Fork15</version>
+      <version>1.1.33.Fork16</version>
       <classifier>${os.detected.classifier}</classifier>
     </dependency>
     ...
@@ -96,7 +96,7 @@ In your application's `pom.xml`, add the `os-maven-plugin` extension and `netty-
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative</artifactId>
-      <version>1.1.33.Fork15</version>
+      <version>1.1.33.Fork16</version>
       <classifier>${os.detected.classifier}</classifier>
     </dependency>
     ...
@@ -134,7 +134,7 @@ Using `classifierWithLikes` will configure the `os-maven-plugin` to alter the ge
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-tcnative</artifactId>
-      <version>1.1.33.Fork15</version>
+      <version>1.1.33.Fork16</version>
       <classifier>${tcnative.classifier}</classifier>
     </dependency>
   </dependencies>
@@ -245,7 +245,7 @@ Build the package and install it into your local Maven repository:
 ```bash
 git clone https://github.com/netty/netty-tcnative.git
 cd netty-tcnative
-# To build a specific version: (e.g. netty-tcnative-1.1.33.Fork15)
+# To build a specific version: (e.g. netty-tcnative-1.1.33.Fork16)
 git checkout netty-tcnative-[version]
 # To build a snapshot: (e.g. 1.1.33)
 git checkout [branch]
@@ -277,7 +277,7 @@ Build the package and install it into your local Maven repository:
 ```bash
 git clone https://github.com/netty/netty-tcnative.git
 cd netty-tcnative
-# To build a specific version: (e.g. netty-tcnative-1.1.33.Fork15)
+# To build a specific version: (e.g. netty-tcnative-1.1.33.Fork16)
 git checkout netty-tcnative-[version]
 # To build a snapshot: (e.g. 1.1.33)
 git checkout [branch]
@@ -329,9 +329,9 @@ Clone `netty-tcnative` and build it:
 ```bat
 git clone https://github.com/netty/netty-tcnative.git
 cd netty-tcnative
-REM To build a specific version: (e.g. netty-tcnative-1.1.33.Fork15)
+REM To build a specific version: (e.g. netty-tcnative-1.1.33.Fork16)
 git checkout netty-tcnative-[version]
-REM To build a snapshot: (e.g. 1.1.33.Fork15)
+REM To build a snapshot: (e.g. 1.1.33.Fork16)
 git checkout [branch]
 mvn clean install
 ```
