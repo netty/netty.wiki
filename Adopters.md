@@ -154,6 +154,8 @@ SOA applications
   * [Twitter Search is now 3x faster.](https://blog.twitter.com/2011/twitter-search-now-3x-faster)
 * [Typesafe](http://typesafe.com)
   * [Play Framework](http://www.playframework.com) - The High Velocity Web Framework For Java and Scala
+* [Datawire](https://www.datawire.io/)
+  * [Quark](https://github.com/datawire/quark) - A specialized language for defining and implementing communication protocols and microservices in multiple languages
 * [Uber](http://uber.com)
   * [tchannel-java](https://github.com/uber/tchannel-java) - A Java implementation of the TChannel protocol
 * [Unbounce](http://unbounce.com)
