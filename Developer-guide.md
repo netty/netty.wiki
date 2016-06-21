@@ -3,7 +3,7 @@
 ### Before getting started
 
 * [[Set up your development environment.|Setting-up-development-environment]]
-* [Read and sign the contributor license agreement](https://docs.google.com/spreadsheet/viewform?formkey=dHBjc1YzdWhsZERUQnhlSklsbG1KT1E6MQ) unless your contribution is trivial such as a single line change or a typo fix.
+* Read and sign the [Individual Contributor License Agreement (icla)](http://netty.io/s/icla) or let your employer sign the [Corporate Contributor License Agreement (ccla)](http://netty.io/s/ccla) unless your contribution is trivial such as a single line change or a typo fix.
 
 ### Checklist
 
