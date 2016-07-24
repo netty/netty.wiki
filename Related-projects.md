@@ -61,7 +61,7 @@ implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Torrent4J](https://github.com/torrent4j/torrent4j) is a BitTorrent library implemented in pure Java.
 * [TomP2P](http://tomp2p.net) is an extended DHT (distributed hash table) which stores values for a location key in a sorted table.
 * [Unfiltered](http://unfiltered.databinder.net/Unfiltered.html) is a toolkit for servicing HTTP requests in Scala that provides a consistent vocabulary for handing requests on various server backends.
-* [Vert.x](http://vertx.io) is an effortless asynchronous application development for the modern web and enterprise 
+* [Vert.x](http://vertx.io) is a tool-kit for building reactive applications on the JVM.
 * [WaarpFtp](http://waarp.github.com/WaarpFtp/) is an FTP Server based on Netty
 * [Webbit](http://webbitserver.org) is an event-based WebSocket and HTTP server.
 * [Websocket-MQTT-Forwarder] (https://github.com/sylvek/websocket-mqtt-forwarder) is an event-based WebSocket to MQTT broker forwarder.
