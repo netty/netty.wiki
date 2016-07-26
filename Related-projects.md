@@ -41,6 +41,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Netty-SocketIO](https://github.com/mrniko/netty-socketio) is a Socket.IO server written on top of Netty
 * [Netty-ZMTP](https://github.com/spotify/netty-zmtp) is a collection of Netty channel handlers that aims to 
 implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
+* [Slacker](https://github.com/sunng87/slacker) Asynchronous Clojure RPC client/server library, backed by Netty.
 * [Socket-IO - Service Fabric I/O](https://github.com/servicefabric/socketio) Ultra Fast Socket.IO server based on Netty.
 * [Nifty](https://github.com/facebook/nifty) is a Netty-based Thrift transport implementation.
 * [NIOSMTP](https://github.com/normanmaurer/niosmtp) is an asynchronous SMTP client implementation.
