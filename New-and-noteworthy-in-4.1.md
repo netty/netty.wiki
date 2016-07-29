@@ -53,12 +53,6 @@ Every [`Channel`] now has a globally unique ID which is generated from:
 
 The ID of a [`Channel`] can be obtained using the `Channel.id()` method.
 
-### Even more flexible thread model
-
-A new interface called [`ChannelHandlerInvoker`] has been added to give a user much more control over which thread should call an event handler method.  Instead of specifying an [`EventExecutor`] when adding a [`ChannelHandler`] to a [`ChannelPipeline`], specify a custom [`ChannelHandlerInvoker`] implementation to take advantage of this feature.
-
-For more information about this change, please refer to [the commit 132af3a](https://github.com/netty/netty/commit/132af3a485015ff912bd567a47881814d2ce1828).
-
 ### `EmbeddedChannel` usability
 
 `readInbound()` and `readOutbound()` in [`EmbeddedChannel`] return an ad-hoc type parameter so you do not need to downcast their return values.  This will reduce the verbosity of your unit test code quite a bit.
