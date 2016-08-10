@@ -62,6 +62,7 @@ implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Torrent4J](https://github.com/torrent4j/torrent4j) is a BitTorrent library implemented in pure Java.
 * [TomP2P](http://tomp2p.net) is an extended DHT (distributed hash table) which stores values for a location key in a sorted table.
 * [Unfiltered](http://unfiltered.databinder.net/Unfiltered.html) is a toolkit for servicing HTTP requests in Scala that provides a consistent vocabulary for handing requests on various server backends.
+* [Universal Media Server](https://github.com/UniversalMediaServer/UniversalMediaServer/) is a DLNA compliant UPNP Media Server for PS3 and others renderers which transcodes and streams any kind of media files.
 * [Vert.x](http://vertx.io) is a tool-kit for building reactive applications on the JVM.
 * [WaarpFtp](http://waarp.github.com/WaarpFtp/) is an FTP Server based on Netty
 * [Webbit](http://webbitserver.org) is an event-based WebSocket and HTTP server.
