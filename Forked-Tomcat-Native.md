@@ -247,7 +247,9 @@ It is important to verify the integrity of third party dependencies when buildin
 - signify public key: RWQg/nutTVqCUVUw8OhyHt9n51IC8mdQRd1b93dOyVrwtIXmMI+dtGFe
 - (you can download hte public key at https://www.openbsd.org/libressl/signing.html)
 - download tarball, signature, and SHA256.sig at http://ftp.openbsd.org/pub/OpenBSD/LibreSSL/
-- verify using libressl.pub from https://www.openbsd.org/libressl/signing.html
+- verify using libressl.pub from https://www.openbsd.org/libressl/signing.html:
+`signify -C -x SHA256.sig  -p /path/to/libressl.pub libressl-X.Y.Z.tar.gz`
+
 
 ### openssl
 - Download tarball and SHA256 signature from https://www.openssl.org/source/
