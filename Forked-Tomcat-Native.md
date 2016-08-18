@@ -255,7 +255,7 @@ It is important to verify the integrity of third party dependencies when buildin
 
 ### boringssl
 boringssl is not currently versioned hermetically for tcnative builds: instead it just pulls
-from the `chromium-stable` branch at build time from the[upstream google git repo](https://boringssl.googlesource.com/boringssl/)
+from the `chromium-stable` branch at build time from the [upstream google git repo](https://boringssl.googlesource.com/boringssl/)
 
 ### Building on Linux
 
