@@ -227,6 +227,38 @@ You don't usually need to build `netty-tcnative` by yourself because we official
 
 If you are on a platform we don't ship the JARs with the native libraries, such as Windows x86_32, follow the instructions in this section.
 
+
+### Updating and Verifying Dependencies
+
+It is important to verify the integrity of third party dependencies when building on your own. Also, dependency updates in the build will trigger checksum failures, and the package maintainers should follow this process to ensure the integrity of the package before updating the checksum to match.
+
+### autoconf
+- download tgz and tgz.sig from http://ftp.gnu.org/gnu/autoconf/autoconf-X.Y.Z.tar.gz
+- `gpg --keyserver keys.gnupg.net --recv-keys 2527436A`
+- `gpg --verify autoconf-X.Y.Z.tar.gz.sig`
+
+### apr
+- download at https://apr.apache.org/download.cgi
+- Securely fetch the MD5 sum for apr: the apache site links to http, but modify that to https
+- Paste the sum into a file
+- Verify the sum `md5 -r apr-X.Y.Z.tar.gz | cut -d " " -f 1 | diff -u apr-X.Y.Z.tar.gz.md5 -`
+
+### libressl
+- signify public key: RWQg/nutTVqCUVUw8OhyHt9n51IC8mdQRd1b93dOyVrwtIXmMI+dtGFe
+- (you can download hte public key at https://www.openbsd.org/libressl/signing.html)
+- download tarball, signature, and SHA256.sig at http://ftp.openbsd.org/pub/OpenBSD/LibreSSL/
+- verify using the libressl.pub key included in the root of this repo:
+  `signify -C -x SHA256.sig  -p /path/to/libressl.pub libressl-X.Y.Z.tar.gz`
+```
+
+### openssl
+- Download tarball and SHA256 signature from https://www.openssl.org/source/
+- Verify the sum `sha1sum openssl-X.Y.Z.tar.gz | cut -d " " -f 1 | diff -u openssl-X.Y.Z.tar.gz.sha256 -`
+
+### boringssl
+boringssl is not currently versioned hermetically for tcnative builds: instead it just pulls
+from the `chromium-stable` branch at build time from the[upstream google git repo](https://boringssl.googlesource.com/boringssl/)
+
 ### Building on Linux
 
 Prerequisite | Description
