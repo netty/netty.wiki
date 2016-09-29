@@ -7,4 +7,4 @@ Please visit [the documentation home](http://netty.io/wiki/index.html) of [the o
 * [Adopters](http://netty.io/wiki/adopters.html)
 * [Wiki history](https://github.com/netty/netty/wiki/_history)
 
-Please note all wiki pages of this repository is automatically exported to the official web site.1
+Please note all wiki pages of this repository is automatically exported to the official web site.
