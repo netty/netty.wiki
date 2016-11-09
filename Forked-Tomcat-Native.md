@@ -294,14 +294,7 @@ xcode-select --install
 Use [Homebrew](http://brew.sh/) to install the required packages:
 
 ```bash
-brew install autoconf automake libtool openssl perl ninja golang cmake
-```
-
-Add the following exports to your `~/.bash_profile`, so that the compiler and linker finds OpenSSL built by Homebrew.
-
-```bash
-export CPPFLAGS="-I/usr/local/opt/openssl/include $CPPFLAGS"
-export LDFLAGS="-L/usr/local/opt/openssl/lib $LDFLAGS"
+brew install autoconf automake libtool openssl perl ninja golang cmake apr
 ```
 
 Build the package and install it into your local Maven repository:
