@@ -1,7 +1,7 @@
 Make sure the list contains only open source projects documented in English and the list is sorted alphabetically.  Remove unmaintained projects (no commit activity for last 12 months.)
 
 * [Akka](http://akka.io/) is a Scala-based platform that provides simpler scalability, fault-tolerance, concurrency, and remoting through the actor model and software transactional 
-* [ScaleCube](http://scalecube.io/) ScaleCube Reactive Microservices is a message-driven and asynchronous lock free framework built to scale due to it's the peer-to-peer nature. empowered by powered by scalecube-cluster gossip capabilities to answer the cross-cutting-concerns such as; service discovery, location transparency, fault-tolerance and real time failure-detection.
+* [ScaleCube](http://scalecube.io/) Reactive Microservices is a message-driven and asynchronous lock free library built to scale. empowered by scalecube-cluster gossip capabilities aiming answer distributed applications cross-cutting-concerns such as; service discovery, location transparency, fault-tolerance and real time failure-detection.
 * [Apache Cassandra](http://cassandra.apache.org/) is a column oriented distributed database.
 * [Apache James Server](http://james.apache.org/server) is a modular e-mail server platform that integrates SMTP, POP3, IMAP, and NNTP.
 * [Apache Spark](http://spark.apache.org) is a fast and general purpose cluster compute framework, commonly used for "Big Data" applications.
