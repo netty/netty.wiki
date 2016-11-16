@@ -1,6 +1,7 @@
 Make sure the list contains only open source projects documented in English and the list is sorted alphabetically.  Remove unmaintained projects (no commit activity for last 12 months.)
 
 * [Akka](http://akka.io/) is a Scala-based platform that provides simpler scalability, fault-tolerance, concurrency, and remoting through the actor model and software transactional 
+* [ScaleCube](http://scalecube.io/) ScaleCube Reactive Microservices is a message-driven and asynchronous lock free framework built to scale due to it's the peer-to-peer nature. empowered by powered by scalecube-cluster gossip capabilities to answer the cross-cutting-concerns such as; service discovery, location transparency, fault-tolerance and real time failure-detection.
 * [Apache Cassandra](http://cassandra.apache.org/) is a column oriented distributed database.
 * [Apache James Server](http://james.apache.org/server) is a modular e-mail server platform that integrates SMTP, POP3, IMAP, and NNTP.
 * [Apache Spark](http://spark.apache.org) is a fast and general purpose cluster compute framework, commonly used for "Big Data" applications.
@@ -10,8 +11,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Atomix](http://atomix.io/atomix/) is an event-driven framework for coordinating fault-tolerant distributed systems built on the Raft consensus algorithm.
 * [BungeeCord](http://www.spigotmc.org/threads/392/) is the de facto proxy solution for combining multiple Minecraft servers into a cloud / hub system.
 * [Copycat](http://atomix.io/copycat/) is a fault-tolerant state machine replication framework built on the Raft consensus algorithm.
-* [Couchbase](http://www.couchbase.com) is a distributed NoSQL document-oriented database that is optimized for interactive applications.
-* [Cluster - Service Fabric I/O](https://github.com/servicefabric/servicefabric) Service Fabric Cluster provides a fault-tolerant decentralized peer-to-peer based cluster membership service with no single point of failure or single point of bottleneck. It does this using gossip protocols and an automatic failure detector. 
+* [Couchbase](http://www.couchbase.com) is a distributed NoSQL document-oriented database that is optimized for interactive applications. 
 * [Elastic Search](http://www.elasticsearch.org) is a distributed RESTful search engine built on top of Lucene.
 * [Eucalyptus](http://open.eucalyptus.com) is a software infrastructure for implementing on-premise cloud computing using an organization's own IT infrastructure, without modification, special-purpose hardware or reconfiguration.
 * [Finagle](http://twitter.github.io/finagle/) is an extensible RPC system for the JVM, used to construct high-concurrency servers.
