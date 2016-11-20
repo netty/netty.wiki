@@ -131,6 +131,7 @@ SOA applications
 * [Sears Holdings Corporation](http://www.searsholdings.com/)
   * An integrated retailer focused on seamlessly connecting the digital and physical shopping experiences
   * [A tweet by @adyrcz](https://twitter.com/adyrcz/status/491335978230226945)
+* [Spinn3r](https://www.spinn3r.com) - all crawler UI done by netty.  About 500GB per day of HTML fetched via Netty.
 * [Spotify](https://www.spotify.com/)
   * [netty-zmtp](https://github.com/spotify/netty-zmtp) - A collection of Netty channel handlers that aims to implement ZMTP, the ZeroMQ Message Transport Protocol.
 * [Sprint](http://www.sprint.com)
