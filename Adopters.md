@@ -31,6 +31,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * [linkerd](https://linkerd.io) -- an open source RPC proxy
   * [Beyond Round Robin: Load Balancing for Latency](https://blog.buoyant.io/2016/03/16/beyond-round-robin-load-balancing-for-latency/)
 * [Cisco](http://cisco.com)
+* [Codewise](http://codewise.com) - internally and open source:
+  * [RxS3](https://github.com/codewise/RxS3) - lightweight asynchronous AmazonS3 client.
 * [Couchbase](http://couchbase.com)
   * [Couchbase Java SDK Internals](http://blog.couchbase.com/couchbase-java-sdk-internals)
 * [Databricks](http://databricks.com)
