@@ -172,3 +172,5 @@ SOA applications
 * [Yahoo](http://www.yahoo.com/)
   * [Making Storm fly with Netty](http://yahooeng.tumblr.com/post/64758709722/making-storm-fly-with-netty)
 * [Zynga](http://zynga.com)
+* Alibaba
+  * [Dubbo](https://github.com/alibaba/dubbo/wiki) - An high performance RPC framework
