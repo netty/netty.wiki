@@ -159,7 +159,7 @@ SOA applications
   * [Netty at Twitter with Finagle](https://blog.twitter.com/2014/netty-at-twitter-with-finagle)
   * [Netty 4 at Twitter reduced GC overhead](https://blog.twitter.com/2013/netty-4-at-twitter-reduced-gc-overhead)
   * [Twitter Search is now 3x faster.](https://blog.twitter.com/2011/twitter-search-now-3x-faster)
-* [Typesafe](http://typesafe.com)
+* [Lightbend](http://lightbend.com)
   * [Play Framework](http://www.playframework.com) - The High Velocity Web Framework For Java and Scala
 * [Uber](http://uber.com)
   * [tchannel-java](https://github.com/uber/tchannel-java) - A Java implementation of the TChannel protocol
