@@ -68,6 +68,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Google](https://www.google.com/)
   * [gRPC](https://github.com/grpc/grpc-java) - An HTTP/2-based remote procedure call (RPC) system.
   * [OpenBidder](https://developers.google.com/ad-exchange/rtb/open-bidder/guides/webserver) - an open source real-time bidding (RTB) framework enabling you to bid ads at real time.
+* [Graylog](https://www.graylog.org/)
+  * [Open source log management](https://github.com/Graylog2/)
 * [GLU Mobile](https://www.glu.com/)
 * [Jooby](http://jooby.org)
   * Scalable, fast and modular micro web server.
