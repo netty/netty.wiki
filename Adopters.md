@@ -47,6 +47,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Droplr](http://www.droplr.com)
   * Using Netty for their HTTP API.
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
+* [Ebay](http://www.ebay.com)
+  * [Neutrino](http://neutrinoslb.github.io) is a software load balancer(SLB) used by eBay to do L7 Switching and Load Balancing for eBay’s test infrastructure. It is build using Scala and Netty and it uses the Java Virtual Machine (JVM) as run-time environment.
 * [Elasticsearch](http://elasticsearch.com/)
   * [Open Source, Distributed, RESTful Search Engine](https://github.com/elasticsearch/elasticsearch/)
 * [Epeizhen](http://epeizhen.com) 
