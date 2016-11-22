@@ -3,6 +3,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [1&1](http://1und1.de)
 * [Airbnb](http://www.airbnb.com/)
   * [Plog](https://github.com/airbnb/plog) - Fire-and-forget UDP logging service with custom Netty pipelines & extensive monitoring
+* Alibaba
+  * [Dubbo](https://github.com/alibaba/dubbo/wiki) - An high performance RPC framework
 * [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
   * An asynchronous messaging system, an example of Message Oriented Middleware.
 * [Apache Spark](http://spark.apache.org/)
@@ -176,5 +178,3 @@ SOA applications
 * [Yahoo](http://www.yahoo.com/)
   * [Making Storm fly with Netty](http://yahooeng.tumblr.com/post/64758709722/making-storm-fly-with-netty)
 * [Zynga](http://zynga.com)
-* Alibaba
-  * [Dubbo](https://github.com/alibaba/dubbo/wiki) - An high performance RPC framework
