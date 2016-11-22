@@ -94,6 +94,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * Uses Netty as the communication layer for [client API](http://blog.layer.com/introducing-layer-client-api/) (a [REST](https://developer.layer.com/docs/client/rest) and [WebSocket API](https://developer.layer.com/docs/client/websockets)) for messaging platform
 * [LeanCloud](https://leancloud.cn/)
   * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
+* [Lightbend](http://lightbend.com)
+  * [Play Framework](http://www.playframework.com) - The High Velocity Web Framework For Java and Scala
 * [LiquidLabs LogScape](http://www.liquidlabs.com/)
   * A high performance log visualization tool that scales to thousands of machines; suitable for grid, cloud or 
 SOA applications
@@ -159,8 +161,6 @@ SOA applications
   * [Netty at Twitter with Finagle](https://blog.twitter.com/2014/netty-at-twitter-with-finagle)
   * [Netty 4 at Twitter reduced GC overhead](https://blog.twitter.com/2013/netty-4-at-twitter-reduced-gc-overhead)
   * [Twitter Search is now 3x faster.](https://blog.twitter.com/2011/twitter-search-now-3x-faster)
-* [Lightbend](http://lightbend.com)
-  * [Play Framework](http://www.playframework.com) - The High Velocity Web Framework For Java and Scala
 * [Uber](http://uber.com)
   * [tchannel-java](https://github.com/uber/tchannel-java) - A Java implementation of the TChannel protocol
 * [Unbounce](http://unbounce.com)
