@@ -33,6 +33,7 @@ This page lists the organizations who adopted Netty in their projects or product
   * [linkerd](https://linkerd.io) -- an open source RPC proxy
   * [Beyond Round Robin: Load Balancing for Latency](https://blog.buoyant.io/2016/03/16/beyond-round-robin-load-balancing-for-latency/)
 * [Cisco](http://cisco.com)
+* [Club Cooee](http://clubcooee.com) - Uses netty to simultaneously connect tens of thousands of users to a realtime virtual social 3D network with shared 3D spaces and low latence messaging services
 * [Codewise](http://codewise.com) - internally and open source:
   * [RxS3](https://github.com/codewise/RxS3) - lightweight asynchronous AmazonS3 client.
 * [Couchbase](http://couchbase.com)
