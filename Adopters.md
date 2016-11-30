@@ -149,7 +149,7 @@ SOA applications
   * Using Netty to collect huge volume of remote internal application logs.
 * [Square](http://square.com)
 * [Squarespace](http://www.squarespace.com)
-  * Using Netty to make a better Web
+  * Using Netty for various services.
 * [Shaka Technologies](http://www.shakatechnologies.com)
   * [Tweet by @ShakaTechs](https://twitter.com/ShakaTechs/status/450948036341284864)
 * [StumbleUpon](http://www.stumbleupon.com/)
