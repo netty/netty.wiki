@@ -17,7 +17,7 @@ Because the native transport is not part of the Netty core, you need to pull the
       <extension>
         <groupId>kr.motd.maven</groupId>
         <artifactId>os-maven-plugin</artifactId>
-        <version>1.2.3.Final</version>
+        <version>1.5.0.Final</version>
       </extension>
     </extensions>
     ...
