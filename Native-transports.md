@@ -34,7 +34,7 @@ Because the native transport is not part of the Netty core, you need to pull the
   </dependencies>
 ```
 
-Note that you must specify the proper classifier for the dependency.  `os-maven-plugin` in the `extensions` section in the `pom.xml` file will set `os.detected.classifier` property automatically.  For more information. refer to [the homepage of the `os-maven-plugin`](https://github.com/trustin/os-maven-plugin).
+Note that you must specify the proper classifier for the dependency.  `os-maven-plugin` in the `extensions` section in the `pom.xml` file will set `os.detected.name` and `os.detected.arch` properties automatically.  For more information. refer to [the homepage of the `os-maven-plugin`](https://github.com/trustin/os-maven-plugin).
 
 For using the native transport in a [sbt](http://www.scala-sbt.org/) project, please add line below to your `libraryDependencies`:
 ```
