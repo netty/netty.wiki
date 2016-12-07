@@ -126,6 +126,7 @@ SOA applications
   * uses netty for micro-services provisioning, communication and cluster management. 
 * [Pivotal](http://gopivotal.com)
   * [Project Reactor](https://github.com/reactor/reactor) -  a foundation for reactive fastdata applications on the JVM
+* [Ratpack](https://ratpack.io) - HTTP application framework
 * [Red Hat](http://www.redhat.com)
   * Uses Netty in their commercial products based on their open source projects.
   * [Infinispan](http://infinispan.org/) - a distributed in-memory key/value data grid and cache
