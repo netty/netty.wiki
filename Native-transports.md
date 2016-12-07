@@ -28,7 +28,7 @@ Because the native transport is not part of the Netty core, you need to pull the
       <groupId>io.netty</groupId>
       <artifactId>netty-transport-native-epoll</artifactId>
       <version>${project.version}</version>
-      <classifier>${os.detected.classifier}</classifier>
+      <classifier>${os.detected.name}-${os.detected.arch}</classifier>
     </dependency>
     ...
   </dependencies>
