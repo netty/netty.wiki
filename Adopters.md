@@ -11,6 +11,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * An asynchronous messaging system, an example of Message Oriented Middleware.
 * [Apache Spark](http://spark.apache.org/)
   * General purpose cluster compute framework - using Netty for RPC and shuffle data communication
+* [API Simulator](http://apisimulator.io/)
+  * Netty is the underlying protocol server for API simulations.
 * [Apple](http://apple.com) 
   * Using Netty for various services.
   * [Netty @ Apple: Large Scale Deployment / Connectivity](https://speakerdeck.com/normanmaurer/connectivity)
