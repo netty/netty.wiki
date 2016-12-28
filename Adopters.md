@@ -28,6 +28,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Between](http://between.us/)
   * A private mobile app for couples with over 5 million users to store and share their memories, providing an exclusive communication channel just between the two
   * [Between system architecture](http://engineering.vcnc.co.kr/2013/04/between-system-architecture/) (Korean; they built their API and messaging server with Netty.)
+* [BlueMind] (http://www.bluemind.net)
+  * Using netty for various usages:  IMAP reverse proxy server, High performance webserver, mobile synchronization server
 * [Blynk](http://www.blynk.cc/)
   * Open Source IoT Platform with mobile applications. [Blynk Server](https://github.com/blynkkk/blynk-server) supports HTTP/S API, WebSockets, own binary protocol.
 * [Boundary](http://www.boundary.com/)
