@@ -85,6 +85,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Jooby](http://jooby.org)
   * Scalable, fast and modular micro web server.
   * Uses Netty as HTTP NIO server.
+* [JUXT](https://juxt/pro)
+  * [yada][https://github.com/juxt/yada]
 * [Hazelcast](http://hazelcast.com/)
   * Used for the internal communication in [Hazelcast Simulator](https://github.com/hazelcast/hazelcast-simulator/), a stresstest and production simulation tool for Hazelcast.
 * [IBM](http://ibm.com)
