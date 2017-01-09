@@ -97,7 +97,7 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Instana](http://www.instana.com)
   * Agent connectivity
 * [JUXT](https://juxt/pro)
-  * [yada](https://github.com/juxt/yada)
+  * [yada](https://github.com/juxt/yada) - A Clojure async web library
 * [K3P0](https://github.com/kaazing/robot)
   * A network protocol testing toolkit used to certify compliance and functionality
 * [Kaazing](http://kaazing.com)
