@@ -2,6 +2,23 @@ Please make sure the newer article appears first (i.e. descending sort by public
 
 TODO: Highlight recommended readings
 
+## 2016
+
+* A serie of articles about Netty (in French) by Laurent Caillette
+
+  * [Netty (1/6)](https://groups.google.com/d/msg/techos/7OhdFbsHOjI/RZs1Ncs0EAAJ)
+
+  * [Netty (2/6) : Modèle de programmation (programming model)](https://groups.google.com/d/msg/techos/BArGTlHcgu0/VKdJdz12EAAJ)
+
+  * [Netty (3/6) : Recyclage de la mémoire (memory recycling)](https://groups.google.com/d/msg/techos/pPKiuxd3RkU/-vG78bDHEAAJ)
+
+  * [Netty (4/6) : que faire avec (what to do with it)](https://groups.google.com/d/msg/techos/BZxM5IKKXXk/iGQwqgwqEQAJ)
+
+  * [Netty (5/6) : Étude de cas ; existant (case study)](https://groups.google.com/d/msg/techos/y5p_y8fHdYA/5aHXc4BuEQAJ)
+
+  * [Netty (6/6) : Constatations ; conclusion (facts and conclusion)](https://groups.google.com/d/msg/techos/CGGil5VK4oQ/6DWDc4puEQAJ)
+
+
 ## 2015
 
 * [Netty at Layer: Powering Client API](https://medium.com/@mubarak.seyed/netty-at-layer-powering-client-api-2a6ca3617d48) by Mubarak Seyed
