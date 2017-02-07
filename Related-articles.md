@@ -8,15 +8,15 @@ TODO: Highlight recommended readings
 
   * [Netty (1/6)](https://groups.google.com/d/msg/techos/7OhdFbsHOjI/RZs1Ncs0EAAJ)
 
-  * [Netty (2/6) : Modèle de programmation (programming model)](https://groups.google.com/d/msg/techos/BArGTlHcgu0/VKdJdz12EAAJ)
+  * [Netty (2/6) : Modèle de programmation](https://groups.google.com/d/msg/techos/BArGTlHcgu0/VKdJdz12EAAJ) "Programming model"
 
-  * [Netty (3/6) : Recyclage de la mémoire (memory recycling)](https://groups.google.com/d/msg/techos/pPKiuxd3RkU/-vG78bDHEAAJ)
+  * [Netty (3/6) : Recyclage de la mémoire](https://groups.google.com/d/msg/techos/pPKiuxd3RkU/-vG78bDHEAAJ) "Memory recycling"
 
-  * [Netty (4/6) : que faire avec (what to do with it)](https://groups.google.com/d/msg/techos/BZxM5IKKXXk/iGQwqgwqEQAJ)
+  * [Netty (4/6) : Que faire avec](https://groups.google.com/d/msg/techos/BZxM5IKKXXk/iGQwqgwqEQAJ) "What to do with it"
 
-  * [Netty (5/6) : Étude de cas ; existant (case study)](https://groups.google.com/d/msg/techos/y5p_y8fHdYA/5aHXc4BuEQAJ)
+  * [Netty (5/6) : Étude de cas ; existant](https://groups.google.com/d/msg/techos/y5p_y8fHdYA/5aHXc4BuEQAJ) "Case study"
 
-  * [Netty (6/6) : Constatations ; conclusion (facts and conclusion)](https://groups.google.com/d/msg/techos/CGGil5VK4oQ/6DWDc4puEQAJ)
+  * [Netty (6/6) : Constatations ; conclusion](https://groups.google.com/d/msg/techos/CGGil5VK4oQ/6DWDc4puEQAJ) "Facts and conclusion"
 
 
 ## 2015
