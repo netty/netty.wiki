@@ -70,7 +70,9 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Facebook](https://www.facebook.com/)
   * [Nifty](https://github.com/facebook/nifty) - Netty-based Thrift transport implementation
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
-  * [Presto](http://prestodb.io) - Distributed SQL query engine for big data 
+  * [Presto](http://prestodb.io) - Distributed SQL query engine for big data
+* [Fauna](https://fauna.com/)
+  * Uses Netty for all network communications.  
 * [Firebase](http://www.firebase.com) 
   * [Using Netty for the core services](https://5f5.org/ruminations/netty-meets-openssl.html)
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/) 
