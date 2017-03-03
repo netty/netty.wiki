@@ -263,7 +263,7 @@ from the `chromium-stable` branch at build time from the [upstream google git re
 
 Prerequisite | Description
 ------------ | -----------
-Basic tools | autoconf, automake, libtool, glibc-devel, make, tar, xutils-dev
+Basic tools | autoconf, automake, libtool, glibc-devel, make, tar, [xutils-dev or imake]
 APR | apr-devel or libapr1-dev
 OpenSSL | openssl-devel or libssl-dev
 GCC | Require version >= 4.8
