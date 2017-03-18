@@ -29,6 +29,7 @@ Make sure the list contains only open source projects documented in English and 
 * [JXTA](http://jxta.kenai.com) is a set of open protocols that enable any connected device on the network, ranging from cell phones and wireless PDAs to PCs and servers, to communicate and collaborate in a P2P manner.
 * [LittleProxy](http://www.littleshoot.org/littleproxy) is a high-performance HTTP proxy.
 * [LittleShoot](http://www.littleshoot.org) is an open source P2P technology for publishing, searching, and downloading files based on open protocols and open standards.
+* [Lettuce](https://lettuce.io) is a scalable Redis client for building non-blocking Reactive applications.
 * [MessagePack](http://msgpack.org) is a binary-based efficient object serialization library that enables to exchange structured objects between many languages.
 * [Mobicents Media Server](http://www.mobicents.org) is a media gateway server that processes the audio and/or video streams associated with telephone calls or VoIP connections.
 * [Mobicents SIP Servlets](http://www.mobicents.org/products_sip_servlets.html) is an open source certified SIP Servlet implementation.
