@@ -68,6 +68,6 @@ implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Vert.x](http://vertx.io) is a tool-kit for building reactive applications on the JVM.
 * [WaarpFtp](http://waarp.github.com/WaarpFtp/) is an FTP Server based on Netty
 * [Webbit](http://webbitserver.org) is an event-based WebSocket and HTTP server.
-* [Websocket-MQTT-Forwarder] (https://github.com/sylvek/websocket-mqtt-forwarder) is an event-based WebSocket to MQTT broker forwarder.
+* [Websocket-MQTT-Forwarder](https://github.com/sylvek/websocket-mqtt-forwarder) is an event-based WebSocket to MQTT broker forwarder.
 * [Xitrum](http://www.xitrum.net) is an async and clustered Scala web framework and HTTP(S) server on top of Netty and Hazelcast.
 * [zooterrain](http://github.com/berndfo/zooterrain) is a small self-containing web server app which pushes all ZooKeeper znodes and their changes to the browser (using WebSocket).
