@@ -198,3 +198,4 @@ SOA applications
   * [Making Storm fly with Netty](http://yahooeng.tumblr.com/post/64758709722/making-storm-fly-with-netty)
   * [Pulsar](https://github.com/yahoo/pulsar) - Distributed pub/sub platform
 * [Zynga](http://zynga.com)
+* [Zems](http://zems.com)
