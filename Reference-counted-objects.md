@@ -323,11 +323,13 @@ There are currently 4 levels of leak detection:
 * `ADVANCED` - tells where the leaked buffer was accessed for 1% of buffers.
 * `PARANOID` - Same with `ADVANCED` except that it's for every single buffer.  Useful for automated testing phase. You could fail the build if the build output contains '`LEAK: `'.
 
-You can specify the leak detection level as a JVM option `-Dio.netty.leakDetectionLevel`
+You can specify the leak detection level as a JVM option `-Dio.netty.leakDetection.level`
 
 ```
-java -Dio.netty.leakDetectionLevel=advanced ...
+java -Dio.netty.leakDetection.level=advanced ...
 ```
+
+**NOTE**: This property used to be called `io.netty.leakDetectionLevel`.
 
 ### Best practices to avoid leaks
 
