@@ -5,6 +5,10 @@
 * [[Set up your development environment.|Setting-up-development-environment]]
 * Read and sign the [Individual Contributor License Agreement (icla)](http://netty.io/s/icla) or let your employer sign the [Corporate Contributor License Agreement (ccla)](http://netty.io/s/ccla) unless your contribution is trivial such as a single line change or a typo fix.
 
+### Building
+
+* mvn clean package
+
 ### Checklist
 
 Please use the following checklist before pushing your commits or issuing a pull request:
