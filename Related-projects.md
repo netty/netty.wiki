@@ -71,5 +71,5 @@ implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Wabbit](https://github.com/llnek/wabbit) is a server side application framework in clojure.
 * [Webbit](http://webbitserver.org) is an event-based WebSocket and HTTP server.
 * [Websocket-MQTT-Forwarder](https://github.com/sylvek/websocket-mqtt-forwarder) is an event-based WebSocket to MQTT broker forwarder.
-* [Xitrum](http://www.xitrum.net) is an async and clustered Scala web framework and HTTP(S) server on top of Netty and Hazelcast.
+* [Xitrum](https://xitrum-framework.github.io/) is an async and clustered Scala web framework and HTTP(S) server on top of Netty and Hazelcast.
 * [zooterrain](http://github.com/berndfo/zooterrain) is a small self-containing web server app which pushes all ZooKeeper znodes and their changes to the browser (using WebSocket).
