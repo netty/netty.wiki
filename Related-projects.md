@@ -33,6 +33,7 @@ Make sure the list contains only open source projects documented in English and 
 * [MessagePack](http://msgpack.org) is a binary-based efficient object serialization library that enables to exchange structured objects between many languages.
 * [Mobicents Media Server](http://www.mobicents.org) is a media gateway server that processes the audio and/or video streams associated with telephone calls or VoIP connections.
 * [Mobicents SIP Servlets](http://www.mobicents.org/products_sip_servlets.html) is an open source certified SIP Servlet implementation.
+* [Mock Server](http://mock-server.com/) mocking and proxying framework that uses Netty for mocking of systems with an HTTP or HTTPS interface
 * [Moquette MQTT broker](http://code.google.com/p/moquette-mqtt) Simple MQTT broker that uses Netty for protocol codec.
 * [Naggati](https://github.com/twitter/naggati2) "**it's (DEPRECATED) now**" is a protocol builder for Netty, written in Scala. 
 * [Netflow.io](https://github.com/wasted/netflow) is a Scala/Netty Netflow Collector used at wasted.io
