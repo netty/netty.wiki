@@ -84,7 +84,7 @@ Because the native transport is not part of the Netty core, you need to pull the
 
 For using the native transport in a [sbt](http://www.scala-sbt.org/) project, please add line below to your `libraryDependencies`:
 ```
-"io.netty" % "netty-transport-native-kqueue" % "${project.version}" classifier "macos-x86_64"
+"io.netty" % "netty-transport-native-kqueue" % "${project.version}" classifier "osx-x86_64"
 ```
 
 ## Building the native transports
