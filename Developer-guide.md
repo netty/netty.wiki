@@ -18,5 +18,5 @@ Please use the following checklist before pushing your commits or issuing a pull
 ### For contributors with push rights
 
 * A pull request often contains multiple commits.  Those commits must be squashed into a small number of commits with explanatory comments.
-* Do not merge a pull request via the web UI unless there's a good reason doing that. Refer to the 'Patch and Apply' section in [the Github help page](https://help.github.com/articles/using-pull-requests#merging-a-pull-request).
+* Do not merge a pull request via the web UI unless there's a good reason doing that. Refer to the 'Patch and Apply' section in [the GitHub help page](https://help.github.com/articles/using-pull-requests#merging-a-pull-request).
 * Be careful when you [[update the official web site|Working-with-official-web-site]] or [[release a new version|Releasing-new-version]].
