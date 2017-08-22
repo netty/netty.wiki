@@ -184,6 +184,7 @@ SOA applications
   * [Netty at Twitter with Finagle](https://blog.twitter.com/2014/netty-at-twitter-with-finagle)
   * [Netty 4 at Twitter reduced GC overhead](https://blog.twitter.com/2013/netty-4-at-twitter-reduced-gc-overhead)
   * [Twitter Search is now 3x faster.](https://blog.twitter.com/2011/twitter-search-now-3x-faster)
+* [sleepy.io](https://sleepy.io) - A hotel reservation system/site written in Scala and Netty4
 * [Uber](http://uber.com)
   * [tchannel-java](https://github.com/uber/tchannel-java) - A Java implementation of the TChannel protocol
 * [Unbounce](http://unbounce.com)
@@ -194,7 +195,7 @@ SOA applications
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
 * [VMware](http://vmware.com)
   * [Xenon](https://github.com/vmware/xenon)
-* [Wasted IO](http://wasted.io)
+* [wasted.io](http://wasted.io)
   * [Netflow](https://github.com/wasted/netflow)
 * [Yahoo](http://www.yahoo.com/)
   * [Making Storm fly with Netty](http://yahooeng.tumblr.com/post/64758709722/making-storm-fly-with-netty)
