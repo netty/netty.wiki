@@ -41,6 +41,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Netty-ICAP Codec](https://github.com/jmimo/netty-icap) is a high performance full RFC3507 compliant ICAP codec implementation. This protocol is mostly used in proxy environments in order to offload work to external servers.
 * [Netty-Livereload](https://github.com/alexvictoor/netty-livereload) is the [Livereload](http://livereload.com/) protocol implementation on Netty WebSocket implementation.
 * [Netty-SocketIO](https://github.com/mrniko/netty-socketio) is a Socket.IO server written on top of Netty
+* [Netty-Transport-jSerialComm](https://github.com/Ziver/Netty-Transport-jSerialComm) is a serial port transport for Netty using the jSerialComm library.
 * [Netty-ZMTP](https://github.com/spotify/netty-zmtp) is a collection of Netty channel handlers that aims to 
 implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Riposte](https://github.com/Nike-Inc/riposte) is a Netty-based microservice framework for rapid development of production-ready HTTP APIs.
