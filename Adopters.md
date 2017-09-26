@@ -122,6 +122,8 @@ SOA applications
   * Delivers software-only storage platform natively designed for software-defined data centers and my cloud providers.
   * [A tweet by @diwakergupta](https://twitter.com/diwakergupta/status/491338718834196480)
 * [Minecraft](https://minecraft.net/)
+* [Navixy](https://www.navixy.com/)
+  * [GPS Tracking System](https://www.navixy.com/gps-tracking-system/)
 * [Netflix](https://www.netflix.com/)
   * [NetflixOSS Meetup](http://www.youtube.com/watch?v=aEuNBk1b5OE) (video)
   * [Ribbon](https://github.com/Netflix/ribbon) - an inter-process communication (remote procedure calls) library with built-in software load balancers
