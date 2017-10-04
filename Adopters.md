@@ -158,6 +158,8 @@ SOA applications
 * [SAPO](http://www.sapo.pt/)
   * A Portuguese internet service provider and web portal
   * [A tweet by @lneves](https://twitter.com/lneves/status/491515284352933888)
+* [ScaleCube](http://scalecube.io) Toolkit for building  Reactive microservices for the JVM: low-latency, high-throughput, scalable and resilient
+  * scalecube.io uses netty for its [transport](https://github.com/scalecube/scalecube) and communication layer.
 * [Sears Holdings Corporation](http://www.searsholdings.com/)
   * An integrated retailer focused on seamlessly connecting the digital and physical shopping experiences
   * [A tweet by @adyrcz](https://twitter.com/adyrcz/status/491335978230226945)
