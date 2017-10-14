@@ -30,7 +30,7 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Between](http://between.us/)
   * A private mobile app for couples with over 5 million users to store and share their memories, providing an exclusive communication channel just between the two
   * [Between system architecture](http://engineering.vcnc.co.kr/2013/04/between-system-architecture/) (Korean; they built their API and messaging server with Netty.)
-* [BlueMind] (http://www.bluemind.net)
+* [BlueMind](http://www.bluemind.net)
   * Using netty for various usages:  IMAP reverse proxy server, High performance webserver, mobile synchronization server
 * [Blynk](http://www.blynk.cc/)
   * Open Source IoT Platform with mobile applications. [Blynk Server](https://github.com/blynkkk/blynk-server) supports HTTP/S API, WebSockets, own binary protocol.
@@ -166,7 +166,7 @@ SOA applications
 * [Sears Holdings Corporation](http://www.searsholdings.com/)
   * An integrated retailer focused on seamlessly connecting the digital and physical shopping experiences
   * [A tweet by @adyrcz](https://twitter.com/adyrcz/status/491335978230226945)
-* [SMX] (http://smxemail.com) - SMX Email Archiving includes clusters of Netty based microservices.
+* [SMX](http://smxemail.com) - SMX Email Archiving includes clusters of Netty based microservices.
 * [Spinn3r](https://www.spinn3r.com) - all crawler UI done by netty.  About 500GB per day of HTML fetched via Netty.
 * [Spotify](https://www.spotify.com/)
   * [netty-zmtp](https://github.com/spotify/netty-zmtp) - A collection of Netty channel handlers that aims to implement ZMTP, the ZeroMQ Message Transport Protocol.
