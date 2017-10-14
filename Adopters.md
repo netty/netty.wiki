@@ -113,6 +113,9 @@ This page lists the organizations who adopted Netty in their projects or product
   * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
 * [Lightbend](http://lightbend.com)
   * [Play Framework](http://www.playframework.com) - The High Velocity Web Framework For Java and Scala
+* [LINE](https://linecorp.com)
+  * [Armeria](https://line.github.io/armeria/) - Armeria is an open-source asynchronous HTTP/2 RPC/REST client/server library built on top of Java 8, Netty, Thrift and gRPC.
+  * [Central Dogma](https://line.github.io/centraldogma/) - An open-source highly-available version-controlled service configuration repository based on Git, ZooKeeper and HTTP/2.
 * [LiquidLabs LogScape](http://www.liquidlabs.com/)
   * A high performance log visualization tool that scales to thousands of machines; suitable for grid, cloud or 
 SOA applications
