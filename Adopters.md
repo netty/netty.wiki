@@ -91,6 +91,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * Uses Netty as HTTP NIO server.
 * [Hazelcast](http://hazelcast.com/)
   * Used for the internal communication in [Hazelcast Simulator](https://github.com/hazelcast/hazelcast-simulator/), a stresstest and production simulation tool for Hazelcast.
+* [Hotels.com](https://www.hotels.com)
+  * [Styx](https://github.com/HotelsDotCom/styx) - Programmable, asynchronous, event-based reverse proxy for JVM.
 * [IBM](http://ibm.com)
 * [Infinote](http://infinote.com/)
   * Brings the power of big data text analytics into Microsoft Word.
