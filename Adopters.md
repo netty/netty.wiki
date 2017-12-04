@@ -146,7 +146,9 @@ SOA applications
   * uses netty as the communication layer as part of an API-Gateway for all gaming clients and specifically [ScaleCube](https://github.com/scalecube)/[Socket.io](https://github.com/scalecube/socketio) for HTML5/mobile clients. 
   * uses netty for micro-services provisioning, communication and cluster management.
 * [Pivotal](http://gopivotal.com)
-  * [Project Reactor](https://github.com/reactor/reactor) -  a foundation for reactive fastdata applications on the JVM
+  * [Project Reactor](https://github.com/reactor/reactor) - a foundation for reactive fastdata applications on the JVM
+* [R3](https://www.r3.com/)
+  * [Corda](https://www.corda.net/) - a distributed ledger / blockchain platform with smart contracts that can be written in Java and other JVM languages
 * [Ratpack](https://ratpack.io) - HTTP application framework
 * [Red Hat](http://www.redhat.com)
   * Uses Netty in their commercial products based on their open source projects.
