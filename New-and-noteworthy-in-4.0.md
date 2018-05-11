@@ -451,7 +451,7 @@ There is no well-defined thread model in 3.x although there was an attempt to fi
   * If multithreaded `EventExecutor` or `EventLoop` is specified, one of the threads will be chosen first and then the chosen thread will be used until deregistration.
   * If two handlers in the same pipeline are assigned with different `EventExecutor`s, they are invoked simultaneously.  A user has to pay attention to thread safety if more than one handler access shared data even if the shared data is accessed only by the handlers in the same pipeline.
 * The `ChannelFutureListeners` added to `ChannelFuture` are always invoked by the `EventLoop` thread assigned to the future's associated `Channel`.
-* `ChannelHandlerInvoker` can be used to control the ordering of `Channel` events. `DefaultChannelHandlerInvoker` immediately executes events from the `EventLoop` thread and executes events from other threads as `Runnable` objects on an `EventExecutor`.  See the below example for implications this may have when interacting with a Channel from the `EventLoop` thread and other threads.
+* `ChannelHandlerInvoker` can be used to control the ordering of `Channel` events. `DefaultChannelHandlerInvoker` immediately executes events from the `EventLoop` thread and executes events from other threads as `Runnable` objects on an `EventExecutor`.  See the below example for implications this may have when interacting with a Channel from the `EventLoop` thread and other threads. (This feature has been removed since. See [the relevant commit](https://github.com/netty/netty/commit/68cd670eb9b8827b4d3b7602f4ea8e14c38691ac#diff-6e08f48c25a292a7612f9d6941e67303))
 
 ###### Write Ordering - Mix `EventLoop` thread and other threads
 ```java
