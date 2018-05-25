@@ -62,6 +62,7 @@ implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [RHQ collectd decoder](https://github.com/rhq-project/netty-collectd) decodes collectd UDP datagrams.
 * [Spigot](http://www.spigotmc.org/) is a high performance Minecraft server based on CraftBukkit designed to provide the highest possible performance and reliability. It uses Netty for its custom network stack.
 * [Spinach](https://github.com/mp911de/spinach) is a scalable thread-safe [Disque](https://github.com/antirez/disque) client providing both synchronous and asynchronous connections.
+* [Swift-NIO](https://github.com/apple/swift-nio) is a cross-platform asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. It's like Netty, but written for Swift (iOS).
 * [Termd](https://github.com/termd/termd) a library for building terminal applications in Java providing a Telnet server, an SSH server and a web based terminal on top of Netty
 * [Teiid](http://www.jboss.org/teiid) is a data virtualization system that allows applications to use data from multiple, heterogenous data stores.
 * [Torrent4J](https://github.com/torrent4j/torrent4j) is a BitTorrent library implemented in pure Java.
