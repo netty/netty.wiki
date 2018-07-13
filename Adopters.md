@@ -9,6 +9,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * [Dubbo](https://github.com/alibaba/dubbo/wiki) - An high performance RPC framework
 * [Amadeus](http://www.amadeus.com/web/amadeus/en_1A-corporate/Amadeus-Home/Travel-trends/Travel-technology-trends/Open-source/1319685912112-Page-AMAD_WhyAmadeusPpal#)
   * High performance transparent proxying and protocol conversion in cloud environments. Amadeus is operating high volume, large distributed systems with a mixture of microservices and traditional SoA mixing proprietary and standard protocols.
+* [Antfin](https://www.antfin.com)
+  * [SOFABolt](https://github.com/alipay/sofa-bolt) - A lightweight, easy to use and high performance remoting framework based on Netty.
 * [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
   * An asynchronous messaging system, an example of Message Oriented Middleware.
 * [Apache Spark](http://spark.apache.org/)
