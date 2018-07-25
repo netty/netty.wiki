@@ -19,6 +19,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Finagle](http://twitter.github.io/finagle/) is an extensible RPC system for the JVM, used to construct high-concurrency servers.
 * [Forest](https://github.com/le-moulin-studio/forest) is a general purpose friend-to-friend platform.
 * [Gatling](http://gatling-tool.org) is an asynchronous and efficient stress tool developed with Netty and Akka.
+* [gRPC](https://grpc.io) is a high performance, open-source universal RPC framework.
 * [Hammersmith](https://github.com/bwmcadams/hammersmith) is a pure asynchronous MongoDB driver for Scala
 * [Higgs](https://github.com/zcourts/higgs) is a high performance, message oriented network library.
 * [Holmes](http://ccheneau.github.com/Holmes/) is a Java application that implements DLNA/UPnP protocol for playing videos, music, pictures and podcasts (RSS) to compatible devices.
