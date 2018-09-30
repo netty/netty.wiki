@@ -3,6 +3,7 @@ Please make sure the newer article appears first (i.e. descending sort by public
 TODO: Highlight recommended readings
 ## 2018
 * A serie of articles about Netty (in Chinese) by 闪电侠
+
   * [netty源码分析之服务端启动全解析](https://www.jianshu.com/p/c5068caab217) "Source code analysis of server startup"
   * [netty源码分析之揭开reactor线程的面纱（一）](https://www.jianshu.com/p/0d0eece6d467) "Source code analysis of reactor thread model(1)"
   * [netty源码分析之揭开reactor线程的面纱（二）](https://www.jianshu.com/p/467a9b41833e) "Source code analysis of reactor thread model(2)"
