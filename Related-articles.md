@@ -13,7 +13,7 @@ TODO: Highlight recommended readings
   * [netty源码分析之writeAndFlush全解析](https://www.jianshu.com/p/feaeaab2ce56) "Source code analysis of writeAndFlush()"
   * [netty源码分析之pipeline(一)](https://www.jianshu.com/p/6efa9c5fa702) "Source code analysis of pipeline(1)"
   * [netty源码分析之pipeline(二)](https://www.jianshu.com/p/087b7e9a27a2) "Source code analysis of pipeline(2)" 
-  * [netty 堆外内存泄露排查盛宴](https://www.jianshu.com/p/4e96beb37935) "a memory leak troubleshoot of netty-socketio"
+  * [netty 堆外内存泄露排查盛宴](https://www.jianshu.com/p/4e96beb37935) "A memory leak troubleshoot of using netty-socketio"
 
 ## 2016
 
