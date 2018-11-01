@@ -1,6 +1,7 @@
 Please make sure the newer article appears first (i.e. descending sort by publication date) and there is no duplicate.
 
 TODO: Highlight recommended readings
+
 ## 2018
 * A serie of articles about Netty (in Chinese) by 闪电侠
 
@@ -16,6 +17,13 @@ TODO: Highlight recommended readings
   * [netty源码分析之拆包器的奥秘](https://www.jianshu.com/p/dc26e944da95) "Source code analysis of ByteToMessageDecoder"
   * [netty源码分析之LengthFieldBasedFrameDecoder](https://www.jianshu.com/p/a0a51fd79f62) "Source code analysis of LengthFieldBasedFrameDecoder"
   * [netty 堆外内存泄露排查盛宴](https://www.jianshu.com/p/4e96beb37935) "A memory leak troubleshoot of using netty-socketio"
+
+* A serie of articles about Netty (in Chinese) by 一字马胡
+
+  * [Netty线程模型及EventLoop详解](https://www.jianshu.com/p/128ddc36e713) 
+  * [Netty源码分析之服务端Accept过程详解](https://www.jianshu.com/p/c15daca6e381) 
+  * [Netty源码分析之ChannelPipeline详解](https://www.jianshu.com/p/87d376d4f251) 
+  * [Netty 线程模型详解](https://www.jianshu.com/p/95513325d439) 
 
 ## 2016
 
