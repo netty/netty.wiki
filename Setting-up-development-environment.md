@@ -6,7 +6,7 @@ You must use 64-bit operating system.
 
 ## Install the necessary build tools
 
-Your must have 64-bit [Oracle JDK 8](http://java.oracle.com/) or above, [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.  If you are on Linux, you have to install the following pakcages:
+You must have 64-bit [Oracle JDK 8](http://java.oracle.com/) or above, [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.  If you are on Linux, you have to install the following packages:
 
 ```
 # yum install lsb-core autoconf automake libtool make tar \
@@ -31,7 +31,7 @@ Netty project team uses [IntelliJ IDEA](http://www.jetbrains.com/idea/) as the p
 
 ### Use the same-bit version with your OS
 
-If you are on 64-bit operating system, use the 64-bit version of IntelliJ IDEA.  For an instance, the start menu shortcut points to the 32-bit binary even if you are using 64-bit Windows.  You'll have to find the `idea64.exe` in the installation directory and use it instead.  Otherwise, you'll see IntelliJ IDEA complains that it cannot find `io.netty:netty-tcnative:windows-x86_32`.
+If you are on 64-bit operating system, use the 64-bit version of IntelliJ IDEA.  For instance, the start menu shortcut points to the 32-bit binary even if you are using 64-bit Windows.  You'll have to find the `idea64.exe` in the installation directory and use it instead.  Otherwise, you'll see IntelliJ IDEA complains that it cannot find `io.netty:netty-tcnative:windows-x86_32`.
 
 ### Code style
 
@@ -80,7 +80,7 @@ The Netty project licenses
 1. Ensure to use the 64-bit version of Eclipse.
 1. [Download os-maven-plugin](http://repo1.maven.org/maven2/kr/motd/maven/os-maven-plugin/1.5.0.Final/os-maven-plugin-1.5.0.Final.jar) and put it into `<ECLIPSE_INSTALLATION_DIR>/plugins` (Eclipse 4.5) or `<ECLIPSE_INSTALLATION_DIR>/dropins` (Eclipse 4.6) directory to work around the problem where m2e does not evaluate an extension specified in our `pom.xml`.  (Unlike its name, it's both a Maven plugin and an Eclipse plugin.)
 1. Import the project via the 'File → Import... → Existing Maven Projects' menu.
-1. Netty project Maven `pom.xml` settings dictate use of Java SE 1.6, while implicitly using Java 7/8 (1.7/1.8) features if present.  This may result in compilation errors in Eclipse.  There are two ways to work around this problem:
+1. Netty project Maven `pom.xml` settings dictate the use of Java SE 1.6, while implicitly using Java 7/8 (1.7/1.8) features if present.  This may result in compilation errors in Eclipse.  There are two ways to work around this problem:
   1. Look in the 'Window → Preferences → Installed JRE' menu:
     * Make sure you have Java 7/8 installation available under 'Installed JRE'
     * Map this Java 7/8 installation onto Java 6: 'Installed JRE → Execution Environments → Java SE 1.6'
