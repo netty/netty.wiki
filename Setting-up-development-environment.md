@@ -18,6 +18,8 @@ You must have 64-bit [Oracle JDK 8](http://java.oracle.com/) or above, [Apache M
                   lksctp-tools
 ```
 
+To build netty-tcnative, install also `cmake` and `ninja-build` packages. The `ninja-build` on Fedora/CentOS is available in the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) repository.
+
 ## Git line ending configuration
 
 We use native line ending for all source code (i.e. '`\n`' for *nix and MacOS X, '`\r\n`' for Windows.) Please configure your Git installation so that your build does not fail and you push bad files, following the instructions below:
