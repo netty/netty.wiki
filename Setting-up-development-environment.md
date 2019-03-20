@@ -18,7 +18,7 @@ You must have 64-bit [Oracle JDK 8](http://java.oracle.com/) or above, [Apache M
                   lksctp-tools
 ```
 
-To build netty-tcnative, install also `cmake` and `ninja-build` packages. The `ninja-build` on Fedora/CentOS is available in the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) repository.
+To build netty-tcnative (namely it's BoringSSL part), install also `cmake`, `ninja-build` and `golang` packages. The `ninja-build` and `golang` on Fedora/CentOS are available in the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) repository.
 
 ## Git line ending configuration
 
