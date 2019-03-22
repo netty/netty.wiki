@@ -159,7 +159,7 @@ Along with the new standalone buffer API, 4.0 provides various constructs which 
 
 They are used as the base of the channel API which will be explained later in this document.  For example, `ChannelFuture` extends `io.netty.util.concurrent.Future` and `EventLoopGroup` extends `EventExecutorGroup`.
 
-![Event loop type hierarchy diagram](https://netty.io/images/concurrent.png)
+![Event loop type hierarchy diagram](https://github.com/netty/netty.github.com/raw/master/images/concurrent.png)
 
 ## Channel API changes
 
@@ -184,7 +184,7 @@ public interface ChannelHandler {
 
 The following diagram depicts the new type hierarchy:
 
-![ChannelHandler type hierarchy diagram](https://netty.io/images/handler.png)
+![ChannelHandler type hierarchy diagram](https://github.com/netty/netty.github.com/raw/master/images/handler.png)
 
 #### `ChannelHandler` with no event object
 
@@ -232,17 +232,17 @@ All these changes mean a user cannot extend the non-existing `ChannelEvent` inte
 
 When a new connected `Channel` is created in 3.x, at least three `ChannelStateEvent`s are triggered: `channelOpen`, `channelBound`, and `channelConnected`.  When a `Channel` is closed, at least 3 more: `channelDisconnected`, `channelUnbound`, and `channelClosed`.
 
-![Netty 3 Channel state diagram](https://netty.io/images/state_3.png)
+![Netty 3 Channel state diagram](https://github.com/netty/netty.github.com/raw/master/images/state_3.png)
 
 However, it's of dubious value to trigger that many events.  It is more useful for a user to get notified when a `Channel` enters the state where it can perform reads and writes.
 
-![Netty 4 Channel state diagram](https://netty.io/images/state_small_4.png)
+![Netty 4 Channel state diagram](https://github.com/netty/netty.github.com/raw/master/images/state_small_4.png)
 
 `channelOpen`, `channelBound`, and `channelConnected` have been merged to `channelActive`.  `channelDisconnected`, `channelUnbound`, and `channelClosed` have been merged to `channelInactive`.  Likewise, `Channel.isBound()` and `isConnected()` have been merged to `isActive()`.
 
 Note that `channelRegistered` and `channelUnregistered` are not equivalent to `channelOpen` and `channelClosed`.  They are new states introduced to support dynamic registration, deregistration, and re-registration of a `Channel`, as illustrated below:
 
-![Netty 4 Channel state diagram for re-registration](https://netty.io/images/state_4.png)
+![Netty 4 Channel state diagram for re-registration](https://github.com/netty/netty.github.com/raw/master/images/state_4.png)
 
 #### `write()` does not flush automatically
 
