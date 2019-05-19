@@ -15,19 +15,19 @@ In other words, Netty is an NIO client server framework that enables quick and e
 
 'Quick and easy' does not mean that a resulting application will suffer from a maintainability or a performance issue. Netty has been designed carefully with the experiences learned from the implementation of a lot of protocols such as FTP, SMTP, HTTP, and various binary and text-based legacy protocols. As a result, Netty has succeeded to find a way to achieve ease of development, performance, stability, and flexibility without a compromise.
 
-Some users might already have found other network application framework that claims to have the same advantage, and you might want to ask what makes Netty so different from them. The answer is the philosophy it is built on. Netty is designed to give you the most comfortable experience both in terms of the API and the implementation from the day one. It is not something tangible but you will realize that this philosophy will make your life much easier as you read this guide and play with Netty.
+Some users might already have found other network application frameworks that claim to have the same advantage, and you might want to ask what makes Netty so different from them. The answer is the philosophy it is built on. Netty is designed to give you the most comfortable experience both in terms of the API and the implementation from day one. It is not something tangible but you will realize that this philosophy will make your life much easier as you read this guide and play with Netty.
 
 ## Getting Started
 
 This chapter tours around the core constructs of Netty with simple examples to let you get started quickly. You will be able to write a client and a server on top of Netty right away when you are at the end of this chapter.
 
-If you prefer top-down approach in learning something, you might want to start from Chapter 2, Architectural Overview and get back here.
+If you prefer a top-down approach in learning something, you might want to start from Chapter 2, Architectural Overview and get back here.
 
 ### Before Getting Started
 
 The minimum requirements to run the examples in this chapter are only two; the latest version of Netty and JDK 1.6 or above. The latest version of Netty is available in [the project download page](http://netty.io/downloads.html). To download the right version of JDK, please refer to your preferred JDK vendor's web site.
 
-As you read, you might have more questions about the classes introduced in this chapter. Please refer to the API reference whenever you want to know more about them. All class names in this document are linked to the online API reference for your convenience. Also, please don't hesitate to [contact the Netty project community](http://netty.io/community.html) and let us know if there's any incorrect information, errors in grammar and typo, and if you have a good idea to improve the documentation.
+As you read, you might have more questions about the classes introduced in this chapter. Please refer to the API reference whenever you want to know more about them. All class names in this document are linked to the online API reference for your convenience. Also, please don't hesitate to [contact the Netty project community](http://netty.io/community.html) and let us know if there's any incorrect information, errors in grammar or typos, and if you have any good ideas to help improve the documentation.
 
 ### Writing a Discard Server
 
@@ -149,7 +149,7 @@ public class DiscardServer {
 1. [`NioEventLoopGroup`] is a multithreaded event loop that handles I/O operation.  Netty provides various [`EventLoopGroup`] implementations for different kind of transports. We are implementing a server-side application in this example, and therefore two [`NioEventLoopGroup`] will be used. The first one, often called 'boss', accepts an incoming connection. The second one, often called 'worker', handles the traffic of the accepted connection once the boss accepts the connection and registers the accepted connection to the worker.  How many Threads are used and how they are mapped to the created [`Channel`]s depends on the [`EventLoopGroup`] implementation and may be even configurable via a constructor.
 1. [`ServerBootstrap`] is a helper class that sets up a server. You can set up the server using a [`Channel`] directly. However, please note that this is a tedious process, and you do not need to do that in most cases.
 1. Here, we specify to use the [`NioServerSocketChannel`] class which is used to instantiate a new [`Channel`] to accept incoming connections.
-1. The handler specified here will always be evaluated by a newly accepted [`Channel`]. The [`ChannelInitializer`] is a special handler that is purposed to help a user configure a new [`Channel`].  It is most likely that you want to configure the [`ChannelPipeline`] of the new [`Channel`] by adding some handlers such as `DiscardServerHandler` to implement your network application.  As the application gets complicated, it is likely that you will add more handlers to the pipeline and extract this anonymous class into a top level class eventually.
+1. The handler specified here will always be evaluated by a newly accepted [`Channel`]. The [`ChannelInitializer`] is a special handler that is purposed to help a user configure a new [`Channel`].  It is most likely that you want to configure the [`ChannelPipeline`] of the new [`Channel`] by adding some handlers such as `DiscardServerHandler` to implement your network application.  As the application gets complicated, it is likely that you will add more handlers to the pipeline and extract this anonymous class into a top-level class eventually.
 1. You can also set the parameters which are specific to the `Channel` implementation. We are writing a TCP/IP server, so we are allowed to set the socket options such as `tcpNoDelay` and `keepAlive`. Please refer to the apidocs of [`ChannelOption`] and the specific [`ChannelConfig`] implementations to get an overview about the supported `ChannelOption`s.
 1. Did you notice `option()` and `childOption()`?  `option()` is for the [`NioServerSocketChannel`] that accepts incoming connections. `childOption()` is for the [`Channel`]s accepted by the parent [`ServerChannel`], which is [`NioServerSocketChannel`] in this case.
 1. We are ready to go now. What's left is to bind to the port and to start the server. Here, we bind to the port `8080` of all NICs (network interface cards) in the machine. You can now call the `bind()` method as many times as you want (with different bind addresses.)
@@ -201,7 +201,7 @@ The only difference from the discard server we have implemented in the previous 
 ```
 
 1. A [`ChannelHandlerContext`] object provides various operations that enable you to trigger various I/O events and operations.  Here, we invoke `write(Object)` to write the received message in verbatim.  Please note that we did not release the received message unlike we did in the `DISCARD` example.  It is because Netty releases it for you when it is written out to the wire.
-1. `ctx.write(Object)` does not make the message written out to the wire.  It is buffered internally, and then flushed out to the wire by `ctx.flush()`.  Alternatively, you could call `ctx.writeAndFlush(msg)` for brevity.
+1. `ctx.write(Object)` does not make the message written out to the wire.  It is buffered internally and then flushed out to the wire by `ctx.flush()`.  Alternatively, you could call `ctx.writeAndFlush(msg)` for brevity.
 
 If you run the *telnet* command again, you will see the server sends back whatever you have sent to it.
 
@@ -319,7 +319,7 @@ public class TimeClient {
 1. Note that we do not use `childOption()` here unlike we did with `ServerBootstrap` because the client-side [`SocketChannel`] does not have a parent.
 1. We should call the `connect()` method instead of the `bind()` method. 
 
-As you can see, it is not really different from the the server-side code. What about the [`ChannelHandler`] implementation? It should receive a 32-bit integer from the server, translate it into a human readable format, print the translated time, and close the connection: 
+As you can see, it is not really different from the server-side code. What about the [`ChannelHandler`] implementation? It should receive a 32-bit integer from the server, translate it into a human-readable format, print the translated time, and close the connection: 
 
 ```java
 package io.netty.example.time;
@@ -359,11 +359,11 @@ In a stream-based transport such as TCP/IP, received data is stored into a socke
 
 ![Three packets received as they were sent](https://github.com/djxhero/some_little_thing/blob/master/res/images/netty/1.png)
 
-Because of this general property of a stream-based protocol, there's high chance of reading them in the following fragmented form in your application:
+Because of this general property of a stream-based protocol, there's a high chance of reading them in the following fragmented form in your application:
 
 ![Three packets split and merged into four buffers](https://github.com/djxhero/some_little_thing/blob/master/res/images/netty/2.png)
 
-Therefore, a receiving part, regardless it is server-side or client-side, should defrag the received data into one or more meaningful frames that could be easily understood by the application logic. In case of the example above, the received data should be framed like the following:
+Therefore, a receiving part, regardless it is server-side or client-side, should defrag the received data into one or more meaningful frames that could be easily understood by the application logic. In the case of the example above, the received data should be framed like the following:
 
 ![Four buffers defragged into three](https://github.com/djxhero/some_little_thing/blob/master/res/images/netty/3.png)
 
@@ -480,7 +480,7 @@ Additionally, Netty provides out-of-the-box decoders which enables you to implem
 
 All the examples we have reviewed so far used a [`ByteBuf`] as a primary data structure of a protocol message. In this section, we will improve the `TIME` protocol client and server example to use a POJO instead of a [`ByteBuf`].
 
-The advantage of using a POJO in your [`ChannelHandler`]s is obvious; your handler becomes more maintainable and reusable by separating the code which extracts information from `ByteBuf` out from the handler. In the `TIME` client and server examples, we read only one 32-bit integer and it is not a major issue to use `ByteBuf` directly. However, you will find it is necessary to make the separation as you implement a real world protocol.
+The advantage of using a POJO in your [`ChannelHandler`]s is obvious; your handler becomes more maintainable and reusable by separating the code which extracts information from `ByteBuf` out from the handler. In the `TIME` client and server examples, we read only one 32-bit integer and it is not a major issue to use `ByteBuf` directly. However, you will find it is necessary to make the separation as you implement a real-world protocol.
 
 First, let us define a new type called `UnixTime`.
 
