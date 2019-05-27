@@ -220,3 +220,5 @@ SOA applications
   * [Pulsar](https://github.com/yahoo/pulsar) - Distributed pub/sub platform
 * [Zynga](http://zynga.com)
 * [Zems](http://zems.com)
+* [Rakam](https://rakam.io)
+  * [netty-rest](https://github.com/buremba/netty-rest) - High Performance RESTFul HTTP Server
