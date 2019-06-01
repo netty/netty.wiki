@@ -27,6 +27,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * Distributes their anti-virus updates to more than 100M users using Netty.
   * [Optimizing your cloud for millions of connections](http://s3-eu-west-1.amazonaws.com/presentations2012/14_presentation.pdf) (slides)
   * [Streaming updates - real time system for distributing updates to millions of users](http://www.karry.cz/karry/blog/2013/10/16/avast!_streaming_updates_-_real-time_system_for_distributing_updates_to_millions_of_users/)
+* [Ballerina](https://ballerina.io/)
+  * A cloud native programming language whose [transport](https://github.com/wso2/transport-http) layer is implemented using netty.
 * [Basho](http://basho.com)
   * [Riak Java client](https://github.com/basho/riak-java-client)
 * [Between](http://between.us/)
