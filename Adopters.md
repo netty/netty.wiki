@@ -213,6 +213,7 @@ SOA applications
   * [Tweet by @ddossot](https://twitter.com/ddossot/status/453536628342923264)
 * [Unify](http://www.unify.com)
   * [Circuit](http://www.circuit.com) - An enterprise WebRTC based team communication and collaboration cloud service
+* [Universal Media Server](https://www.universalmediaserver.com) - A DLNA, UPnP and HTTP(S) Media Server.
 * [Urban Airship](http://urbanairship.com)
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
 * [VMware](http://vmware.com)
