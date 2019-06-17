@@ -228,4 +228,4 @@ SOA applications
 * [Zynga](http://zynga.com)
 * [Zems](http://zems.com)
 * [Zitga](http://zitga.com.vn)
-  * [Mobile game backend by Netty - A TCP, UDP, HTTP(S) server](https://play.google.com/store/apps/dev?id=7674514660084826148)
+  * [Mobile game backend by Netty](https://play.google.com/store/apps/dev?id=7674514660084826148): TCP, UDP, HTTP(S) server
