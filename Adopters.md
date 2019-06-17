@@ -173,6 +173,8 @@ SOA applications
   * [Real time updating comes to the Remember The Milk web app](http://blog.rememberthemilk.com/2011/08/real-time-updating-comes-to-the-remember-the-milk-web-app/)
 * [RingCentral](https://www.ringcentral.com/)
   * High performance and low latency API Gateway for REST microservices
+* [Rakam](https://rakam.io)
+  * [netty-rest](https://github.com/buremba/netty-rest) - High Performance RESTFul HTTP Server
 * [SAPO](http://www.sapo.pt/)
   * A Portuguese internet service provider and web portal
   * [A tweet by @lneves](https://twitter.com/lneves/status/491515284352933888)
@@ -225,5 +227,5 @@ SOA applications
   * [Pulsar](https://github.com/yahoo/pulsar) - Distributed pub/sub platform
 * [Zynga](http://zynga.com)
 * [Zems](http://zems.com)
-* [Rakam](https://rakam.io)
-  * [netty-rest](https://github.com/buremba/netty-rest) - High Performance RESTFul HTTP Server
+* [Zitga](http://zitga.com.vn)
+  * [Mobile game backend by Netty - A TCP, UDP, HTTP(S) server](https://play.google.com/store/apps/dev?id=7674514660084826148)
