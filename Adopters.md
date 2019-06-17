@@ -227,6 +227,6 @@ SOA applications
   * [Pulsar](https://github.com/yahoo/pulsar) - Distributed pub/sub platform
 * [Zynga](http://zynga.com)
 * [Zems](http://zems.com)
-* [ZITGA PTE. LTD](http://zitga.com.vn)
+* [Zitga](http://zitga.com.vn)
   * [Mobile game backend by Netty](https://play.google.com/store/apps/dev?id=7674514660084826148): TCP, UDP, HTTP(S) server
   * Various internal company tools
