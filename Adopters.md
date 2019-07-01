@@ -4,7 +4,6 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Airbnb](http://www.airbnb.com/)
   * [Plog](https://github.com/airbnb/plog) - Fire-and-forget UDP logging service with custom Netty pipelines & extensive monitoring
 * [Alibaba](https://www.alibabagroup.com)
-  * [Dubbo](https://github.com/alibaba/dubbo/wiki) - An high performance RPC framework
   * [Seata](https://github.com/seata/seata) - An easy-to-use, high-performance, open source distributed transaction solution
 * [Amadeus](http://www.amadeus.com/web/amadeus/en_1A-corporate/Amadeus-Home/Travel-trends/Travel-technology-trends/Open-source/1319685912112-Page-AMAD_WhyAmadeusPpal#)
   * High performance transparent proxying and protocol conversion in cloud environments. Amadeus is operating high volume, large distributed systems with a mixture of microservices and traditional SoA mixing proprietary and standard protocols.
@@ -12,6 +11,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * [SOFABolt](https://github.com/alipay/sofa-bolt) - A lightweight, easy to use and high performance remoting framework based on Netty.
 * [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
   * An asynchronous messaging system, an example of Message Oriented Middleware.
+* [Apache Dubbo](https://github.com/apache/dubbo/wiki)
+  * An high performance RPC framework
 * [Apache Spark](http://spark.apache.org/)
   * General purpose cluster compute framework - using Netty for RPC and shuffle data communication
 * [API Simulator](http://apisimulator.io/)
