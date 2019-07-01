@@ -3,8 +3,9 @@ This page lists the organizations who adopted Netty in their projects or product
 * [1&1](http://1und1.de)
 * [Airbnb](http://www.airbnb.com/)
   * [Plog](https://github.com/airbnb/plog) - Fire-and-forget UDP logging service with custom Netty pipelines & extensive monitoring
-* [Alibaba](https://www.1688.com)
+* [Alibaba](https://www.alibabagroup.com)
   * [Dubbo](https://github.com/alibaba/dubbo/wiki) - An high performance RPC framework
+  * [Seata](https://github.com/seata/seata) - An easy-to-use, high-performance, open source distributed transaction solution
 * [Amadeus](http://www.amadeus.com/web/amadeus/en_1A-corporate/Amadeus-Home/Travel-trends/Travel-technology-trends/Open-source/1319685912112-Page-AMAD_WhyAmadeusPpal#)
   * High performance transparent proxying and protocol conversion in cloud environments. Amadeus is operating high volume, large distributed systems with a mixture of microservices and traditional SoA mixing proprietary and standard protocols.
 * [Antfin](https://www.antfin.com)
