@@ -77,7 +77,6 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Facebook](https://www.facebook.com/)
   * [Nifty](https://github.com/facebook/nifty) - Netty-based Thrift transport implementation
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
-  * [Presto](http://prestodb.io) - Distributed SQL query engine for big data
 * [Fauna](https://fauna.com/)
   * Uses Netty for all network communications.  
 * [Firebase](http://www.firebase.com) 
@@ -160,6 +159,7 @@ SOA applications
   * uses netty for micro-services provisioning, communication and cluster management.
 * [Pivotal](http://gopivotal.com)
   * [Project Reactor](https://github.com/reactor/reactor) - a foundation for reactive fastdata applications on the JVM
+* [Presto](http://prestosql.io) - Distributed SQL query engine for big data
 * [R3](https://www.r3.com/)
   * [Corda](https://www.corda.net/) - a distributed ledger / blockchain platform with smart contracts that can be written in Java and other JVM languages
 * [Ratpack](https://ratpack.io) - HTTP application framework
