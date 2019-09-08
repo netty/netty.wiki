@@ -21,7 +21,7 @@ Some users might already have found other network application frameworks that cl
 
 This chapter tours around the core constructs of Netty with simple examples to let you get started quickly. You will be able to write a client and a server on top of Netty right away when you are at the end of this chapter.
 
-If you prefer a top-down approach in learning something, you might want to start from Chapter 2, Architectural Overview and get back here.
+If you prefer a top-down approach in learning something, you might want to start from [Chapter 2, Architectural Overview](https://netty.io/3.8/guide/#architecture) and get back here.
 
 ### Before Getting Started
 
