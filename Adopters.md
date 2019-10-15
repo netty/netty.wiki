@@ -123,6 +123,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * Uses Netty as the communication layer for [client API](http://blog.layer.com/introducing-layer-client-api/) (a [REST](https://developer.layer.com/docs/client/rest) and [WebSocket API](https://developer.layer.com/docs/client/websockets)) for messaging platform
 * [LeanCloud](https://leancloud.cn/)
   * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
+* [Patrick Lightbody](https://twitter.com/plightbo)
+  * [BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy) - A lightweight embedded Java proxy server, used mainly in automated tests.
 * [Lightbend](http://lightbend.com)
   * [Play Framework](http://www.playframework.com) - The High Velocity Web Framework For Java and Scala
 * [LINE](https://linecorp.com)
