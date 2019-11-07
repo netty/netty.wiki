@@ -293,7 +293,12 @@ git checkout netty-tcnative-[version]
 # To build a snapshot: (e.g. 2.0.0.Final)
 git checkout [branch]
 mvn clean install
-```
+```  
+
+### Building on Linux (s390x)  
+
+To build `netty-tcnative` libraries for Linux on IBM Z (s390x), follow the instructions provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-netty-tcnative) and install it into your local Maven repository.  
+
 
 ### Building on Mac OS X
 
