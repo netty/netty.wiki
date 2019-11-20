@@ -161,6 +161,8 @@ SOA applications
 * [Playtech](http://playtech.com/)
   * uses netty as the communication layer as part of an API-Gateway for all gaming clients and specifically [ScaleCube](https://github.com/scalecube)/[Socket.io](https://github.com/scalecube/socketio) for HTML5/mobile clients. 
   * uses netty for micro-services provisioning, communication and cluster management.
+* [Playtika](http://playtika.com/) 
+  * Uses Netty as a communication layer for multiplayer games.
 * [Pivotal](http://gopivotal.com)
   * [Project Reactor](https://github.com/reactor/reactor) - a foundation for reactive fastdata applications on the JVM
 * [Presto](http://prestosql.io) - Distributed SQL query engine for big data
