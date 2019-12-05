@@ -6,7 +6,7 @@ You must use 64-bit operating system.
 
 ## Install the necessary build tools
 
-You must have 64-bit [Oracle JDK 8](http://java.oracle.com/) or above, [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.  If you are on Linux, you have to install the following packages:
+You must have 64-bit OpenJDK 8 or above from a vendor like [AdoptOpenJDK](https://adoptopenjdk.net) or [Azul Systems](https://www.azul.com/downloads/zulu-community/), [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.  If you are on Linux, you have to install the following packages:
 
 ```
 # yum install lsb-core autoconf automake libtool make tar \
