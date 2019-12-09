@@ -6,7 +6,7 @@ For example to convert a non-encrypted PKCS1 key to PKCS8 you would use:
 
 `openssl pkcs8 -topk8 -nocrypt -in pkcs1_key_file -out pkcs8_key.pem`
 
-For more details please see the [OpenSSL docs](https://www.openssl.org/docs/manmaster/apps/pkcs8.html).
+For more details please see the [OpenSSL docs](https://www.openssl.org/docs/manmaster/man1/pkcs8.html).
 
 
 
