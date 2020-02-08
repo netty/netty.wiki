@@ -32,7 +32,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Jetserver](https://github.com/menacher/java-game-server) is a fast multiplayer java game server written using JBoss Netty and Mike Rettig's Jetlang. It supports TCP and UDP transmission and Flash AMF3 protocol.
 * [JXTA](http://jxta.kenai.com) is a set of open protocols that enable any connected device on the network, ranging from cell phones and wireless PDAs to PCs and servers, to communicate and collaborate in a P2P manner.
 * [Lettuce](https://lettuce.io) is a scalable Redis client for building non-blocking Reactive applications.
-* [Ldaptive](https://ldaptive.org) is a simple, high performance LDAP client that uses Netty for network transport.
+* [Ldaptive](https://www.ldaptive.org) is a simple, high performance LDAP client that uses Netty for network transport.
 * [LittleProxy](http://www.littleshoot.org/littleproxy) is a high-performance HTTP proxy.
 * [LittleShoot](http://www.littleshoot.org) is an open source P2P technology for publishing, searching, and downloading files based on open protocols and open standards.
 * [MessagePack](http://msgpack.org) is a binary-based efficient object serialization library that enables to exchange structured objects between many languages.
