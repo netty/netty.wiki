@@ -307,17 +307,17 @@ First of you need to install [Xcode](https://itunes.apple.com/de/app/xcode/id497
 xcode-select --install
 ```
 
-Use [Homebrew](http://brew.sh/) to install the required packages:
+Clone the `netty-tcnative` repository and use [Homebrew](http://brew.sh/) to install the required packages:
 
 ```bash
-brew install autoconf automake libtool openssl perl ninja golang cmake apr
+git clone https://github.com/netty/netty-tcnative.git
+cd netty-tcnative
+brew bundle
 ```
 
 Build the package and install it into your local Maven repository:
 
 ```bash
-git clone https://github.com/netty/netty-tcnative.git
-cd netty-tcnative
 # To build a specific version: (e.g. netty-tcnative-2.0.0.Final)
 git checkout netty-tcnative-[version]
 # To build a snapshot: (e.g. 2.0.0.Final)
