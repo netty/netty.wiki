@@ -81,7 +81,7 @@ To help us detect these type of problems we would like enhance the current test 
 Netty implements its own jemalloc allocator for pooled allocation, but it lacks observability: providing counters and metrics around the different allocator components
 is both beneficial for monitoring purposes and capacity planning, especially in a containarized world where memory resources should be sized to both maximize utilization
 while keeping utilized resources at minimum.
-An observability often comes at a price, but ideally its impacts should be measurable by its own and carefully designed and implemented to be more lightweight as possible. 
+Observability often comes at a price, but ideally its impacts should be measurable by its own and carefully designed and implemented to be more lightweight as possible. 
 
 
 ## Expected outcomes/benefits/deliverables
