@@ -86,7 +86,7 @@ Observability often comes at a price, but ideally its impacts should be measurab
 
 ## Expected outcomes/benefits/deliverables
 
-To ensure netty can make use of io_uring in the future we need to write a new transport that will make use of the provided API. Due to the fact that this is using C APIs it will needed to be done via JNI (just like the Native Epoll Transport).
+Design, implementing and benchmarking the effectiveness of the proposed metrics with different use cases and their impacts if compared when telemetry isn't used.
 
 ## Required skills
 * Experience with Java and benchmarking
@@ -103,3 +103,25 @@ To ensure netty can make use of io_uring in the future we need to write a new tr
 ## Related resources
 * http://jemalloc.net/
 
+# Implement event loop telemetry
+
+## Description
+Netty comes with its own implementations of different event loop types, but they lack observability: providing counters and metrics on them to allow an external observer
+to understand how they're being used would help users to both tune and acknowledge performance bottleneck of applications or misconfigurations to achieve a target load.
+Observability often comes at a price, but ideally its impacts should be measurable by its own and carefully designed and implemented to be more lightweight as possible. 
+
+
+## Expected outcomes/benefits/deliverables
+
+Design, implementing and benchmarking the effectiveness of the proposed metrics with different use cases and their impacts if compared when telemetry isn't used.
+
+## Required skills
+* Experience with Java and benchmarking
+* [Understanding of queuing theory]
+
+## Complexity: 
+* medium
+
+## Potential mentors
+* Francesco Nigro 
+* Norman Maurer
