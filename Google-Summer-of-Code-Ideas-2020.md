@@ -75,4 +75,31 @@ To help us detect these type of problems we would like enhance the current test 
 * https://github.com/jvm-profiling-tools/async-profiler
 * https://github.com/mariusae/heapster
 
+# Adding allocator telemetry
+
+## Description
+Netty implements its own jemalloc allocator for pooled allocation, but it lacks observability: providing counters and metrics around the different allocator components
+is both beneficial for monitoring purposes and capacity planning, especially in a containarized world where memory resources should be sized to both maximize utilization
+while keeping utilized resources at minimum.
+An observability often comes at a price, but ideally its impacts should be measurable by its own and carefully designed and implemented to be more lightweight as possible. 
+
+
+## Expected outcomes/benefits/deliverables
+
+To ensure netty can make use of io_uring in the future we need to write a new transport that will make use of the provided API. Due to the fact that this is using C APIs it will needed to be done via JNI (just like the Native Epoll Transport).
+
+## Required skills
+* Experience with Java and benchmarking
+* Understanding of jemalloc
+
+## Complexity: 
+* hard
+
+## Potential mentors
+* Francesco Nigro 
+* Norman Maurer
+
+
+## Related resources
+* http://jemalloc.net/
 
