@@ -75,34 +75,6 @@ To help us detect these type of problems we would like enhance the current test 
 * https://github.com/jvm-profiling-tools/async-profiler
 * https://github.com/mariusae/heapster
 
-# Adding allocator telemetry
-
-## Description
-Netty implements its own jemalloc allocator for pooled allocation, but it lacks observability: providing counters and metrics around the different allocator components
-is both beneficial for monitoring purposes and capacity planning, especially in a containarized world where memory resources should be sized to both maximize utilization
-while keeping utilized resources at minimum.
-Observability often comes at a price, but ideally its impacts should be measurable by its own and carefully designed and implemented to be more lightweight as possible. 
-
-
-## Expected outcomes/benefits/deliverables
-
-Design, implementing and benchmarking the effectiveness of the proposed metrics with different use cases and their impacts if compared when telemetry isn't used.
-
-## Required skills
-* Experience with Java and benchmarking
-* Understanding of jemalloc
-
-## Complexity: 
-* hard
-
-## Potential mentors
-* Francesco Nigro 
-* Norman Maurer
-
-
-## Related resources
-* http://jemalloc.net/
-
 # Implement event loop telemetry
 
 ## Description
@@ -118,6 +90,35 @@ Design, implementing and benchmarking the effectiveness of the proposed metrics 
 ## Required skills
 * Experience with Java and benchmarking
 * [Understanding of queuing theory]
+
+## Complexity: 
+* medium
+
+## Potential mentors
+* Francesco Nigro 
+* Norman Maurer
+
+# Implement native event loop telemetry
+
+## Description
+Netty supports various transports out of the box which depending on the Operation System can be used. At the moment it supports:
+
+* NIO Transport - Works on any Platform / OS that has Java support
+* Native Epoll Transport - Works on Linux only and depending on the used Kernel / GLIBC version various features are available
+* Native Kqueue Transport - Works on any BSD in theory, but tested mainly on MacOS. 
+
+The last twos have specific JNI implementations in Netty itself, while the first makes use what Java NIO offers with few changes. 
+Specific metrics and telemetry data could be collected on such native transport implementations that could help observes/troubleshoots a running system.
+
+
+## Expected outcomes/benefits/deliverables
+
+Design, implementing and benchmarking the effectiveness of the proposed metrics with different use cases and their impacts if compared when telemetry isn't used.
+
+## Required skills
+* Experience with Java and benchmarking
+* Experience with Java and C programming languages (including how to use it from Java code == JNI)
+* Understanding of Linux and its network API
 
 ## Complexity: 
 * medium
