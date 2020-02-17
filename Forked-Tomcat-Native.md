@@ -292,7 +292,7 @@ cd netty-tcnative
 git checkout netty-tcnative-[version]
 # To build a snapshot: (e.g. 2.0.0.Final)
 git checkout [branch]
-mvn clean install
+./mvnw clean install
 ```  
 
 ### Building on Linux (s390x)  
@@ -322,7 +322,7 @@ Build the package and install it into your local Maven repository:
 git checkout netty-tcnative-[version]
 # To build a snapshot: (e.g. 2.0.0.Final)
 git checkout [branch]
-mvn clean install
+./mvnw clean install
 ```
 
 ### Building on Windows
@@ -374,7 +374,7 @@ REM To build a specific version: (e.g. netty-tcnative-2.0.0.Final)
 git checkout netty-tcnative-[version]
 REM To build a snapshot: (e.g. 2.0.0.Final)
 git checkout [branch]
-mvn clean install
+mvnw clean install
 ```
 
 ## Creating a new fork
