@@ -3,7 +3,7 @@ Please make sure the newer article appears first (i.e. descending sort by public
 TODO: Highlight recommended readings
 
 ## 2018
-* A serie of articles about Netty (in Chinese) by 闪电侠
+* A series of articles about Netty (in Chinese) by 闪电侠
 
 
   * [netty源码分析之揭开reactor线程的面纱（一）](https://www.jianshu.com/p/0d0eece6d467) "Source code analysis of reactor thread model(1)"
@@ -20,7 +20,7 @@ TODO: Highlight recommended readings
 
 ## 2016
 
-* A serie of articles about Netty (in French) by Laurent Caillette
+* A series of articles about Netty (in French) by Laurent Caillette
 
   * [Netty (1/6)](https://groups.google.com/d/msg/techos/7OhdFbsHOjI/RZs1Ncs0EAAJ)
 
