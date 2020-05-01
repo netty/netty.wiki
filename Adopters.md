@@ -125,7 +125,7 @@ This page lists the organizations who adopted Netty in their projects or product
 * [LeanCloud](https://leancloud.cn/)
   * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
 * [LinkedIn](https://linkedin.com/)
-  * [Rest.li] - A framework for building RESTful architectures at scale.
+  * [Rest.li](https://rest.li/) - A framework for building RESTful architectures at scale.
 * [Patrick Lightbody](https://twitter.com/plightbo)
   * [BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy) - A lightweight embedded Java proxy server, used mainly in automated tests.
 * [Lightbend](http://lightbend.com)
