@@ -126,7 +126,9 @@ This page lists the organizations who adopted Netty in their projects or product
   * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
 * [LinkedIn](https://linkedin.com/)
   * [Rest.li](https://rest.li/) - A framework for building RESTful architectures at scale.
-* [Netty Agents](https://gitlab.com/opentoolset/netty-agents) - Easy to use, message based communication library
+* [Open Toolset](https://gitlab.com/opentoolset)
+  * [Netty Agents](https://gitlab.com/opentoolset/netty-agents) - Easy to use, message based communication library
+  * [ClusterVAS](https://gitlab.com/opentoolset/clustervas) - A docker based node manager and an orchestrator SDK for remotely managing OpenVAS instances
 * [Patrick Lightbody](https://twitter.com/plightbo)
   * [BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy) - A lightweight embedded Java proxy server, used mainly in automated tests.
 * [Lightbend](http://lightbend.com)
