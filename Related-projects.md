@@ -12,6 +12,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Async HTTP Client](https://github.com/AsyncHttpClient/async-http-client) is a simple-to-use library that allows you to execute HTTP requests and process the HTTP responses asynchronously.
 * [Atomix](http://atomix.io/atomix/) is an event-driven framework for coordinating fault-tolerant distributed systems built on the Raft consensus algorithm.
 * [BungeeCord](http://www.spigotmc.org/threads/392/) is the de facto proxy solution for combining multiple Minecraft servers into a cloud / hub system.
+* [ClusterVAS](https://gitlab.com/opentoolset/clustervas) - A docker based node manager and an orchestrator SDK for remotely managing OpenVAS instances (communication layer is built with Netty Agents based on Netty)
 * [Copycat](http://atomix.io/copycat/) is a fault-tolerant state machine replication framework built on the Raft consensus algorithm.
 * [Couchbase](http://www.couchbase.com) is a distributed NoSQL document-oriented database that is optimized for interactive applications. 
 * [Elastic Search](http://www.elasticsearch.org) is a distributed RESTful search engine built on top of Lucene.
@@ -43,6 +44,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Moquette MQTT broker](http://code.google.com/p/moquette-mqtt) Simple MQTT broker that uses Netty for protocol codec.
 * [Naggati](https://github.com/twitter/naggati2) "**it's (DEPRECATED) now**" is a protocol builder for Netty, written in Scala. 
 * [Netflow.io](https://github.com/wasted/netflow) is a Scala/Netty Netflow Collector used at wasted.io
+* [Netty Agents](https://gitlab.com/opentoolset/netty-agents) - Easy to use, message based communication library based on Netty
 * [Netty Tools](https://github.com/cgbystrom/netty-tools) is a small collection of tools useful when working with Netty, which includes various HTTP clients and servers, bandwidth meter, and Thrift RPC processor.
 * [Netty-ICAP Codec](https://github.com/jmimo/netty-icap) is a high performance full RFC3507 compliant ICAP codec implementation. This protocol is mostly used in proxy environments in order to offload work to external servers.
 * [Netty-Livereload](https://github.com/alexvictoor/netty-livereload) is the [Livereload](http://livereload.com/) protocol implementation on Netty WebSocket implementation.
