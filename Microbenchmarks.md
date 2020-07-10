@@ -70,7 +70,7 @@ i.n.m.b.ByteBufAllocatorBenchmark.unpooledHeapAllocAndFree_6_65536      thrpt   
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 993.382 sec - in io.netty.microbench.buffer.ByteBufAllocatorBenchmark
 ```
 
-You can also run the benchmarks directly from your IDE. If you've imported the netty parent project, open the `microbench` subproject and navigate to the `src/test/java/io/netty/microbench` namespace. In the `buffer` namespace, you can run the `ByteBufAllocatorBenchmark` like any other JUnit-based test. The main difference is that (as of now), you can only run the full benchmark at once, not each sub-benchmark individually. You should see the same output in the console as you did see when running it directly through `mvn`.
+You can also run the benchmarks directly from your IDE. If you've imported the netty parent project, open the `microbench` subproject and navigate to the `src/main/java/io/netty/microbench` namespace. In the `buffer` namespace, you can run the `ByteBufAllocatorBenchmark` like any other JUnit-based test. The main difference is that (as of now), you can only run the full benchmark at once, not each sub-benchmark individually. You should see the same output in the console as you did see when running it directly through `mvn`.
 
 ## Writing Benchmarks
 
