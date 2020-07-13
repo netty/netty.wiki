@@ -2,7 +2,7 @@
 public class EpollServer {
         public static void main(String[] args) throws Exception {
             logger.info("port:"+System.getProperty("port", "8007"));
-            logger.info("isUseEpoll:"+System.getProperty("isUserEpoll","true"));
+            logger.info("isUseEpoll:"+System.getProperty("isUseEpoll","true"));
             EventLoopGroup bossGroup;
             EventLoopGroup workerGroup;
             Class          clazz;
