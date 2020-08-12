@@ -6,7 +6,6 @@ Make sure the list contains only open source projects documented in English and 
 * [Apache Flink](flink.apache.org) is a distributed, stateful stream processing framework.
 * [Apache James Server](http://james.apache.org/server) is a modular e-mail server platform that integrates SMTP, POP3, IMAP, and NNTP.
 * [Apache Pulsar](https://pulsar.incubator.apache.org/) is an open-source distributed pub-sub messaging system.
-* [Apache ShardingSphere](http://shardingsphere.apache.org) is an open-source ecosystem consisted of a set of distributed database middleware solutions, including three independent products, JDBC, Proxy & Sidecar (Planning). They all provide functions of data sharding, distributed transaction and database orchestration, applicable in a variety of situations such as Java isomorphism, heterogeneous language and cloud native.
 * [Apache Spark](http://spark.apache.org) is a fast and general purpose cluster compute framework, commonly used for "Big Data" applications.
 * [Apache Tajo](http://tajo.apache.org) is a distributed, fault-tolerance, low-latency, and high throughput SQL engine that provides ETL features and ad-hoc query processing on large-scale data sets. 
 * [Arquillian](http://www.jboss.org/arquillian.html) is an innovative in-container testing platform for the JVM
