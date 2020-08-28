@@ -141,6 +141,9 @@ SOA applications
 * [Maginatics](https://maginatics.com/)
   * Delivers software-only storage platform natively designed for software-defined data centers and my cloud providers.
   * [A tweet by @diwakergupta](https://twitter.com/diwakergupta/status/491338718834196480)
+* [Micronaut](https://micronaut.io/)
+  * A modern, JVM-based, full-stack framework for building modular, easily testable microservice and serverless applications.
+  * The default implementation of Micronaut's http-server and http-client use Netty
 * [Minecraft](https://minecraft.net/)
 * [N2NConnect](http://www.n2nconnect.com/)
   * Market Data - POC
