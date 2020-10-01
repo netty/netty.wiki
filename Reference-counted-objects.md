@@ -238,14 +238,13 @@ public void write(ChannelHandlerContext ctx, Object message, ChannelPromise prom
 
 ## Troubleshooting buffer leaks
 
-The disadvantage of reference counting is that it is easy to leak the reference-counted objects.  Because JVM is not aware of the reference counting Netty implements, it will automatically GC them once they become unreachable even if their reference counts are not zero. An object once garbage collected cannot be resurrected, and thus cannot be returned to the pool it came from and thus will produce memory leak.
+The disadvantage of reference counting is that it is easy to leak the reference-counted objects.  Because the JVM is not aware of the reference counting Netty implements, it will automatically garbage collect them once they become unreachable, even if their reference counts are not zero. An object cannot be resurrected once garbage collected, and thus cannot be returned to the pool it came from and thus will produce a memory leak.
 
-
-Fortunately, despite its difficulty of finding leaks, Netty will by default sample about 1% of buffer allocations to check if there is a leak in your application.  In case of leak, you will find the following log message:
+Fortunately, despite the difficulty of finding leaks, Netty will by default sample about 1% of buffer allocations to check if there is a leak in your application.  In case of leak, you will find the following log message:
 
 > `LEAK: ByteBuf.release() was not called before it's garbage-collected. Enable advanced leak reporting to find out where the leak occurred. To enable advanced leak reporting, specify the JVM option '-Dio.netty.leakDetectionLevel=advanced' or call ResourceLeakDetector.setLevel()`
 
-Relaunch your application with the JVM option mentioned above, then you'll see the recent locations of your application where the leaked buffer was accessed.  The following output shows a leak from our unit test (`XmlFrameDecoderTest.testDecodeWithXml()`):
+Relaunch your application with the JVM option mentioned above and  you will see the recent locations of your application where the leaked buffer was accessed.  The following output shows a leak from our unit test (`XmlFrameDecoderTest.testDecodeWithXml()`):
 
 ```
 Running io.netty.handler.codec.xml.XmlFrameDecoderTest
