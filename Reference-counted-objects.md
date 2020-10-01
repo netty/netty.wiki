@@ -1,17 +1,17 @@
-Since Netty version 4, the life cycle of certain objects are managed by their reference counts, so that Netty can return them (or their shared resources) to an object pool (or an object allocator) as soon as it is not used anymore.  Garbage collection and reference queues do not provide such efficient real-time guarantee of unreachability while reference-counting provides an alternative mechanism at the cost of slight inconvenience.
+Since Netty version 4, the life cycle of certain objects are managed by their reference counts, so that Netty can return them (or their shared resources) to an object pool (or an object allocator) as soon as it is not used anymore.  Garbage collection and reference queues do not provide efficient real-time guarantee of unreachability, while reference-counting provides an alternative mechanism at the cost of slight inconvenience.
 
-[`ByteBuf`](http://netty.io/4.0/api/index.html?io/netty/buffer/ByteBuf.html) is the most notable type which takes advantage of reference counting to improve the allocation and deallocation performance, and this page will explain how reference counting in Netty works using `ByteBuf`.
+[`ByteBuf`](http://netty.io/4.0/api/index.html?io/netty/buffer/ByteBuf.html) is the most notable type taking advantage of reference counting to improve the allocation and deallocation performance, and this page will explain how reference counting in Netty works using `ByteBuf`.
 
 ## Basics of reference counting
 
-The initial reference count of a new reference-counted object is 1:
+The initial reference count of a reference-counted object is 1:
 
 ```java
 ByteBuf buf = ctx.alloc().directBuffer();
 assert buf.refCnt() == 1;
 ```
 
-When you release the reference-counted object, its reference count is decreased by 1.  If the reference count reaches at 0, the reference-counted object is deallocated or returned to the object pool it came from:
+When you release the reference-counted object, its reference count is decreased by 1.  If the reference count reaches 0, the reference-counted object is deallocated or returned to the object pool it came from:
 
 ```java
 assert buf.refCnt() == 1;
