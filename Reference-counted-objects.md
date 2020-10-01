@@ -23,7 +23,7 @@ assert buf.refCnt() == 0;
 
 ### Dangling reference
 
-Attempting to access the reference-counted object whose reference count is 0 will trigger an `IllegalReferenceCountException`:
+Attempting to access the reference-counted object, whose reference count is 0, will trigger an `IllegalReferenceCountException`:
 
 ```java
 assert buf.refCnt() == 0;
@@ -37,7 +37,7 @@ try {
 
 ### Increasing the reference count
 
-A reference count can also be incremented via the `retain()` operation as long as it is not destroyed yet:
+A reference count can also be incremented via the `retain()` operation, as long as it is not yet destroyed:
 
 ```java
 ByteBuf buf = ctx.alloc().directBuffer();
@@ -53,7 +53,7 @@ assert buf.refCnt() == 1;
 
 ### Who destroys it?
 
-The general rule of thumb is that the party who accesses a reference-counted object lastly is responsible for the destruction of the reference-counted object. More specifically:
+The general rule of thumb is that the party that accesses a reference-counted object last is also responsible for the destruction of that reference-counted object. Specifically:
 
 * If a [sending] component is supposed to pass a reference-counted object to another [receiving] component, the sending component usually does not need to destroy it but defers that decision to the receiving component.
 * If a component consumes a reference-counted object and knows nothing else will access it anymore (i.e., does not pass along a reference to yet another component), the component should destroy it.
@@ -103,7 +103,7 @@ public void main() {
 
 ### Derived buffers
 
-`ByteBuf.duplicate()`, `ByteBuf.slice()` and `ByteBuf.order(ByteOrder)` create a _derived_ buffer which shares the memory region of the parent buffer.  A derived buffer does not have its own reference count but shares the reference count of the parent buffer.
+`ByteBuf.duplicate()`, `ByteBuf.slice()` and `ByteBuf.order(ByteOrder)` create a _derived_ buffer which shares the memory region of the parent buffer.  A derived buffer does not have its own reference count, but shares the reference count of the parent buffer.
 
 ```java
 ByteBuf parent = ctx.alloc().directBuffer();
@@ -114,9 +114,9 @@ assert parent.refCnt() == 1;
 assert derived.refCnt() == 1;
 ```
 
-In contrast, `ByteBuf.copy()` and `ByteBuf.readBytes(int)` are _not derived_ buffers.  The returned `ByteBuf` is allocated will need to be released.
+In contrast, `ByteBuf.copy()` and `ByteBuf.readBytes(int)` are _not derived_ buffers.  The returned `ByteBuf` is allocated and will need to be released.
 
-Note that a parent buffer and its derived buffers share the same reference count, and the reference count does not increase when a derived buffer is created.  Therefore, if you are going to pass a derived buffer to other component of your application, you'll have to call `retain()` it first.
+Note that a parent buffer and its derived buffers share the same reference count, and the reference count does not increase when a derived buffer is created.  Therefore, if you are going to pass a derived buffer to an other component of your application, you will have to call `retain()` on it first.
 
 ```java
 ByteBuf parent = ctx.alloc().directBuffer(512);
