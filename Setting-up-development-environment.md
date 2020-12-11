@@ -72,7 +72,7 @@ The Netty project licenses
 
 ## Set up Eclipse with M2E and Java 7/8
 
-1. Ensure to use the 64-bit version of Eclipse.
+1. Ensure you are using the 64-bit version of Eclipse.
 1. [Download os-maven-plugin](http://repo1.maven.org/maven2/kr/motd/maven/os-maven-plugin/1.5.0.Final/os-maven-plugin-1.5.0.Final.jar) and put it into `<ECLIPSE_INSTALLATION_DIR>/plugins` (Eclipse 4.5) or `<ECLIPSE_INSTALLATION_DIR>/dropins` (Eclipse 4.6) directory to work around the problem where m2e does not evaluate an extension specified in our `pom.xml`.  (Unlike its name, it's both a Maven plugin and an Eclipse plugin.)
 1. Import the project via the 'File → Import... → Existing Maven Projects' menu.
 1. Netty project Maven `pom.xml` settings dictate the use of Java SE 1.6, while implicitly using Java 7/8 (1.7/1.8) features if present.  This may result in compilation errors in Eclipse.  There are two ways to work around this problem:
