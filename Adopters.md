@@ -171,7 +171,7 @@ SOA applications
   * Uses Netty as a communication layer for multiplayer games.
 * [Pivotal](http://gopivotal.com)
   * [Project Reactor](https://github.com/reactor/reactor) - a foundation for reactive fastdata applications on the JVM
-* [Presto](http://prestosql.io) - Distributed SQL query engine for big data
+* [Trino (formerly Presto SQL)](http://trino.io) - Distributed SQL query engine for big data
 * [R3](https://www.r3.com/)
   * [Corda](https://www.corda.net/) - a distributed ledger / blockchain platform with smart contracts that can be written in Java and other JVM languages
 * [Ratpack](https://ratpack.io) - HTTP application framework
