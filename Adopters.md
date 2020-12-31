@@ -122,6 +122,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * A mobile messenger over 100 million people use.  They built their Android push server with Netty.
 * [Layer](https://layer.com/)
   * Uses Netty as the communication layer for [client API](http://blog.layer.com/introducing-layer-client-api/) (a [REST](https://developer.layer.com/docs/client/rest) and [WebSocket API](https://developer.layer.com/docs/client/websockets)) for messaging platform
+* [Lettuce.IO Redis Client](https://lettuce.io/)
+  * Lettuce is a fully non-blocking Redis client built with netty providing Reactive, Asynchronous and Synchronous Data Access.
 * [LeanCloud](https://leancloud.cn/)
   * Netty is used as the foundation of push and instant messaging services of [LeanMessage](https://leancloud.cn/features/message.html), serving WebSockets and other protocols for clients from various platform
 * [LinkedIn](https://linkedin.com/)
