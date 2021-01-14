@@ -75,11 +75,11 @@ To build the native transport, you need to use Linux with 64-bit kernel 2.6 or h
 ```bash
 # RHEL/CentOS/Fedora:
 sudo yum install autoconf automake libtool make tar \
-                 glibc-devel libaio-devel \
+                 glibc-devel \
                  libgcc.i686 glibc-devel.i686
 # Debian/Ubuntu:
 sudo apt-get install autoconf automake libtool make tar \
-                     gcc-multilib libaio-dev
+                     gcc-multilib
 ```
 
 ### Building the MacOS/BSD native transport
