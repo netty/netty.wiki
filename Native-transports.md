@@ -79,7 +79,7 @@ sudo yum install autoconf automake libtool make tar \
                  libgcc.i686 glibc-devel.i686
 # Debian/Ubuntu:
 sudo apt-get install autoconf automake libtool make tar \
-                     gcc-multilib
+                     gcc
 ```
 
 ### Building the MacOS/BSD native transport
