@@ -157,6 +157,8 @@ SOA applications
   * [RxNetty](https://github.com/Netflix/RxNetty) - the Reactive extension (Rx) adaptor for Netty
 * [Neo4j](http://neo4j.com)
   * [Neo4j](http://neo4j.com) - Graph database
+* [NetHunt](https://nethunt.com/)
+  * [NetHunt](https://nethunt.com/web/) - Gmail CRM.
 * [Nike](https://www.nike.com)
   * [Riposte](https://github.com/Nike-Inc/riposte) - a Netty-based microservice framework for rapid development of production-ready HTTP APIs
 * [Nomad Digital](http://nomad-digital.com)
