@@ -1,4 +1,4 @@
-# TCP Fast Open
+## Preface
 
 TCP Fast Open, or TFO for short, is an extension to the TCP protocol that allow a small amount of data to be sent alongside the initial SYN packet, when a TCP connection is being established.
 This can save round-trips and reduce response time in certain cases.
@@ -11,7 +11,7 @@ Whether this is the case, depends on the protocol and the application.
 One important use case where idempotency is guaranteed, is the TLS Client Hello message.
 This is the first message that a client sends to a server, to initiate the TLS handshake.
 This saves a round-trip when establishing TLS connections.
-Since version 4.1.61, the `SslHandler` in Netty will automatically take advantage of TFO when available.
+Since version `???`, the `SslHandler` in Netty will automatically take advantage of TFO when available.
 
 ## Enabling TFO
 
