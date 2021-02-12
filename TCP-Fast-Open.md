@@ -26,19 +26,23 @@ The file may contain one of the following values:
 
 The setting can be changed by writing the derised configuration value to the file as the `root` user.
 
-The second step to enable TFO, is to set the Netty `ChannelOption.TCP_FASTOPEN_CONNECT` to `true`.
+The second step is to enable TFO in Netty.
+This is done in different ways for servers and clients.
 
-For servers, you set this as a child option on the `ServerBootstrap`:
+For servers, you set the `EpollChannelOption.TCP_FASTOPEN` as a child option on the `ServerBootstrap`:
 
 ```java
 ServerBootstrap sb = ...;
-sb.childOption(ChannelOption.TCP_FASTOPEN_CONNECT, true);
+sb.childOption(EpollChannelOption.TCP_FASTOPEN, maxPendingFastOpen);
 ```
 
 And that's all it takes.
+The option specifies how many fast-open requests can be pending on the socket at any one time.
+This limits the system resources that can be tied up in fast-open payloads for connections that haven't been established.
+See the [Passive Open appendix to RFC 7413](https://tools.ietf.org/html/rfc7413#appendix-A.2) for reference.
 
 For clients, the situation is a little more involved.
-You first set this as an option on `Bootstrap`:
+You first set the `ChannelOption.TCP_FASTOPEN_CONNECT` option to `true` on `Bootstrap`:
 
 ```java
 Bootstrap cb = ...;
