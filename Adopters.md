@@ -61,6 +61,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * [Robust and scalable distributed queries with DSE Search 4.0](http://www.datastax.com/dev/blog/robust-and-scalable-distributed-queries)
 * [Datawire](https://www.datawire.io/)
   * [Quark](https://github.com/datawire/quark) - A specialized language for defining and implementing communication protocols and microservices in multiple languages
+* [Dream11](https://dream11.com)
+  * Use Netty for Edge layer
 * [Droplr](http://www.droplr.com)
   * Using Netty for their HTTP API.
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
