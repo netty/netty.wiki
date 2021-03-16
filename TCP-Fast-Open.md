@@ -11,7 +11,7 @@ Whether this is the case, depends on the protocol and the application.
 One important use case where idempotency is guaranteed, is the TLS Client Hello message.
 This is the first message that a client sends to a server, to initiate the TLS handshake.
 This saves a round-trip when establishing TLS connections.
-Since version `???`, the `SslHandler` in Netty will automatically take advantage of TFO when available.
+Since version `4.1.61.Final`, the `SslHandler` in Netty will automatically take advantage of TFO when available.
 
 ## Enabling TFO
 
@@ -29,11 +29,11 @@ The setting can be changed by writing the derised configuration value to the fil
 The second step is to enable TFO in Netty.
 This is done in different ways for servers and clients.
 
-For servers, you set the `EpollChannelOption.TCP_FASTOPEN` as a child option on the `ServerBootstrap`:
+For servers, you set the `EpollChannelOption.TCP_FASTOPEN` as an option on the `ServerBootstrap`:
 
 ```java
 ServerBootstrap sb = ...;
-sb.childOption(EpollChannelOption.TCP_FASTOPEN, maxPendingFastOpen);
+sb.option(EpollChannelOption.TCP_FASTOPEN, maxPendingFastOpen);
 ```
 
 And that's all it takes.
