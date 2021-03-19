@@ -266,8 +266,21 @@ public class TimeServerHandler extends ChannelInboundHandlerAdapter {
    ```java
    f.addListener(ChannelFutureListener.CLOSE);
    ```
+2. You can now copy a copy of the `DiscardServer` class code and put this line 
 
-To test if our time server works as expected, you can use the UNIX `rdate` command: 
+   ```java
+   ch.pipeline().addLast(new DiscardServerHandler());
+   ```
+
+   Replace with 
+
+   ```java
+   ch.pipeline().addLast(new TimeServerHandler());
+   ```
+
+   If everything goes as we expect, it will start working as promised 
+
+To test if our time server works as expected, you can use the UNIX `rdate` command. Don't struggle,you can skip this step and write the client directly: 
 
 ```
 $ rdate -o <port> -p <host>
