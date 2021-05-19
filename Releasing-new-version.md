@@ -83,8 +83,9 @@ If you don't have Awestruct installed yet the easiest way to do so is to use [bu
 gem install bundler
 ```
 
-After this is done ensure you have all dependencies installed by executing bundle in the `Netty-website` directory.
+After this is done ensure you have all dependencies installed by executing bundle in the `netty-website` directory.
 This will take care of installing all the needed dependencies and Awestruct itself.
+Note, if you don't want bundler to install the dependencies system-wide, you can tell it to keep them local to the `netty-website` directory by running `bundle config set --local path .bundle` inside the `netty-website` directory.
 
 ```
 bundle
@@ -117,7 +118,7 @@ Try to generate the web site to confirm that the new version shows up in the gen
 This can done via:
 
 ```
-awestruct -d -u https://netty.io
+bundle exec awestruct -d -u https://netty.io
 ```
 
 Now you should be able to access the website via http://localhost:4242.
