@@ -61,6 +61,7 @@ Once the script completes the release of netty itself is done and it will be "pr
 Now it's time to copy over all the apidocs and xref files to the netty website (if you didn't checkout the website yet read [Update the web site|Releasing-new-version#update-the-web-site]).
 
 For this we have another script that you need to run:
+
 ```
 ./scripts/generate_docs.sh ../netty-website netty-4.1.64.Final
 ```
