@@ -115,15 +115,14 @@ bundle
 
 ```
 releases:
-  - version: 5.0.0.Alpha1
-    date: 22-Dec-2013
-    stable: false
-    branch: master
-  - version: 4.0.21.Final
-    date: 01-Jul-2014
+  - version: 4.1.65.Final
+    date: 19-May-2021
+    stable: stable
+  - version: 4.0.56.Final
+    date: 05-Feb-2018
     stable: true
-  - version: 3.9.2.Final
-    date: 11-Jun-2014
+  - version: 3.10.6.Final
+    date: 29-Jun-2016
     stable: true
 ```
 
