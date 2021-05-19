@@ -159,4 +159,13 @@ _bin/deploy.sh
 
 ## [[Netty/TomcatNative|Forked-Tomcat-Native]]
 
+
+
 TODO: Write me
+
+## Netty/Incubator/Transport/Native/io_uring
+
+The release procedure is fully automated via GitHub Actions. To start a release all you need to do is to run the [GitHub Action release workflow](https://github.com/netty/netty-incubator-transport-io_uring/actions/workflows/ci-release.yml). 
+The workflow will take care of building all the native libraries and also the normal jars. Once complete it will automatically stage everything to the [nexus staging repository](https://oss.sonatype.org) and release it to central maven.
+
+Nothing needs to be done manually, that said you may consider writing a release announcement and push it to the website.
