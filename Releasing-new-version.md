@@ -17,94 +17,53 @@
           <id>sonatype-nexus-staging</id>
           <username>myusername</username>
           <password>mypassword</password>
-          <configuration>
-            <httpHeaders>
-              <!--
-                Override User-Agent header which is used when deploying an artifact
-                so that Sonatype Nexus does not create multiple staging repositories
-                when artifacts are deployed from different platforms (e.g. Linux and OSX).
-              -->
-              <property>
-                <name>User-Agent</name>
-                <value>Apache-Maven</value>
-              </property>
-            </httpHeaders>
-          </configuration>
         </server>
       </servers>
       ...
     </settings>
     ```
 
-## Standard Maven release procedure
+## Netty 4.x
 
-You must be familiar with the standard Maven release procedure, which uses [maven-release-plugin](http://maven.apache.org/maven-release/maven-release-plugin/):
+The release procedure is currently a mix of executing a GitHub Action workflow and running a few scripts to finish the release process on macOS (64-bit). Install [[the required packages|Setting-up-development-environment#install-the-necessary-build-tools]] as well.
 
-1. [Stage the new release](https://docs.sonatype.org/display/Repository/Stage+a+Release) into the staging repository.
-1. Verify the staged files are all good.  If not, [drop the staging repository](https://docs.sonatype.org/display/Repository/Dropping+a+Staging+Repository) and try again.
-1. [Close the staging repository](https://docs.sonatype.org/display/Repository/Closing+a+Staging+Repository) so that no more modifications are made into the staging repository.
-1. [Release the staging repository](https://docs.sonatype.org/display/Repository/Releasing+a+Staging+Repository) so that the new release is synchronized into the Maven central repository.
+### Start the release process using GitHub Actions
 
-## Netty 3
+The release is mostly automated these days (and will be fully automated in the future hopefully). To start a release all you need to do is to run the [GitHub Action release workflow](https://github.com/netty/netty/actions/workflows/ci-release.yml). 
+The workflow will take care of building all the native libraries and also the normal jars. Once complete it will automatically stage everything to the [nexus staging repository](https://oss.sonatype.org). 
+Monitor the [GitHub Action release workflow](https://github.com/netty/netty/actions/workflows/ci-release.yml) and wait till it's complete. 
 
-Following the standard Maven release procedure should be enough.
+### Finish the release
+Netty 4.x releases must be done by using OpenJDK8 which can be downloaded from [AdoptOpenJDK](https://adoptopenjdk.net). Once downloaded and installed create a `JAVA8_HOME` env which points to the installation. 
 
-## Netty 4 and beyond
+For example:
 
-The release procedure must be performed from 64-bit [RHEL 6 or its derivatives] so that we can easily ensure the ABI compatibility of the native libraries we ship. Install [[the required packages|Setting-up-development-environment#install-the-necessary-build-tools]] as well.
+```
+export JAVA8_HOME=/Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/Home
+```
 
-## [[Netty/TomcatNative|Forked-Tomcat-Native]]
+Once this is done you are ready to finish the release.
 
-Because we ship both Linux and Mac OS X artifacts, the release procedure is even more complicated.
+First get the name of the current staged release (this release was staged by the GitHub workflow before).
 
-1. Perform a release from 64-bit [RHEL 6 or its derivatives] like you did for Netty 4.  However, do not close the staging repository just yet. Write down the repository name which was used for staging (like onetty-1102).
-1. On your Mac OS X and 64-bit Windows, whose build environment is set up as documented [[here|Forked-Tomcat-Native]], run the following commands to deploy the release artifacts to the staging repository:
+```
+./scripts/list_staged_release.sh
+```
 
-    ```
-    $ git checkout netty-tcnative-[version]
-    ... You'll get a warning about detached HEAD ...
-    $ mvn -Psonatype-oss-release -DskipAll=true clean package gpg:sign org.sonatype.plugins:nexus-staging-maven-plugin:deploy \\ 
-    -DstagingRepositoryId=ionetty-1102 -DnexusUrl=https://oss.sonatype.org -DserverId=sonatype-nexus-staging
-    ... The artifact with OSX or Windows native library will be deployed. ...
-    ... Please replace ionetty-1102 with the correct id.  ...
-    ```
+Now with this staging id you can run the script to finish the release. The script takes the staging id as first argument and the name of the tag as the second. So for example if you would try to finish the release of netty 4.1.64.Final you would run the following command:
 
-1. Make sure both the Linux, Mac OS X, and Windows artifacts have been deployed into the same staging repositories.  If they are deployed into two or three different staging repositories, drop them all and figure out what was the problem.
-1. If all three JARs (e.g. `netty-tcnative-1.1.30.Fork1-linux-x86_64.jar`, `netty-tcnative-1.1.30.Fork1-osx-x86_64.jar`, and `netty-tcnative-1.1.30-Fork1-windows-x86_64.jar`) exist in the same staging repository, close and release the staging repository.
+```
+./scripts/finish_release.sh ionetty-1395 netty-4.1.64.Final
+```
 
-## Close the milestone in Github
+Once the script completes the release of netty itself is done and it will be "promoted" to maven central.
 
-Go [here](https://github.com/netty/netty/milestones) to close the released milestone.
+Now it's time to copy over all the apidocs and xref files to the netty website (if you didn't checkout the website yet read [Update the web site|Releasing-new-version#update-the-web-site]).
 
-## Upload a tarball
-
-We use [bintray.com](https://bintray.com/netty/downloads/netty/view) for hosting tarballs.
-
-1. Log in with your account.
-1. [Add a new version](https://bintray.com/netty/downloads/netty/new/version).
-   1. Type the version number and release date.  Note that the release date format is `dd/mm/yyyy`.
-   1. Click the 'Create Version' button.
-1. Put additional information to the newly created version.
-   1. Type the name of the Git tag in the 'VCS tag' field. (e.g. `netty-4.1.0.Beta1`) 
-   1. Click the 'Update Version' button.
-1. Go to [the download page](https://bintray.com/netty/downloads/netty/view).
-1. Click the link to the version you've just created, which will lead you to the version page.
-1. Upload the tarball file.
-   1. Click the 'Upload Files' link.
-   1. Upload the tarball file (e.g. `netty-4.1.0.Beta1.tar.bz2`) by dragging and dropping the file into the 'Drag files here' area.
-   1. Click the 'Save Changes' button once the upload is finished.
-1. Publish the tarball file.
-   1. Bintray will warn you that you have 1 unpublished item. Click the 'Publish' button.
-1. Add the published tarball to the download list.
-   1. You've uploaded the tarball successfully, but the page will say 'No direct downloads selected for this package.'  It is because you did not make the tarball file visible in the download list.
-   1. Click the 'Files' tab.  You will see the tarball file you've uploaded.
-   1. Move your mouse cursor over the 'Actions' link of the tarball file, which will display a submenu.
-   1. Click the 'Show in download list'.
-   1. Now go back to the 'General' tab. Your tarball should be visible in the direct download list.
-
-## Update the 'new and noteworthy' page
-
-We have a dedicated 'new and noteworthy' page for each minor versions.  Add or update it if necessary.  If you added one, add it also to [[New and noteworthy]] list.
+For this we have another script that you need to run:
+```
+./scripts/generate_docs.sh ../netty-website netty-4.1.64.Final
+```
 
 ## Update the web site
 
@@ -133,30 +92,28 @@ releases:
     stable: true
 ```
 
-Update it with the new version number and release date.  You could also update the stability and the Git branch if necessary.
+Update it with the new version number and release date. 
 
-Try to generate the web site to confirm that the new version shows up in the generated web site.  The generated web site is located in the `_site` directory and you can browse it from your favorite web browser by opening `_site/index.html`.
+After this add a new entry to the news/ folder which has the release details.
+Make sure the file name does not contains a dot (.) or a whitespace (e.g. OK: `2014-07-04-4-1-0-Beta1-released.html.md` NOT OK: `2014-07-04-4.1.0.Beta1-released.html.md`
 
-```
-_bin/clean.sh
-_bin/generate.sh
-```
 
-Update the Javadoc and Xref to the latest one.  You can copy them from your `netty/target/checkout/all/target` directory:
+Try to generate the web site to confirm that the new version shows up in the generated web site.
 
-```bash
-cd 4.1 # or the version you are working on
-rsync -aiP --delete ~/Workspace/netty/target/checkout/all/target/api .  # Note no trailing slash!
-rsync -aiP --delete ~/Workspace/netty/target/checkout/all/target/xref . # Note no trailing slash!
-git add -A .
-cd ..
-```
-
-Also, don't forget to add `_config/site.yml` we updated to the Git index when you commit:
+This can done via:
 
 ```
-git add _config/site.yml
-git commit -m "Release 4.1.0.Beta1"
+awestruct -d -u https://netty.io
+```
+
+Now you should be able to access the website via http://localhost:4242.
+
+
+If everything looks like expected its time to commit the changes:
+
+```
+git add *
+git commit -m "Release 4.1.64.Final"
 git push
 ```
 
@@ -166,14 +123,6 @@ Now you are ready to push the web site:
 _bin/deploy.sh
 ```
 
-## Make an announcement
+## [[Netty/TomcatNative|Forked-Tomcat-Native]]
 
-Write a blog post.  The blog posts are located in the `news` directory of the web site project.
-
-Make sure the file name does not contains a dot (.) or a whitespace (e.g. OK: `2014-07-04-4-1-0-Beta1-released.html.md` NOT OK: `2014-07-04-4.1.0.Beta1-released.html.md`
-
-Deploy the new blog post using the `_bin/deploy.sh` script.
-
-Once the new blog post is up, make another announcement via your personal Twitter account, and retweet it using our official Twitter account.
-
-[RHEL 6 or its derivatives]: http://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux_derivatives
+TODO: Write me
