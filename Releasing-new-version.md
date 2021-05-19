@@ -76,6 +76,20 @@ git clone git@github.com:netty/netty-website.git
 cd netty-website
 ```
 
+
+If you don't have Awestruct installed yet the easiest way to do so is to use [bundler](https://bundler.io):
+
+```
+gem install bundler
+```
+
+After this is done ensure you have all dependencies installed by executing bundle in the `Netty-website` directory.
+This will take care of installing all the needed dependencies and Awestruct itself.
+
+```
+bundle
+```
+
 `_config/site.yml` contains important metadata about the latest Netty versions.  For example, it has the following section:
 
 ```
