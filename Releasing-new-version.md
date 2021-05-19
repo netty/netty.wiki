@@ -23,7 +23,7 @@
     </settings>
     ```
 
-## Netty 4.x
+## [Netty 4.x](https://github.com/netty/netty)
 
 The release procedure is currently a mix of executing a GitHub Action workflow and running a few scripts to finish the release process on macOS (64-bit). Install [[the required packages|Setting-up-development-environment#install-the-necessary-build-tools]] as well.
 
@@ -159,13 +159,47 @@ _bin/deploy.sh
 
 ## [[Netty/TomcatNative|Forked-Tomcat-Native]]
 
-
-
 TODO: Write me
 
-## Netty/Incubator/Transport/Native/io_uring
+## [Netty/Incubator/Transport/Native/io_uring](https://github.com/netty/netty-incubator-transport-io_uring)
 
 The release procedure is fully automated via GitHub Actions. To start a release all you need to do is to run the [GitHub Action release workflow](https://github.com/netty/netty-incubator-transport-io_uring/actions/workflows/ci-release.yml). 
 The workflow will take care of building all the native libraries and also the normal jars. Once complete it will automatically stage everything to the [nexus staging repository](https://oss.sonatype.org) and release it to central maven.
 
 Nothing needs to be done manually, that said you may consider writing a release announcement and push it to the website.
+
+
+## [Netty/Incubator/Codec/Quic](https://github.com/netty/netty-incubator-codec-quic)
+
+The release procedure is currently a mix of executing a GitHub Action workflow and running a few scripts to finish the release process on macOS (64-bit). Install [[the required packages|Setting-up-development-environment#install-the-necessary-build-tools]] as well.
+
+### Start the release process using GitHub Actions
+
+The release is mostly automated these days (and will be fully automated in the future hopefully). To start a release all you need to do is to run the [GitHub Action release workflow](https://github.com/netty/netty-incubator-codec-quic/actions/workflows/ci-release.yml). 
+The workflow will take care of building all the native libraries and also the normal jars. Once complete it will automatically stage everything to the [nexus staging repository](https://oss.sonatype.org). 
+Monitor the [GitHub Action release workflow](https://github.com/netty/netty-incubator-codec-quic/actions/workflows/ci-release.yml) and wait till it's complete. 
+
+### Finish the release
+Netty/Incubator/Codec/Quic releases must be done by using OpenJDK8 which can be downloaded from [AdoptOpenJDK](https://adoptopenjdk.net). Once downloaded and installed create a `JAVA8_HOME` env which points to the installation. 
+
+For example:
+
+```
+export JAVA8_HOME=/Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/Home
+```
+
+Once this is done you are ready to finish the release.
+
+First get the name of the current staged release (this release was staged by the GitHub workflow before).
+
+```
+./scripts/list_staged_release.sh
+```
+
+Now with this staging id you can run the script to finish the release. The script takes the staging id as first argument and the name of the tag as the second. So for example if you would try to finish the release of netty-incubator-codec-quic 0.0.13.Final you would run the following command:
+
+```
+./scripts/finish_release.sh ionetty-1398 netty-incubator-codec-quic-0.0.13.Final
+```
+
+Once the script completes the release of netty itself is done and it will be "promoted" to maven central.
