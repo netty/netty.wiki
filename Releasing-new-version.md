@@ -65,6 +65,25 @@ For this we have another script that you need to run:
 ./scripts/generate_docs.sh ../netty-website netty-4.1.64.Final
 ```
 
+### What to do in case of failure ?
+
+It is possible the `scripts/finish_release.sh` may fail as the validation failed:
+
+```
+[ERROR] Failed to execute goal org.sonatype.plugins:nexus-staging-maven-plugin:1.6.8:rc-close (default-cli) on project netty-parent: Could not perform action: there are failing staging rules!: Staging rules failure! -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR]
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :netty-parent
+```
+
+In this case login to https://oss.sonatype.org and check why the validation failed and fix it. Once done re-run the script.
+
 ## Update the web site
 
 Our official web site is built with [Awestruct](http://awestruct.org/). Please make sure you are familiar with Awestruct and its related markup languages such as [HAML](http://haml.info/) and Markdown.
