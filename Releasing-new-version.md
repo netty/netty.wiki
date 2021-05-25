@@ -169,6 +169,20 @@ The workflow will take care of building all the native libraries and also the no
 Nothing needs to be done manually, that said you may consider writing a release announcement and push it to the website.
 
 
+## [Netty/Incubator/Codec/Http3](https://github.com/netty/netty-incubator-codec-http3)
+
+The release procedure is fully automated via GitHub Actions. To start a release all you need to do is to run the [GitHub Action release workflow](https://github.com/netty/netty-incubator-codec-http3/actions/workflows/ci-release.yml). 
+The workflow will take care of building all the native libraries and also the normal jars. Once complete it will automatically stage everything to the [nexus staging repository](https://oss.sonatype.org) and release it to central maven.
+
+Nothing needs to be done manually, that said you may consider writing a release announcement and push it to the website.
+
+## [h3spec-maven-plugin](https://github.com/netty/netty-incubator-h3spec-maven-plugin)
+
+The release procedure is fully automated via GitHub Actions. To start a release all you need to do is to run the [GitHub Action release workflow](https://github.com/netty/netty-incubator-h3spec-maven-plugin/actions/workflows/ci-release.yml). 
+The workflow will take care of building all the native libraries and also the normal jars. Once complete it will automatically stage everything to the [nexus staging repository](https://oss.sonatype.org) and release it to central maven.
+
+Nothing needs to be done manually, that said you may consider writing a release announcement and push it to the website.
+
 ## [Netty/Incubator/Codec/Quic](https://github.com/netty/netty-incubator-codec-quic)
 
 The release procedure is currently a mix of executing a GitHub Action workflow and running a few scripts to finish the release process on macOS (64-bit). Install [[the required packages|Setting-up-development-environment#install-the-necessary-build-tools]] as well.
