@@ -97,6 +97,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Graylog](https://www.graylog.org/)
   * [Open source log management](https://github.com/Graylog2/)
 * [GLU Mobile](https://www.glu.com/)
+* [Jagornet DHCP Server](https://jagornet.com/)
+  * [Open source DHCPv4/DHCPv6 server](https://github.com/jagornet/dhcp)
 * [javadoc.io](https://javadoc.io)
   * free javadoc hosting for opensource projects
 * [Jooby](http://jooby.org)
