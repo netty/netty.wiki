@@ -36,3 +36,14 @@ In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a spe
 ### Future.addListeners(...) / removeListener(...) / removeListeners(...) removed
 
 We removed the ability to remove previous added listeners. This feature was not really used and so it allowed us to remove some complexity and remove some API surface. 
+
+### ChannelPipeline.add*(EventExecutorGroup...) removed
+
+In netty 4.x we added the ability to add `ChannelHandler`s to a `ChannelPipeline` with an explicit `EventExecutorGroup`. While this seemed like a good idea it turned out that it has quite some problems when it comes to life-cycles:
+
+- `handlerRemoved(...)` , `handlerAdded(...)` may be called at the "wrong time". This can result in a lot of problems. At worse it could mean that `handlerRemoved(...)` is called and the handler frees some native memory as it expect that the handler will never used anymore. What could happen here is that after it is called `channelRead(...)` may be called which then try to access the previous freed memory and so crash the JVM.
+- correctly implement "visibility" in terms of concurrent access / modifications of the pipeline is quite problematic as well.
+
+With this in mind we realised that really what the user mostly want is to have the incoming messages handled by another thread to process the business-logic. This is better be done in a custom implementation provided by the user as the user has a better handle on when things can be destroyed or not.
+
+
