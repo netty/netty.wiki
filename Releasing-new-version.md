@@ -151,11 +151,7 @@ git commit -m "Release 4.1.64.Final"
 git push
 ```
 
-Now you are ready to push the web site:
-
-```
-_bin/deploy.sh
-```
+After this the website will be automatically build and deployed by a GitHub action.
 
 ## [[Netty/TomcatNative|Forked-Tomcat-Native]]
 
