@@ -28,6 +28,14 @@ Netty project team uses [IntelliJ IDEA](http://www.jetbrains.com/idea/) as the p
 
 If you are on 64-bit operating system, use the 64-bit version of IntelliJ IDEA.  For instance, the start menu shortcut points to the 32-bit binary even if you are using 64-bit Windows.  You'll have to find the `idea64.exe` in the installation directory and use it instead.  Otherwise, you'll see IntelliJ IDEA complains that it cannot find `io.netty:netty-tcnative:windows-x86_32`.
 
+### Uncheck `Use --release …` compiler setting
+
+Netty versions 4.1 and older target Java 6 as the minimum required Java version, and thus needs to compile to Java 6 byte code.
+However, for performance, the code base also includes references to newer Java APIs, appropriately guarded with runtime version checks.
+For this reason, Netty has to be compiled with `--source` and `--target` flags, but IntelliJ will by default use the newer `--release` flag instead, which also enables API version checks.
+
+Using the `--release` flag will cause IntelliJ to produce compilation errors when building the Netty project, so it has to be disabled in the [Compiler Settings dialog](https://www.jetbrains.com/help/idea/troubleshooting-common-maven-issues.html#check_compiler_settings).
+
 ### Code style
 
 Download [this code style configuration](http://netty.io/files/IntelliJ%20IDEA%20Code%20Style.zip) and unzip `Netty project.xml` into `<IntelliJ config directory>/codestyles` directory.  Choose 'Netty project' as the default code style.
