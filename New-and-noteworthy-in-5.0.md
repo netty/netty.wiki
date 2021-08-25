@@ -46,4 +46,9 @@ In netty 4.x we added the ability to add `ChannelHandler`s to a `ChannelPipeline
 
 With this in mind we realised that really what the user mostly want is to have the incoming messages handled by another thread to process the business-logic. This is better be done in a custom implementation provided by the user as the user has a better handle on when things can be destroyed or not.
 
+### Channel.eventLoop() renamed to Channel.executor()
+
+In netty 5.x we added the `executor()` method to `ChannelOutboundInvoker` and as this method returns `EventExecutor` we did decide to remove the `eventLoop()` method from `Channel` and just override `executor()` to return `EventLoop` for `Channel`. 
+
+
 
