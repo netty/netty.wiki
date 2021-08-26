@@ -33,9 +33,10 @@ In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a spe
 * wait() / sync() operations were not supported at all.
 * Some operations would allow to use the `VoidChannelPromise` and some not.
 
-### Future.addListeners(...) / removeListener(...) / removeListeners(...) removed
+### API changes to Promise and Future
 
-We removed the ability to remove previous added listeners. This feature was not really used and so it allowed us to remove some complexity and remove some API surface. 
+* The `Future.addListeners()`, `Future.removeListeners()`, and `Future.removeListener()` have been removed. We removed the ability to remove previous added listeners. This feature was not really used and so it allowed us to remove some complexity and remove some API surface.
+* A `Future.isFailed()` method has been added, that checks that the future is both completed and failed. This is similar to the existing `Future.isSuccess()` which checks that a future is both completed and successfully so.
 
 ### ChannelPipeline.add*(EventExecutorGroup...) removed
 
