@@ -6,11 +6,11 @@ This meetup was focussed on discussing HTTP/2 API changes (https://github.com/ne
 
 ### Slides
 
-<TODO>
+TODO
 
 ### Recording
 
-<TODO>
+TODO
 
 ### Action Items
 
