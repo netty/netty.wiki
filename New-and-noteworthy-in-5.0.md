@@ -53,4 +53,9 @@ With this in mind we realised that really what the user mostly want is to have t
 In netty 5.x we added the `executor()` method to `ChannelOutboundInvoker` and as this method returns `EventExecutor` we did decide to remove the `eventLoop()` method from `Channel` and just override `executor()` to return `EventLoop` for `Channel`. 
 
 
+## Codec changes
+
+### Compression support
+
+All our compression implementations were changed to make use of the new [Compression API](https://github.com/netty/netty/pull/11685) to make it easier to re-use in different codecs without the need to create an extra `EmbeddedChannel`. 
 
