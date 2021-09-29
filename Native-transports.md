@@ -18,7 +18,7 @@ Because the native transport is compatible with the NIO transport, you can just 
 * `NioServerSocketChannel` → `EpollServerSocketChannel`
 * `NioSocketChannel` → `EpollSocketChannel`
 
-Because the native transport is not part of the Netty core, you need to pull the `netty-transport-native-epoll` as a dependency in your Maven `pom.xml`:
+Because the native transport is not part of the Netty core, you need to pull the `netty-transport-native-epoll` as a dependency in your Maven `pom.xml`, or equivalent for your build system:
 
 ```xml
   <dependencies>
@@ -31,6 +31,14 @@ Because the native transport is not part of the Netty core, you need to pull the
     ...
   </dependencies>
 ```
+
+In the above, the classifier is `linux-x86_64`, which means the native binaries included in the dependency are compiled for Linux, running on 64-bit x86 CPUs.
+Other CPU architectures, and some specific Linux distributions, will need different classifiers.
+
+**Note:** The official Linux builds are all linked against GLIBC.
+This means operating systems that use Musl as their libc implementation are not supported by the official builds of the Netty native transports.
+If you wish to use the Netty native transports on unsupported CPU architectures or libc implementations, you will need to make your own build.
+See below for how to do that.
 
 For using the native transport in a [sbt](http://www.scala-sbt.org/) project, please add line below to your `libraryDependencies`:
 ```
