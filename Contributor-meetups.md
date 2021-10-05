@@ -6,11 +6,11 @@ This meetup was focussed on discussing HTTP/2 API changes (https://github.com/ne
 
 ### Slides
 
-TODO
+https://github.com/netty/netty-website/blob/db820b93fff5711e0d1e698f3199164c7fa54918/meetups/contributor_meetups/2021-09-28/slides.pdf
 
 ### Recording
 
-TODO
+https://github.com/netty/netty-website/blob/db820b93fff5711e0d1e698f3199164c7fa54918/meetups/contributor_meetups/2021-09-28/recording.mp4
 
 ### Action Items
 
