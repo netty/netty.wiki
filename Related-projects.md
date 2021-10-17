@@ -54,7 +54,7 @@ Make sure the list contains only open source projects documented in English and 
 implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Nitmproxy](https://github.com/chhsiao90/nitmproxy) is a proxy server supporting HTTP/SOCKS proxy, HTTP/1.1, and HTTP2 protocols.
 * [Riposte](https://github.com/Nike-Inc/riposte) is a Netty-based microservice framework for rapid development of production-ready HTTP APIs.
-* [ScaleCube](http://scalecube.io/) Reactive Microservices is a message-driven and asynchronous lock free library built to scale. empowered by scalecube-cluster gossip capabilities aiming answer distributed applications cross-cutting-concerns such as; service discovery, location transparency, fault-tolerance and real time failure-detection.
+* [ScaleCube](https://github.com/scalecube/scalecube-services) Reactive Microservices is a message-driven and asynchronous lock free library built to scale. empowered by scalecube-cluster gossip capabilities aiming answer distributed applications cross-cutting-concerns such as; service discovery, location transparency, fault-tolerance and real time failure-detection.
 * [Slacker](https://github.com/sunng87/slacker) Asynchronous Clojure RPC client/server library, backed by Netty.
 * [Socket-IO - Service Fabric I/O](https://github.com/servicefabric/socketio) Ultra Fast Socket.IO server based on Netty.
 * [SwiftNIO](https://github.com/apple/swift-nio) is basically the twin of Netty for the iOS platform, written by the same team.
