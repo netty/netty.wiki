@@ -5,7 +5,7 @@ Some meetups are focussed on development of netty itself and hence only contribu
 ### Agenda
 
 * Buffer Update
-* Netty Core/Contrib separation
+* Netty Core/Contrib repository separation
 * HTTP Caching
 
 ## September 28, 2021
