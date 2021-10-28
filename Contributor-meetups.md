@@ -1,5 +1,13 @@
 Some meetups are focussed on development of netty itself and hence only contributors are invited to these meetups. However, we share all details about the meetup afterwards for benefit of everyone involved with netty.
 
+## October 28, 2021
+
+### Agenda
+
+* Buffer Update
+* Netty Core/Contrib separation
+* HTTP Caching
+
 ## September 28, 2021
 
 This meetup was focussed on discussing HTTP/2 API changes (https://github.com/netty/netty/pull/11603).
