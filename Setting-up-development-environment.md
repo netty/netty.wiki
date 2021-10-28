@@ -20,6 +20,9 @@ You must have 64-bit OpenJDK 8 or above from a vendor like [AdoptOpenJDK](https:
 
 To build netty-tcnative (namely it's BoringSSL part), install also `cmake`, `ninja-build` and `golang` packages. The `ninja-build` and `golang` on Fedora/CentOS are available in the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) repository.
 
+Then check out the code, and verify that your build environment works with `./mvnw install -DskipTests -T1C`.
+This also primes your local Maven cache, allowing you to build individual modules later.
+
 ## Set up IntelliJ IDEA
 
 Netty project team uses [IntelliJ IDEA](http://www.jetbrains.com/idea/) as the primary IDE, although we are fine with using other development environments as long as you adhere to our coding style.
