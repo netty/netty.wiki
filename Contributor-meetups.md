@@ -14,7 +14,8 @@ https://github.com/netty/netty-website/blob/153b76239eb41ee287fac062cbb5d9537441
 
 ### Recording
 
-TBD
+https://github.com/netty/netty-website/blob/master/meetups/contributor_meetups/2021-10-28/Netty%20Contributor%20Meetup-20211028%201536-1.mp4
+https://github.com/netty/netty-website/blob/master/meetups/contributor_meetups/2021-10-28/Netty%20Contributor%20Meetup-20211028%201536-1.vtt (transcript)
 
 ### Notes / Action Items
 
