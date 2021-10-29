@@ -8,7 +8,7 @@ Some meetups are focussed on development of netty itself and hence only contribu
 * Netty Core/Contrib repository separation
 * HTTP Caching
 
-### Slices
+### Slides
 
 https://github.com/netty/netty-website/blob/153b76239eb41ee287fac062cbb5d9537441def2/meetups/contributor_meetups/2021-10-28/slides.pdf
 
