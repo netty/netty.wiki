@@ -21,7 +21,7 @@ https://github.com/netty/netty-website/blob/153b76239eb41ee287fac062cbb5d9537441
 
 #### Buffer updates:
 
-@chrisvest did provide some updates related to the buffer api.
+Chris did provide some updates related to the buffer api.
 
 General: 
 - We addressed all the feedback
