@@ -87,7 +87,7 @@ https://github.com/netty/netty-website/blob/db820b93fff5711e0d1e698f3199164c7fa5
 - [ ] H2 Protocol Upgrades → should we support h2c, what about websockets?
     * This is an open discussion item, at the moment, leaning towards not supporting plain text (h2c) upgrades. Websockets upgrades per stream should be possible but is not verified yet.
     * stakeholders: Moses, Julien, Susheel, <nitesh, norman, chris, scott>
-- [ ] Community Meetups → setup wiki to capture content from meetups, create spot where folks can request topics for next meetup.
+- [x] Community Meetups → setup wiki to capture content from meetups, create spot where folks can request topics for next meetup.
     * stakeholders: norman
 - [ ] Early Adopters → We need folks to review PRs and kick this tires for Netty 5.0 features (Buffer, h2 api, compression, etc.)
     * stakeholders: <everyone in the community 🎉❤️>
