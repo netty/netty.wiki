@@ -19,7 +19,52 @@ https://github.com/netty/netty-website/blob/153b76239eb41ee287fac062cbb5d9537441
 
 ### Notes / Action Items
 
-TBD
+#### Buffer updates:
+
+@chrisvest did provide some updates related to the buffer api.
+
+General: 
+- We addressed all the feedback
+- Made the lifecycle easier
+- Started to convert modules to the new buffer api
+
+Life-cycle:
+- No reference counting is visible anymore
+- Buffers are always owned and there is no slice / duplicate methods anymore because of this
+- You have to use new apis like split / copy / send as a replacement
+
+Integration:
+- More tightly integrated as its now possible to set the "new allocator" via the config.
+- A default implementation is provided
+- A new leak detector implementation was written work with the new Buffer API and implementation.
+
+Questions:
+Vladimir: Is the allocator implementation still the same ? What about configuration etc ?
+Chris: It’s the same in terms of the algorithm, but we would like to revisit the default value / config for the allocator. 
+
+Vladimir: Would be good to publish docs about tuning etc… 
+Norman: Yes we should do this! Adding an action item.
+
+Julien: I was wondering which codecs are using the new API yet
+Chris / Nitesh: At the moment there are not a lot of codecs that are using this. We are currently working on porting HTTP/1. Please check and provide feedback: https://github.com/netty/netty/pull/11711  
+
+Julien: Is it possible to mix match the new API and old API
+Chris: Yes you can do that.. There are conversation methods. 
+
+Norman: We should aim to have everything moved over too the new API when we release Beta1. 
+
+
+#### Repository split
+
+Chris: We want to move less used / less expertise things to contrib. 
+
+Simon: How do you “onboard” new maintainers etc for contrib ?
+Norman: No idea yet... Let's add an action item
+
+### Action Items
+[ ] Add docs related to configure / tuning the buffer allocator
+[ ] Think about how to on-board new maintainers / contributors to the contrib modules
+[ ] Should we even have a separate org for contrib modules? Finagle is doing this
 
 ---
 
