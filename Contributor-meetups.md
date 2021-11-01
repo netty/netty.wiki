@@ -62,9 +62,9 @@ Simon: How do you “onboard” new maintainers etc for contrib ?
 Norman: No idea yet... Let's add an action item
 
 ### Action Items
-[ ] Add docs related to configure / tuning the buffer allocator
-[ ] Think about how to on-board new maintainers / contributors to the contrib modules
-[ ] Should we even have a separate org for contrib modules? Finagle is doing this
+- [ ] Add docs related to configure / tuning the buffer allocator
+- [ ] Think about how to on-board new maintainers / contributors to the contrib modules
+- [ ] Should we even have a separate org for contrib modules? Finagle is doing this
 
 ---
 
