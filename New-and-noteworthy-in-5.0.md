@@ -59,3 +59,7 @@ In netty 5.x we added the `executor()` method to `ChannelOutboundInvoker` and as
 
 All our compression implementations were changed to make use of the new [Compression API](https://github.com/netty/netty/pull/11685) to make it easier to re-use in different codecs without the need to create an extra `EmbeddedChannel`. 
 
+### HTTP Codec
+
+- Dropped support for multi-part from netty-core. This is to be migrated to netty 5 as a contributor repository in the future. (https://github.com/netty/netty/pull/11830)
+- Dropped older websocket drafts (https://github.com/netty/netty/pull/11831)
