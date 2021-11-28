@@ -207,6 +207,9 @@ SOA applications
 * [Sears Holdings Corporation](http://www.searsholdings.com/)
   * An integrated retailer focused on seamlessly connecting the digital and physical shopping experiences
   * [A tweet by @adyrcz](https://twitter.com/adyrcz/status/491335978230226945)
+* [Sina Weibo](https://weibo.com)
+  * Using Netty for building IM gateway services at Sina Weibo.
+  * [Motan](https://github.com/weibocom/motan) - Motan is a cross-language remote procedure call(RPC) framework for rapid development of high performance distributed services.
 * [SMX](http://smxemail.com) - SMX Email Archiving includes clusters of Netty based microservices.
 * [Spinn3r](https://www.spinn3r.com) - all crawler UI done by netty.  About 500GB per day of HTML fetched via Netty.
 * [Spotify](https://www.spotify.com/)
