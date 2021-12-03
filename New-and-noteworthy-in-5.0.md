@@ -63,3 +63,22 @@ All our compression implementations were changed to make use of the new [Compres
 
 - Dropped support for multi-part from netty-core. This is to be migrated to netty 5 as a contributor repository in the future. (https://github.com/netty/netty/pull/11830)
 - Dropped older websocket drafts (https://github.com/netty/netty/pull/11831)
+
+### Rarely used codecs moved to Netty Contrib
+
+To slim the code base down and ease the maintenance burden, the following codecs and handlers have been moved to [Netty Contrib](https://github.com/netty-contrib):
+
+* netty-codec-xml
+* netty-codec-redis
+* netty-codec-memcache
+* netty-codec-stomp
+* netty-codec-haproxy
+* netty-codec-mqtt
+* netty-codec-socks
+* netty-handler-proxy
+* `io.netty.handler.codec.json`
+* `io.netty.handler.codec.marshalling`
+* `io.netty.handler.codec.protobuf`
+* `io.netty.handler.codec.serialization`
+* `io.netty.handler.codec.xml`
+* `io.netty.handler.pcap`
