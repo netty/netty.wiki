@@ -212,6 +212,8 @@ SOA applications
   * [Motan](https://github.com/weibocom/motan) - Motan is a cross-language remote procedure call(RPC) framework for rapid development of high performance distributed services.
 * [SMX](http://smxemail.com) - SMX Email Archiving includes clusters of Netty based microservices.
 * [Spinn3r](https://www.spinn3r.com) - all crawler UI done by netty.  About 500GB per day of HTML fetched via Netty.
+* [Splunk](https://www.splunk.com/)
+  * High-throughput data ingestion protocol implemented using Netty.
 * [Spotify](https://www.spotify.com/)
   * [netty-zmtp](https://github.com/spotify/netty-zmtp) - A collection of Netty channel handlers that aims to implement ZMTP, the ZeroMQ Message Transport Protocol.
 * [Sprint](http://www.sprint.com)
