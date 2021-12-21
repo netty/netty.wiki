@@ -14,6 +14,9 @@ This page lists the organizations who adopted Netty in their projects or product
   * An asynchronous messaging system, an example of Message Oriented Middleware.
 * [Apache Dubbo](https://github.com/apache/dubbo/wiki)
   * An high performance RPC framework
+* [Apache Giraph](https://giraph.apache.org/)
+  * Iterative graph processing system built for high scalability
+  * Uses Netty for all inter node communication 
 * [Apache Spark](http://spark.apache.org/)
   * General purpose cluster compute framework - using Netty for RPC and shuffle data communication
 * [API Simulator](http://apisimulator.io/)
@@ -82,6 +85,7 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Facebook](https://www.facebook.com/)
   * [Nifty](https://github.com/facebook/nifty) - Netty-based Thrift transport implementation
   * [See case studies chapter of Netty in Action](http://manning.com/maurer/)
+  * Also uses Netty in Apache Giraph
 * [Fauna](https://fauna.com/)
   * Uses Netty for all network communications.  
 * [Firebase](http://www.firebase.com) 
