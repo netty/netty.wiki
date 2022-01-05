@@ -2,6 +2,10 @@ Please make sure the newer article appears first (i.e. descending sort by public
 
 TODO: Highlight recommended readings
 
+## 2022
+
+* [Getting started with Netty 4](http://www.mastertheboss.com/jboss-frameworks/netty/jboss-netty-tutorial) by Francesco Marchioni
+
 ## 2018
 * A series of articles about Netty (in Chinese) by 闪电侠
 
