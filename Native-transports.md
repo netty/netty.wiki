@@ -94,5 +94,5 @@ sudo apt-get install autoconf automake libtool make tar \
 To build the native transport, you need to use MacOS 10.12 or higher.  Please also install the required tools and libraries:
 
 ```bash
-brew install autoconf automake libtool openssl
+brew install autoconf automake libtool
 ```
