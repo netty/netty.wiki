@@ -6,7 +6,9 @@ You must use 64-bit operating system.
 
 ## Install the necessary build tools
 
-You must have 64-bit OpenJDK 8 or above from a vendor like [AdoptOpenJDK](https://adoptopenjdk.net) or [Azul Systems](https://www.azul.com/downloads/zulu-community/), [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.  If you are on Linux, you have to install the following packages:
+You must have 64-bit OpenJDK 8 or above from a vendor like [AdoptOpenJDK](https://adoptopenjdk.net) or [Azul Systems](https://www.azul.com/downloads/zulu-community/), [Apache Maven 3.1.1](http://maven.apache.org/) or above, and [Git](http://git-scm.com/) installed on your machine.
+
+If you are on Linux, you have to install the following packages:
 
 ```
 # yum install lsb-core autoconf automake libtool make tar \
@@ -18,7 +20,16 @@ You must have 64-bit OpenJDK 8 or above from a vendor like [AdoptOpenJDK](https:
                   lksctp-tools
 ```
 
-To build netty-tcnative (namely it's BoringSSL part), install also `cmake`, `ninja-build` and `golang` packages. The `ninja-build` and `golang` on Fedora/CentOS are available in the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) repository.
+Or if using MacOS:
+```
+brew install autoconf automake libtool
+```
+
+You may also check [[Building The Native Transports|Native-transports#building-the-native-transports]] for more information.
+
+To build netty-tcnative (namely, it's BoringSSL part), install also `cmake`, `ninja-build` and `golang` packages. The `ninja-build` and `golang` on Fedora/CentOS are available in the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) repository.
+
+## Verify the build
 
 Then check out the code, and verify that your build environment works with `./mvnw install -DskipTests -T1C`.
 This also primes your local Maven cache, allowing you to build individual modules later.
