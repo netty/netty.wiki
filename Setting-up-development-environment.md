@@ -22,7 +22,7 @@ If you are on Linux, you have to install the following packages:
 
 Or if using MacOS:
 ```
-brew install autoconf automake libtool
+brew install autoconf automake libtool openssl
 ```
 
 You may also check [[Building The Native Transports|Native-transports#building-the-native-transports]] for more information.
