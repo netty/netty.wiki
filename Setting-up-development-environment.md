@@ -25,6 +25,18 @@ Or if using MacOS:
 brew install autoconf automake libtool openssl
 ```
 
+And need to pay attention to the configuration of git.
+If using Windows, when you checkout code, LF will be automatically converted to CRLF:
+```
+git config --global core.autocrlf true
+```
+
+Or if using MacOS, when you commit code, CRLF will be automatically converted to LF:
+```
+git config --global core.autocrlf input
+```
+
+
 You may also check [[Building The Native Transports|Native-transports#building-the-native-transports]] for more information.
 
 To build netty-tcnative (namely, it's BoringSSL part), install also `cmake`, `ninja-build` and `golang` packages. The `ninja-build` and `golang` on Fedora/CentOS are available in the [Fedora EPEL](https://fedoraproject.org/wiki/EPEL) repository.
