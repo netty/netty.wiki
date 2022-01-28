@@ -6,6 +6,11 @@ TODO: Highlight recommended readings
 
 * [Getting started with Netty 4](http://www.mastertheboss.com/jboss-frameworks/netty/jboss-netty-tutorial) by Francesco Marchioni
 
+## 2021
+
+* [Netty data model, threading, and gotchas](https://medium.com/@akhaku/netty-data-model-threading-and-gotchas-cab820e4815a) by Ammar Khaku
+
+
 ## 2018
 * A series of articles about Netty (in Chinese) by 闪电侠
 
