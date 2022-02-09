@@ -16,6 +16,7 @@ In summary, the new API has the following headline differences:
 * Reference counting is effectively gone.
   * The `retain` and `release` methods are gone. Buffers instead have a `close` method, which will be called at the end of the lifetime for the buffer.
   * APIs and integrations should be designed such that buffers always have a unique and clear ownership. "Borrowing" of buffers should be minimised and discouraged in APIs, since reference counting can no longer be used to keep track of borrows or references at runtime.
+  * Most places where `retain` was used were effectively just trying to cancel the effect of an unconditional `release` in a super-class. In these cases, you can use `split`, since you most likely only want to pass down the readable part of the buffer anyway.
 * The `send` method and Send interface can be used to encode the transfer of ownership in the type system.
 * Buffers are always big-endian, and the `*LE` methods are gone.
   * To perform little-endian reads or writes, use the `reverseBytes` family of methods on `Integer`, `Long`, etc. in conjunction with the big-endian read and write methods on the buffer.
