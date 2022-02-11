@@ -81,6 +81,7 @@ All our compression implementations were changed to make use of the new [Compres
 
 - Dropped support for multi-part from netty-core. This is to be migrated to netty 5 as a contributor repository in the future. (https://github.com/netty/netty/pull/11830)
 - Dropped older websocket drafts (https://github.com/netty/netty/pull/11831)
+- HTTP/2 Header validation is now enabled by default. This will cause malformed requests to be rejected by default.
 
 ### Rarely used codecs moved to Netty Contrib
 
