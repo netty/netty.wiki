@@ -53,6 +53,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Netty-ZMTP](https://github.com/spotify/netty-zmtp) is a collection of Netty channel handlers that aims to 
 implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [Nitmproxy](https://github.com/chhsiao90/nitmproxy) is a proxy server supporting HTTP/SOCKS proxy, HTTP/1.1, and HTTP2 protocols.
+* [nio_uring](https://github.com/bbeaupain/nio_uring) is a high-performance I/O library for Java using io_uring under the hood.
 * [Riposte](https://github.com/Nike-Inc/riposte) is a Netty-based microservice framework for rapid development of production-ready HTTP APIs.
 * [ScaleCube](https://github.com/scalecube/scalecube-services) Reactive Microservices is a message-driven and asynchronous lock free library built to scale. empowered by scalecube-cluster gossip capabilities aiming answer distributed applications cross-cutting-concerns such as; service discovery, location transparency, fault-tolerance and real time failure-detection.
 * [Slacker](https://github.com/sunng87/slacker) Asynchronous Clojure RPC client/server library, backed by Netty.
