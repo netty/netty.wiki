@@ -1,6 +1,10 @@
 Netty 5 Migration Guide
 =======================
 
+Package
+-------
+To allow have netty 5 and netty 4 co-exist on the same classpath we changed the package name of netty 5 classes to `io.netty5.*`.
+
 Buffers
 -------
 Netty 5 introduces a new Buffer API, that is simpler and safer to use than `ByteBuf`.
@@ -112,5 +116,11 @@ For more information about this change, please refer to [the pull request #1999]
 ### `channelRead0()` → `messageReceived()`
 
 If you are using [`SimpleChannelInboundHandler`], you have to rename `channelRead0()` to `messageReceived()`.
+
+EventLoopGroup / EventLoop
+--------------------------
+
+While in netty 4.x we had different `EventLoopGroup` / `EventLoop` implementations for the various different transports (i.e. `NioEventLoopGroup`, `EpollEventLoopGroup`....) we changes this in netty 5 to just have one `EventLoopGroup` implementation which is called `MultiThreadEventLoopGroup`. This `MultiThreadEventLoopGroup` takes an `IoHandlerFactory` which is specific to the transport itself (i.e. `NioHandler.newFactory()`, `EpollHandler.newFactory()`....). This change gives a lot of advantages. For example it is easy to extend the `MultiThreadEventLoopGroup` and so decorate things or add custom metrics etc. This implementation can then be re-used across different transports. This is very similar to what the JDK provides with `ThreadPoolExecutor` in terms of the possibility of customisations.
+
 
 
