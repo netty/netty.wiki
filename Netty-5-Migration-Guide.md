@@ -30,7 +30,7 @@ The `split` family of methods are similar to `slice()`, except they can only sli
 
 The `retain()` and `release()` methods are gone. Buffers instead have a `close()` method, which will be called the end of the lifetime for hte buffer. The buffers implement `AutoCloseable` as a convenience when the scope and lifetime of a buffer is entirely local.
 
-Most places where `retian()` was used were effectively to cancel the effect of an unconditional `release()` in a super-class or sub-class.
+Most places where `retain()` was used were effectively to cancel the effect of an unconditional `release()` in a super-class or sub-class.
 In these cases, `split()` can be used instead, since these cases usually involve passing around a readable section of the buffer, and `split()` results in two buffers that must each be closed.
 
 There is a new `send()` method, which can be used to encode in the type system that the "ownership" of a buffer moves from one place to another.
@@ -39,3 +39,52 @@ This prevents aliasing via buffer composition.
 
 The buffers are now always big-endian, and hte `*LE` accessor methods are gone.
 To perform little-endian reads or writes, use the `reverseBytes` methods in `Integer` or `Long`, in conjunction with the big-endian read or write.
+
+ChannelHandler
+--------------
+
+Netty 5 greatly simplify the type-hierarchy for `ChannelHandler`s.
+
+### Simplified handler type hierarchy
+
+`ChannelInboundHandler` and `ChannelOutboundHandler` have been merged into [`ChannelHandler`].  [`ChannelHandler`] now has both inbound and outbound handler methods. All outbound methods that took a `ChannelPromise` have been changed to return `Future<Void>`. This change makes usage less error-prone and simplifies the API.
+
+`ChannelInboundHandlerAdapter`, `ChannelOutboundHandlerAdapter`, and `ChannelDuplexHandlerAdapter` have been removed and replaced by [`ChannelHandlerAdapter`].
+
+Because it is now impossible to tell if a handler is an inbound handler or an outbound handler, `CombinedChannelDuplexHandler` has been replaced by [`ChannelHandlerAppender`].
+
+For more information about this change, please refer to [the pull request #1999](https://github.com/netty/netty/pull/1999).
+
+### `channelRead0()` → `messageReceived()`
+
+If you are using [`SimpleChannelInboundHandler`], you have to rename `channelRead0()` to `messageReceived()`.
+
+Future / Promise
+----------------
+
+### ChannelFuture / ChannelPromise removal
+
+To simplify the API and type-hierarchy we decided to remove the `ChannelFuture` / `ChannelPromise` (and all it sub-types / implementations) completely. As a replacement `Future<Void>` and `Promise<Void>` are use directly.
+
+### ProgressiveFuture / ProgressivePromise and ChannelProgressiveFuture / ChannelProgressivePromise removal
+
+The support for Progressive*Future / Progressive*Promise was completely removed in netty 5. The reason for this was that while it may have been useful sometimes it also did require that all handlers in the pipeline take special action here if they did chain up promises. This was not really the case and is quite cumbersome to do in reality. 
+
+Due the stated problems we decided that it would be best to just remove this feature all together as there was not much usage of this feature anyway. It is better to not support something at all than have something only work "sometimes". This also means there is less code to maintain.
+
+### VoidChannelPromise removal
+
+In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a special `ChannelPromise` implementation that could be used for various IO operations (like `write`) to reduce the number of objects created. While the motivation of this feature was good it turned out that this special case of a `ChannelPromise` did actually bring a lot of problems:
+
+### API changes to Promise and Future
+
+* The `Future.addListeners()`, `Future.removeListeners()`, and `Future.removeListener()` have been removed. We removed the ability to remove previous added listeners. This feature was not really used and so it allowed us to remove some complexity and remove some API surface.
+* A `Future.isFailed()` method has been added, that checks that the future is both completed and failed. This is similar to the existing `Future.isSuccess()` which checks that a future is both completed and successfully so.
+* New `Future.map()` and `Future.flatMap()` methods have been added, which makes it easy to compose and create new futures based on existing ones. These methods handle failures and cancellation properly through propagation.
+* New methods were added to convert to `CompletionStage` and so make it easier to interopt with other APIs.
+
+
+
+
+
+
