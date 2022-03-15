@@ -122,5 +122,23 @@ EventLoopGroup / EventLoop
 
 While in netty 4.x we had different `EventLoopGroup` / `EventLoop` implementations for the various different transports (i.e. `NioEventLoopGroup`, `EpollEventLoopGroup`....) we changes this in netty 5 to just have one `EventLoopGroup` implementation which is called `MultiThreadEventLoopGroup`. This `MultiThreadEventLoopGroup` takes an `IoHandlerFactory` which is specific to the transport itself (i.e. `NioHandler.newFactory()`, `EpollHandler.newFactory()`....). This change gives a lot of advantages. For example it is easy to extend the `MultiThreadEventLoopGroup` and so decorate things or add custom metrics etc. This implementation can then be re-used across different transports. This is very similar to what the JDK provides with `ThreadPoolExecutor` in terms of the possibility of customisations.
 
+Rarely used codecs moved to Netty Contrib
+-----------------------------------------
 
+To slim the code base down and ease the maintenance burden, the following codecs and handlers have been moved to [Netty Contrib](https://github.com/netty-contrib):
+
+* netty-codec-xml
+* netty-codec-redis
+* netty-codec-memcache
+* netty-codec-stomp
+* netty-codec-haproxy
+* netty-codec-mqtt
+* netty-codec-socks
+* netty-handler-proxy
+* `io.netty.handler.codec.json`
+* `io.netty.handler.codec.marshalling`
+* `io.netty.handler.codec.protobuf`
+* `io.netty.handler.codec.serialization`
+* `io.netty.handler.codec.xml`
+* `io.netty.handler.pcap`
 
