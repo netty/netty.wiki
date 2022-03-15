@@ -40,25 +40,6 @@ This prevents aliasing via buffer composition.
 The buffers are now always big-endian, and hte `*LE` accessor methods are gone.
 To perform little-endian reads or writes, use the `reverseBytes` methods in `Integer` or `Long`, in conjunction with the big-endian read or write.
 
-ChannelHandler
---------------
-
-Netty 5 greatly simplify the type-hierarchy for `ChannelHandler`s.
-
-### Simplified handler type hierarchy
-
-`ChannelInboundHandler` and `ChannelOutboundHandler` have been merged into [`ChannelHandler`].  [`ChannelHandler`] now has both inbound and outbound handler methods. All outbound methods that took a `ChannelPromise` have been changed to return `Future<Void>`. This change makes usage less error-prone and simplifies the API.
-
-`ChannelInboundHandlerAdapter`, `ChannelOutboundHandlerAdapter`, and `ChannelDuplexHandlerAdapter` have been removed and replaced by [`ChannelHandlerAdapter`].
-
-Because it is now impossible to tell if a handler is an inbound handler or an outbound handler, `CombinedChannelDuplexHandler` has been replaced by [`ChannelHandlerAppender`].
-
-For more information about this change, please refer to [the pull request #1999](https://github.com/netty/netty/pull/1999).
-
-### `channelRead0()` → `messageReceived()`
-
-If you are using [`SimpleChannelInboundHandler`], you have to rename `channelRead0()` to `messageReceived()`.
-
 Future / Promise
 ----------------
 
@@ -83,8 +64,53 @@ In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a spe
 * New `Future.map()` and `Future.flatMap()` methods have been added, which makes it easy to compose and create new futures based on existing ones. These methods handle failures and cancellation properly through propagation.
 * New methods were added to convert to `CompletionStage` and so make it easier to interopt with other APIs.
 
+Channel
+-------
+
+### `Channel.eventLoop()` renamed to `Channel.executor()`
+
+In netty 5.x we added the `executor()` method to `ChannelOutboundInvoker` and as this method returns `EventExecutor` we did decide to remove the `eventLoop()` method from `Channel` and just override `executor()` to return `EventLoop` for `Channel`. 
+
+### Return types changes from `ChannelFuture` to `Future<Void>`
+
+As we removed `ChannelFuture` / `ChannelPromise` we also changed the return type of the methods to `Future<Void>`
 
 
+ChannelPipeline
+---------------
 
+### ChannelPipeline.add*(EventExecutorGroup...) removed
+
+In netty 4.x we added the ability to add `ChannelHandler`s to a `ChannelPipeline` with an explicit `EventExecutorGroup`. While this seemed like a good idea it turned out that it has quite some problems when it comes to life-cycles:
+
+- `handlerRemoved(...)` , `handlerAdded(...)` may be called at the "wrong time". This can result in a lot of problems. At worse it could mean that `handlerRemoved(...)` is called and the handler frees some native memory as it expect that the handler will never used anymore. What could happen here is that after it is called `channelRead(...)` may be called which then try to access the previous freed memory and so crash the JVM.
+- correctly implement "visibility" in terms of concurrent access / modifications of the pipeline is quite problematic as well.
+
+With this in mind we realised that really what the user mostly want is to have the incoming messages handled by another thread to process the business-logic. This is better be done in a custom implementation provided by the user as the user has a better handle on when things can be destroyed or not.
+
+
+### Return types changes from `ChannelFuture` to `Future<Void>`
+
+As we removed `ChannelFuture` / `ChannelPromise` we also changed the return type of the methods to `Future<Void>`
+
+
+ChannelHandler
+--------------
+
+Netty 5 greatly simplify the type-hierarchy for `ChannelHandler`s.
+
+### Simplified handler type hierarchy
+
+`ChannelInboundHandler` and `ChannelOutboundHandler` have been merged into [`ChannelHandler`].  [`ChannelHandler`] now has both inbound and outbound handler methods. All outbound methods that took a `ChannelPromise` have been changed to return `Future<Void>`. This change makes usage less error-prone and simplifies the API.
+
+`ChannelInboundHandlerAdapter`, `ChannelOutboundHandlerAdapter`, and `ChannelDuplexHandlerAdapter` have been removed and replaced by [`ChannelHandlerAdapter`].
+
+Because it is now impossible to tell if a handler is an inbound handler or an outbound handler, `CombinedChannelDuplexHandler` has been replaced by [`ChannelHandlerAppender`].
+
+For more information about this change, please refer to [the pull request #1999](https://github.com/netty/netty/pull/1999).
+
+### `channelRead0()` → `messageReceived()`
+
+If you are using [`SimpleChannelInboundHandler`], you have to rename `channelRead0()` to `messageReceived()`.
 
 
