@@ -25,6 +25,14 @@ cb.option(ChannelOption.RCVBUF_ALLOCATOR_USE_BUFFER, true);
 
 When this is enabled, the `ChannelHandler.channelRead()` of the first handler will be given `Buffer` instances instead of `ByteBuf` instances.
 
+**Capacity**
+
+The Netty 4.1 `ByteBuf` would automatically expand in capacity as needed when written to, until a certain maximum capacity.
+
+The new `Buffer` API no longer do this, and no longer have a capacity and max-capacity distinction.
+Code should instead allocate properly sized buffers (the size argument is now mandatory), and/or call `ensureWritable()` as needed.
+The `ensureWritable()` method can now also take arguments that allow it to a compaction (the same as the old `discardReadBytes()`) and expansion at the same time, in a single memory copy.
+
 **Adaptors**
 
 A set of adaptors are included, which can convert between the two APIs, and allow them to co-exist, until all handles and relevant code has been migrated.
