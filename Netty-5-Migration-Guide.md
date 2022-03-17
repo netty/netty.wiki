@@ -9,7 +9,7 @@ Buffers
 -------
 Netty 5 introduces a new Buffer API, that is simpler and safer to use than `ByteBuf`.
 
-**Enabling**
+### Enabling
 
 The transports are currently (in the Alpha1) able to write both `Buffer` and `ByteBuf` objects, so either can be used for outputs.
 
@@ -25,7 +25,7 @@ cb.option(ChannelOption.RCVBUF_ALLOCATOR_USE_BUFFER, true);
 
 When this is enabled, the `ChannelHandler.channelRead()` of the first handler will be given `Buffer` instances instead of `ByteBuf` instances.
 
-**Capacity**
+### Capacity
 
 The Netty 4.1 `ByteBuf` would automatically expand in capacity as needed when written to, until a certain maximum capacity.
 
@@ -33,7 +33,7 @@ The new `Buffer` API no longer do this, and no longer have a capacity and max-ca
 Code should instead allocate properly sized buffers (the size argument is now mandatory), and/or call `ensureWritable()` as needed.
 The `ensureWritable()` method can now also take arguments that allow it to a compaction (the same as the old `discardReadBytes()`) and expansion at the same time, in a single memory copy.
 
-**Adaptors**
+### Adaptors
 
 A set of adaptors are included, which can convert between the two APIs, and allow them to co-exist, until all handles and relevant code has been migrated.
 
@@ -45,7 +45,7 @@ A `BufferConversionHandler` is also included, which can be inserted into the pip
 Note that the `BufferConversionHandler` is unable to convert any `ByteBufHolder` or `BufferHolder` objects.
 Objects that contain `Buffer` or `ByteBuf` instances will need to be converted with e.g. a custom `MessageToMessageCodec`.
 
-**Changes in API**
+### Changes in API
 
 The key difference in the new `Buffer` API is that *aliasing* is no longer allowed.
 Aliasing is when two or more buffer objects refer to the same underlying memory.
