@@ -32,7 +32,7 @@ Where you would have used `slice()`, `duplicate()`, and their `retain*` variants
 
 The `split` family of methods are similar to `slice()`, except they can only slice at the ends of the buffer, and the returned buffer slice is *removed* from the original buffer, thus preventing aliasing.
 
-The `retain()` and `release()` methods are gone. Buffers instead have a `close()` method, which will be called the end of the lifetime for hte buffer. The buffers implement `AutoCloseable` as a convenience when the scope and lifetime of a buffer is entirely local.
+The `retain()` and `release()` methods are gone. Buffers instead have a `close()` method, which will be called the end of the lifetime for the buffer. The buffers implement `AutoCloseable` as a convenience when the scope and lifetime of a buffer is entirely local.
 
 Most places where `retain()` was used were effectively to cancel the effect of an unconditional `release()` in a super-class or sub-class.
 In these cases, `split()` can be used instead, since these cases usually involve passing around a readable section of the buffer, and `split()` results in two buffers that must each be closed.
@@ -41,7 +41,7 @@ There is a new `send()` method, which can be used to encode in the type system t
 For instance, this is used by the `CompositeBuffer` factory methods to ensure that the composite buffer obtains exclusive access to the component buffers.
 This prevents aliasing via buffer composition.
 
-The buffers are now always big-endian, and hte `*LE` accessor methods are gone.
+The buffers are now always big-endian, and the `*LE` accessor methods are gone.
 To perform little-endian reads or writes, use the `reverseBytes` methods in `Integer` or `Long`, in conjunction with the big-endian read or write.
 
 Future / Promise
