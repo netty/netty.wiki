@@ -36,6 +36,14 @@ For more information about this change, please refer to [the pull request #1999]
 
 I know.  It was [a silly mistake](https://github.com/netty/netty/issues/1590).  If you are using [`SimpleChannelInboundHandler`], you have to rename `channelRead0()` to `messageReceived()`.
 
+### Half-closure 
+
+Netty5 has support for half-closure build in its core now. For this `ChannelHandler.shutdown` and `ChannelHandler.channelShutdown` were introduced. Beside this also `Channel.isShutdown(...)` and `ChannelOutboundInvoker.shutdown(...)` where added. This replace the old `DuplexChannel` abstraction, which was completely removed. For more details see [the pull request #12468](https://github.com/netty/netty/pull/12468).
+
+### `ChannelHandlerContext` doesn't extend `AttributeMap` anymore
+
+We Changed ChannelHandlerContext to not extend AttributeMap anymore. In the case of you using attributes you should directly use `Channel` which still extends `AttributeMap`.
+
 
 ### ProgressiveFuture / ProgressivePromise and ChannelProgressiveFuture / ChannelProgressivePromise removal
 
