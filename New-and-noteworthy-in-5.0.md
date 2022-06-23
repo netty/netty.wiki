@@ -26,15 +26,24 @@ In summary, the new API has the following headline differences:
 
 `ChannelInboundHandler` and `ChannelOutboundHandler` have been merged into [`ChannelHandler`].  [`ChannelHandler`] now has both inbound and outbound handler methods.
 
-`ChannelInboundHandlerAdapter`, `ChannelOutboundHandlerAdapter`, and `ChannelDuplexHandlerAdapter` have been deprecated and replaced by [`ChannelHandlerAdapter`].
+`ChannelInboundHandlerAdapter`, `ChannelOutboundHandlerAdapter`, and `ChannelDuplexHandlerAdapter` have been removed and replaced by `ChannelHandlerAdapter`.
 
-Because it is now impossible to tell if a handler is an inbound handler or an outbound handler, `CombinedChannelDuplexHandler` has been replaced by [`ChannelHandlerAppender`].
+Because it is now impossible to tell if a handler is an inbound handler or an outbound handler, `CombinedChannelDuplexHandler` has been replaced by `ChannelHandlerAppender`.
 
 For more information about this change, please refer to [the pull request #1999](https://github.com/netty/netty/pull/1999).
 
-### `channelRead0()` → `messageReceived()`
+### `SimpleChannelInboundHandler.channelRead0()` → `messageReceived()`
+If you are using `SimpleChannelInboundHandler`, you have to rename `channelRead0()` to `messageReceived()`.
 
-I know.  It was [a silly mistake](https://github.com/netty/netty/issues/1590).  If you are using [`SimpleChannelInboundHandler`], you have to rename `channelRead0()` to `messageReceived()`.
+### `ChannelHandler` method signature changes.
+
+All `ChannelHandler` outbound methods (except `flush` and `read`) now return a `Future<Void>`. This ensures proper propagation and chaining.
+Beside this we also renamed `exceptionCaught(...)` to `channelExceptionCaught(...)` to make it clear that this handles inbound exceptions.
+
+### User events
+
+It's now possible to fire user / custom events in both directions through the pipeline. For inbound events you would use `fireChannelInboundEvent(...)` (replacement of `fireUserEventTriggered(...)` and for outbound events `sendOutboundEvent(...)`. 
+Both of these can be intercepted by methods defined in `ChannelHandler` as usual.
 
 ### Half-closure 
 
@@ -45,13 +54,13 @@ Netty5 has support for half-closure build in its core now. For this `ChannelHand
 We Changed ChannelHandlerContext to not extend AttributeMap anymore. In the case of you using attributes you should directly use `Channel` which still extends `AttributeMap`.
 
 
-### ProgressiveFuture / ProgressivePromise and ChannelProgressiveFuture / ChannelProgressivePromise removal
+### `ProgressiveFuture` / `ProgressivePromise` and `ChannelProgressiveFuture` / `ChannelProgressivePromise` removal
 
 The support for Progressive*Future / Progressive*Promise was completely removed in netty 5. The reason for this was that while it may have been useful sometimes it also did require that all handlers in the pipeline take special action here if they did chain up promises. This was not really the case and is quite cumbersome to do in reality. 
 
 Due the stated problems we decided that it would be best to just remove this feature all together as there was not much usage of this feature anyway. It is better to not support something at all than have something only work "sometimes". This also means there is less code to maintain.
 
-### VoidChannelPromise removal
+### `VoidChannelPromise` removal
 
 In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a special `ChannelPromise` implementation that could be used for various IO operations (like `write`) to reduce the number of objects created. While the motivation of this feature was good it turned out that this special case of a `ChannelPromise` did actually bring a lot of problems:
 
