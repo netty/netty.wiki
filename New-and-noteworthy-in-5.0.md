@@ -20,6 +20,7 @@ In summary, the new API has the following headline differences:
 * The `send` method and Send interface can be used to encode the transfer of ownership in the type system.
 * Buffers are always big-endian, and the `*LE` methods are gone.
   * To perform little-endian reads or writes, use the `reverseBytes` family of methods on `Integer`, `Long`, etc. in conjunction with the big-endian read and write methods on the buffer.
+  * `BufferUtil` has a method for reversing "medium" (3 byte) integers.
 * Buffer implementations have higher test coverage, and more consistent behaviours.
 
 ### Simplified handler type hierarchy
