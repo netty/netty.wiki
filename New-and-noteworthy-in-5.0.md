@@ -73,6 +73,7 @@ In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a spe
 * The `Future.addListeners()`, `Future.removeListeners()`, and `Future.removeListener()` have been removed. We removed the ability to remove previous added listeners. This feature was not really used and so it allowed us to remove some complexity and remove some API surface.
 * The uninterruptible variants of the `sync` and `await` methods have been removed.
 * A `Future.isFailed()` method has been added, that checks that the future is both completed and failed. This is similar to the existing `Future.isSuccess()` which checks that a future is both completed and successfully so.
+* `Promise.setUncancellable` now only returns `true` if the promise transitions from "incomplete" to "uncancellable". Specifically, this method now returns `false` if the promise has already been completed, where in 4.1 it would return `true` in such cases.
 * New `Future.map()` and `Future.flatMap()` methods have been added, which makes it easy to compose and create new futures based on existing ones. These methods handle failures and cancellation properly through propagation.
 
 ### ChannelPipeline.add*(EventExecutorGroup...) removed
