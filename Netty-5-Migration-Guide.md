@@ -91,6 +91,7 @@ In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a spe
 * A `Future.isFailed()` method has been added, that checks that the future is both completed and failed. This is similar to the existing `Future.isSuccess()` which checks that a future is both completed and successfully so.
 * New `Future.map()` and `Future.flatMap()` methods have been added, which makes it easy to compose and create new futures based on existing ones. These methods handle failures and cancellation properly through propagation.
 * New methods were added to convert to `CompletionStage` and so make it easier to interopt with other APIs.
+* All blocking methods were removed from the `Future` interface as it was easy for people to miss-use these and so block the `EventLoop`. If you still need to block from outside the `EventLoop` you will need to convert the `Future` via `Future.asStage()`. The returned `FutureCompletionStage` provides blocking methods.
 
 Channel
 -------
@@ -103,6 +104,26 @@ In netty 5.x we added the `executor()` method to `ChannelOutboundInvoker` and as
 
 As we removed `ChannelFuture` / `ChannelPromise` we also changed the return type of the methods to `Future<Void>`
 
+
+### Half-closure 
+
+Netty5 has support for half-closure build in its core now. For this `ChannelHandler.shutdown` and `ChannelHandler.channelShutdown` were introduced. Beside this also `Channel.isShutdown(...)` and `ChannelOutboundInvoker.shutdown(...)` where added. This replace the old `DuplexChannel` abstraction, which was completely removed. For more details see [the pull request #12468](https://github.com/netty/netty/pull/12468).
+
+### `ChannelHandlerContext` doesn't extend `AttributeMap` anymore
+
+We Changed ChannelHandlerContext to not extend AttributeMap anymore. In the case of you using attributes you should directly use `Channel` which still extends `AttributeMap`.
+
+### `Channel.Unsafe` removal
+  
+The Channel.Unsafe interface was completely removed so its not possible for the end-user to mess-up internals.
+
+### `ChannelOutboundBuffer` not part of the `Channel` API anymore
+
+The `ChannelOutboundBuffer` is an implementation details of our `AbstractChannel` implementation and so was removed for the `Channel` itself completely.
+
+### `Channel.beforeBeforeWritable()` removed and `Channel.bytesBeforeUnwritable()` renamed to `writableBytes()`.
+
+We removed the `Channel.beforeBeforeWritable()` method as it was not used at all and renamed `Channel.bytesBeforeUnwritable()` to `Channel.writableBytes`.
 
 ChannelPipeline
 ---------------
@@ -141,10 +162,28 @@ For more information about this change, please refer to [the pull request #1999]
 
 If you are using [`SimpleChannelInboundHandler`], you have to rename `channelRead0()` to `messageReceived()`.
 
+### User events
+
+It's now possible to fire user / custom events in both directions through the pipeline. For inbound events you would use `fireChannelInboundEvent(...)` (replacement of `fireUserEventTriggered(...)` and for outbound events `sendOutboundEvent(...)`. 
+Both of these can be intercepted by methods defined in `ChannelHandler` as usual.
+
+### `ChannelHandler.pendingOutboundBytes(...)` method added
+
+It's now easily possible to influence the writability of the `Channel` by the contained `ChannelHandler` in the `ChannelPipeline`. This makes it possible to influence back pressure when the `ChannelHandler` itself buffers outbound data.
+
+
 EventLoopGroup / EventLoop
 --------------------------
 
 While in netty 4.x we had different `EventLoopGroup` / `EventLoop` implementations for the various different transports (i.e. `NioEventLoopGroup`, `EpollEventLoopGroup`....) we changed this in netty 5 to just have one `EventLoopGroup` implementation which is called `MultiThreadEventLoopGroup`. This `MultiThreadEventLoopGroup` takes an `IoHandlerFactory` which is specific to the transport itself (i.e. `NioHandler.newFactory()`, `EpollHandler.newFactory()`....). This change gives a lot of advantages. For example it is easy to extend the `MultiThreadEventLoopGroup` and so decorate things or add custom metrics etc. This implementation can then be re-used across different transports. This is very similar to what the JDK provides with `ThreadPoolExecutor` in terms of the possibility of customisations.
+
+### `EventLoopGroup.isCompatible(...)` method added
+
+It's now possible to check if a `Channel` sub-type is compatible with the `EventLoopGroup` / `EventLoop` before trying to use it. This can help to select the correct `Channel` sub-type.
+
+### `EventLoop.registerForIo(...)` and `EventLoop.deregisterForIo` added
+
+New methods were added to the `EventLoop` interface to allow registration and deregistration of `Channel`s. These should not be used by the user directly but by `Channel` implementations itself. 
 
 Rarely used codecs moved to Netty Contrib
 -----------------------------------------
