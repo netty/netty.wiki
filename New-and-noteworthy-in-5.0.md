@@ -23,7 +23,8 @@ In summary, the new API has the following headline differences:
   * `BufferUtil` has a method for reversing "medium" (3 byte) integers.
 * Buffer implementations have higher test coverage, and more consistent behaviours.
 
-### Simplified handler type hierarchy
+### ChannelHandler
+#### Simplified handler type hierarchy
 
 `ChannelInboundHandler` and `ChannelOutboundHandler` have been merged into [`ChannelHandler`].  [`ChannelHandler`] now has both inbound and outbound handler methods.
 
@@ -33,51 +34,35 @@ Because it is now impossible to tell if a handler is an inbound handler or an ou
 
 For more information about this change, please refer to [the pull request #1999](https://github.com/netty/netty/pull/1999).
 
-### `SimpleChannelInboundHandler.channelRead0()` → `messageReceived()`
+#### `SimpleChannelInboundHandler.channelRead0()` → `messageReceived()`
 If you are using `SimpleChannelInboundHandler`, you have to rename `channelRead0()` to `messageReceived()`.
 
-### `ChannelHandler` method signature changes.
+#### `ChannelHandler` method signature changes.
 
 All `ChannelHandler` outbound methods (except `flush` and `read`) now return a `Future<Void>`. This ensures proper propagation and chaining.
 Beside this we also renamed `exceptionCaught(...)` to `channelExceptionCaught(...)` to make it clear that this handles inbound exceptions.
 
-### User events
+#### User events
 
 It's now possible to fire user / custom events in both directions through the pipeline. For inbound events you would use `fireChannelInboundEvent(...)` (replacement of `fireUserEventTriggered(...)` and for outbound events `sendOutboundEvent(...)`. 
 Both of these can be intercepted by methods defined in `ChannelHandler` as usual.
 
-### Half-closure 
+#### `ChannelHandler.pendingOutboundBytes(...)` method added
+
+It's now easily possible to influence the writability of the `Channel` by the contained `ChannelHandler` in the `ChannelPipeline`. This makes it possible to influence back pressure when the `ChannelHandler` itself buffers outbound data.
+
+### Transport
+
+#### Half-closure 
 
 Netty5 has support for half-closure build in its core now. For this `ChannelHandler.shutdown` and `ChannelHandler.channelShutdown` were introduced. Beside this also `Channel.isShutdown(...)` and `ChannelOutboundInvoker.shutdown(...)` where added. This replace the old `DuplexChannel` abstraction, which was completely removed. For more details see [the pull request #12468](https://github.com/netty/netty/pull/12468).
 
-### `ChannelHandlerContext` doesn't extend `AttributeMap` anymore
+#### `ChannelHandlerContext` doesn't extend `AttributeMap` anymore
 
 We Changed ChannelHandlerContext to not extend AttributeMap anymore. In the case of you using attributes you should directly use `Channel` which still extends `AttributeMap`.
 
 
-### `ProgressiveFuture` / `ProgressivePromise` and `ChannelProgressiveFuture` / `ChannelProgressivePromise` removal
-
-The support for Progressive*Future / Progressive*Promise was completely removed in netty 5. The reason for this was that while it may have been useful sometimes it also did require that all handlers in the pipeline take special action here if they did chain up promises. This was not really the case and is quite cumbersome to do in reality. 
-
-Due the stated problems we decided that it would be best to just remove this feature all together as there was not much usage of this feature anyway. It is better to not support something at all than have something only work "sometimes". This also means there is less code to maintain.
-
-### `VoidChannelPromise` removal
-
-In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a special `ChannelPromise` implementation that could be used for various IO operations (like `write`) to reduce the number of objects created. While the motivation of this feature was good it turned out that this special case of a `ChannelPromise` did actually bring a lot of problems:
-
-* Each `ChannelHandler` that did add a `ChannelFutureListener` to the promise did have to call `unvoid()` first to ensure that it is safe to add a listener. Missing to do so would lead to a `RuntimeException` once `addListener` was called. 
-* wait() / sync() operations were not supported at all.
-* Some operations would allow to use the `VoidChannelPromise` and some not.
-
-### API changes to Promise and Future
-
-* The `Future.addListeners()`, `Future.removeListeners()`, and `Future.removeListener()` have been removed. We removed the ability to remove previous added listeners. This feature was not really used and so it allowed us to remove some complexity and remove some API surface.
-* The uninterruptible variants of the `sync` and `await` methods have been removed.
-* A `Future.isFailed()` method has been added, that checks that the future is both completed and failed. This is similar to the existing `Future.isSuccess()` which checks that a future is both completed and successfully so.
-* `Promise.setUncancellable` now only returns `true` if the promise transitions from "incomplete" to "uncancellable". Specifically, this method now returns `false` if the promise has already been completed, where in 4.1 it would return `true` in such cases.
-* New `Future.map()` and `Future.flatMap()` methods have been added, which makes it easy to compose and create new futures based on existing ones. These methods handle failures and cancellation properly through propagation.
-
-### ChannelPipeline.add*(EventExecutorGroup...) removed
+#### `ChannelPipeline.add*(EventExecutorGroup...)` removed
 
 In netty 4.x we added the ability to add `ChannelHandler`s to a `ChannelPipeline` with an explicit `EventExecutorGroup`. While this seemed like a good idea it turned out that it has quite some problems when it comes to life-cycles:
 
@@ -86,10 +71,55 @@ In netty 4.x we added the ability to add `ChannelHandler`s to a `ChannelPipeline
 
 With this in mind we realised that really what the user mostly want is to have the incoming messages handled by another thread to process the business-logic. This is better be done in a custom implementation provided by the user as the user has a better handle on when things can be destroyed or not.
 
-### `Channel.eventLoop()` renamed to `Channel.executor()`
+#### `Channel.eventLoop()` renamed to `Channel.executor()`
 
 In netty 5.x we added the `executor()` method to `ChannelOutboundInvoker` and as this method returns `EventExecutor` we did decide to remove the `eventLoop()` method from `Channel` and just override `executor()` to return `EventLoop` for `Channel`. 
 
+#### `EventLoopGroup.isCompatible(...)` method added
+
+It's now possible to check if a `Channel` sub-type is compatible with the `EventLoopGroup` / `EventLoop` before trying to use it. This can help to select the correct `Channel` sub-type.
+
+#### `EventLoop.registerForIo(...)` and `EventLoop.deregisterForIo` added
+
+New methods were added to the `EventLoop` interface to allow registration and deregistration of `Channel`s. These should not be used by the user directly but by `Channel` implementations itself. 
+
+#### `Channel.Unsafe` removal
+  
+The Channel.Unsafe interface was completely removed so its not possible for the end-user to mess-up internals.
+
+#### `ChannelOutboundBuffer` not part of the `Channel` API anymore
+
+The `ChannelOutboundBuffer` is an implementation details of our `AbstractChannel` implementation and so was removed for the `Channel` itself completely.
+
+#### `Channel.beforeBeforeWritable()` removed and `Channel.bytesBeforeUnwritable()` renamed to `writableBytes()`.
+
+We removed the `Channel.beforeBeforeWritable()` method as it was not used at all and renamed `Channel.bytesBeforeUnwritable()` to `Channel.writableBytes`.
+
+
+### Future / Promise 
+
+#### `ProgressiveFuture` / `ProgressivePromise` and `ChannelProgressiveFuture` / `ChannelProgressivePromise` removal
+
+The support for Progressive*Future / Progressive*Promise was completely removed in netty 5. The reason for this was that while it may have been useful sometimes it also did require that all handlers in the pipeline take special action here if they did chain up promises. This was not really the case and is quite cumbersome to do in reality. 
+
+Due the stated problems we decided that it would be best to just remove this feature all together as there was not much usage of this feature anyway. It is better to not support something at all than have something only work "sometimes". This also means there is less code to maintain.
+
+#### `VoidChannelPromise` removal
+
+In netty 4.1.x it was possible to use the `voidPromise()` method to obtain a special `ChannelPromise` implementation that could be used for various IO operations (like `write`) to reduce the number of objects created. While the motivation of this feature was good it turned out that this special case of a `ChannelPromise` did actually bring a lot of problems:
+
+* Each `ChannelHandler` that did add a `ChannelFutureListener` to the promise did have to call `unvoid()` first to ensure that it is safe to add a listener. Missing to do so would lead to a `RuntimeException` once `addListener` was called. 
+* wait() / sync() operations were not supported at all.
+* Some operations would allow to use the `VoidChannelPromise` and some not.
+
+#### API changes to `Promise` and `Future`
+
+* The `Future.addListeners()`, `Future.removeListeners()`, and `Future.removeListener()` have been removed. We removed the ability to remove previous added listeners. This feature was not really used and so it allowed us to remove some complexity and remove some API surface.
+* The uninterruptible variants of the `sync` and `await` methods have been removed.
+* A `Future.isFailed()` method has been added, that checks that the future is both completed and failed. This is similar to the existing `Future.isSuccess()` which checks that a future is both completed and successfully so.
+* `Promise.setUncancellable` now only returns `true` if the promise transitions from "incomplete" to "uncancellable". Specifically, this method now returns `false` if the promise has already been completed, where in 4.1 it would return `true` in such cases.
+* New `Future.map()` and `Future.flatMap()` methods have been added, which makes it easy to compose and create new futures based on existing ones. These methods handle failures and cancellation properly through propagation.
+* All blocking methods were removed from the `Future` interface as it was easy for people to miss-use these and so block the `EventLoop`. If you still need to block from outside the `EventLoop` you will need to convert the `Future` via `Future.asStage()`. The returned `FutureCompletionStage` provides blocking methods.
 
 ## Codec changes
 
