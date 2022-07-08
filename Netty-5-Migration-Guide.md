@@ -9,22 +9,6 @@ Buffers
 -------
 Netty 5 introduces a new Buffer API, that is simpler and safer to use than `ByteBuf`.
 
-### Enabling
-
-The transports are currently (in the Alpha1) able to write both `Buffer` and `ByteBuf` objects, so either can be used for outputs.
-
-To get `Buffer` instances from read operations, the `ChannelOption.RCVBUF_ALLOCATOR_USE_BUFFER` has to be set to `true`:
-
-```
-// For ServerBootstrap:
-sb.childOption(ChannelOption.RCVBUF_ALLOCATOR_USE_BUFFER, true);
-
-// For Bootstrap:
-cb.option(ChannelOption.RCVBUF_ALLOCATOR_USE_BUFFER, true);
-```
-
-When this is enabled, the `ChannelHandler.channelRead()` of the first handler will be given `Buffer` instances instead of `ByteBuf` instances.
-
 ### Capacity
 
 The Netty 4.1 `ByteBuf` would automatically expand in capacity as needed when written to, until a certain maximum capacity.
