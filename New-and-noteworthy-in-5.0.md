@@ -151,3 +151,8 @@ To slim the code base down and ease the maintenance burden, the following codecs
 * `io.netty.handler.codec.serialization`
 * `io.netty.handler.codec.xml`
 * `io.netty.handler.pcap`
+
+## GraalVM and Native Image
+
+Netty is now automatically initialised at runtime, with minimum size overhead in the native image.
+The minimum supported Graal version is now 22.1, Java 17.
