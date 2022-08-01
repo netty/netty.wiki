@@ -22,8 +22,9 @@ netty-tcnative-libressl-static-{os_arch} | Coming soon. | no
 
 The maven packaging changed a bit in version `2.0.49.Final`.
 The changes were fine for Maven users, but causes some trouble for Gradle and Bazel users.
-For Gradle, the solution is to explicitly declare the `tcnative` dependencies with classifiers.
-For Bazel, the solution is to use a Bazel version that contain this fix: https://github.com/bazelbuild/rules_jvm_external/pull/687
+
+- For Gradle, the solution is to explicitly declare the `tcnative` dependencies _with classifiers_.
+- For Bazel, the solution is to use a Bazel version that contain this fix: https://github.com/bazelbuild/rules_jvm_external/pull/687
 
 ## How to download netty-tcnative-boringssl "uber" jar
 
