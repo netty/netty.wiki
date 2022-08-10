@@ -102,13 +102,6 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Graylog](https://www.graylog.org/)
   * [Open source log management](https://github.com/Graylog2/)
 * [GLU Mobile](https://www.glu.com/)
-* [Jagornet DHCP Server](https://jagornet.com/)
-  * [Open source DHCPv4/DHCPv6 server](https://github.com/jagornet/dhcp)
-* [javadoc.io](https://javadoc.io)
-  * free javadoc hosting for opensource projects
-* [Jooby](http://jooby.org)
-  * Scalable, fast and modular micro web server.
-  * Uses Netty as HTTP NIO server.
 * [Hazelcast](http://hazelcast.com/)
   * Used for the internal communication in [Hazelcast Simulator](https://github.com/hazelcast/hazelcast-simulator/), a stresstest and production simulation tool for Hazelcast.
 * [Helidon](https://helidon.io)
@@ -124,6 +117,13 @@ This page lists the organizations who adopted Netty in their projects or product
   * [A tweet by @rbanson](https://twitter.com/rbranson/status/411368634573795328)
 * [Instana](http://www.instana.com)
   * Agent connectivity
+* [Jagornet DHCP Server](https://jagornet.com/)
+  * [Open source DHCPv4/DHCPv6 server](https://github.com/jagornet/dhcp)
+* [javadoc.io](https://javadoc.io)
+  * free javadoc hosting for opensource projects
+* [Jooby](http://jooby.org)
+  * Scalable, fast and modular micro web server.
+  * Uses Netty as HTTP NIO server.
 * [JUXT](https://juxt/pro)
   * [yada](https://github.com/juxt/yada) - A Clojure async web library
 * [K3P0](https://github.com/kaazing/robot)
