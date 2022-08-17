@@ -3,7 +3,7 @@ Make sure the list contains only open source projects documented in English and 
 * [Akka](http://akka.io/) is a Scala-based platform that provides simpler scalability, fault-tolerance, concurrency, and remoting through the actor model and software transactional 
 * [Apache BookKeeper](http://bookkeeper.apache.org/) is a scalable, fault-tolerant, and low-latency log storage.
 * [Apache HBase](http://hbase.apache.org/) is the [Hadoop](https://hadoop.apache.org/) database, a distributed, scalable, big data store. 
-* [Apache Cassandra](http://cassandra.apache.org/) is a column oriented distributed database.
+* [Apache Cassandra](http://cassandra.apache.org/) is a costributed database.
 * [Apache Flink](flink.apache.org) is a distributed, stateful stream processing framework.
 * [Apache James Server](http://james.apache.org/server) is a modular e-mail server platform that integrates SMTP, POP3, IMAP, and NNTP.
 * [Apache Pulsar](https://pulsar.incubator.apache.org/) is an open-source distributed pub-sub messaging system.
