@@ -121,6 +121,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * [Open source DHCPv4/DHCPv6 server](https://github.com/jagornet/dhcp)
 * [javadoc.io](https://javadoc.io)
   * free javadoc hosting for opensource projects
+* [jasync-sql](https://github.com/jasync-sql/jasync-sql)
+  * Java & Kotlin Async DataBase Driver for MySQL and PostgreSQL written in Kotlin
 * [Jooby](http://jooby.org)
   * Scalable, fast and modular micro web server.
   * Uses Netty as HTTP NIO server.
