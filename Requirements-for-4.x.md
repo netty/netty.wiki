@@ -40,7 +40,7 @@ See the [netty-tcnative wiki](http://netty.io/wiki/forked-tomcat-native.html).
 
 If you are not able to use OpenSSL then the alternative is to use the JDK for TLS.
 
-Java does not currently support ALPN or NPN ([there is a tracking issue](https://bugs.openjdk.java.net/browse/JDK-8051498) so go upvote it!). For lack of support in the JDK we need to use the [Jetty-ALPN](https://github.com/jetty-project/jetty-alpn") (or [Jetty-NPN](https://github.com/jetty-project/jetty-npn) if on Java < 8) bootclasspath extension for OpenJDK. To do this, add a `Xbootclasspath` JVM option referencing the path to the Jetty `alpn-boot` jar.
+Java supports ALPN or NPN only from version 8u251 and 9. For lack of support in older JDKs we need to use the [Jetty-ALPN](https://github.com/jetty-project/jetty-alpn") (or [Jetty-NPN](https://github.com/jetty-project/jetty-npn) if on Java < 8) bootclasspath extension for OpenJDK. To do this, add a `Xbootclasspath` JVM option referencing the path to the Jetty `alpn-boot` jar.
 
 ```sh
 java -Xbootclasspath/p:/path/to/jetty/alpn/extension.jar ...
