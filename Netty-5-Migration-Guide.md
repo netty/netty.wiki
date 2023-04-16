@@ -36,7 +36,7 @@ Aliasing is when two or more buffer objects refer to the same underlying memory.
 This means that methods like `slice()` and `duplicate()` are no longer available.
 On the other hand, the life-cycle handling is simplified, and reference counting can be entirely removed from the API.
 
-Where you would have used `slice()`, `duplicate()`, and their `retain*` variants, and the `retian()` family of methods, you will now instead use `split()`, `readSplit()`, and `copy()`.
+Where you would have used `slice()`, `duplicate()`, and their `retain*` variants, and the `retain()` family of methods, you will now instead use `split()`, `readSplit()`, and `copy()`.
 
 The `split` family of methods are similar to `slice()`, except they can only slice at the ends of the buffer, and the returned buffer slice is *removed* from the original buffer, thus preventing aliasing.
 
