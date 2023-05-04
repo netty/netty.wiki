@@ -34,10 +34,10 @@ Make sure the list contains only open source projects documented in English and 
 * [JBossWS](http://www.jboss.org/jbossws) is a feature-rich JAX-WS compatible web service stack.
 * [Jetserver](https://github.com/menacher/java-game-server) is a fast multiplayer java game server written using JBoss Netty and Mike Rettig's Jetlang. It supports TCP and UDP transmission and Flash AMF3 protocol.
 * [JXTA](http://jxta.kenai.com) is a set of open protocols that enable any connected device on the network, ranging from cell phones and wireless PDAs to PCs and servers, to communicate and collaborate in a P2P manner.
+* [Lantern](https://lantern.io/) Lantern is a censorship circumvention tool available for Mac, Windows, Linux, Android, and iOS that delivers fast, reliable, and secure access to censored websites and apps.
 * [Lettuce](https://lettuce.io) is a scalable Redis client for building non-blocking Reactive applications.
 * [Ldaptive](https://www.ldaptive.org) is a simple, high performance LDAP client that uses Netty for network transport.
 * [LittleProxy](https://github.com/adamfisk/LittleProxy) is a high-performance HTTP proxy.
-* [LittleShoot](http://www.littleshoot.org) is an open source P2P technology for publishing, searching, and downloading files based on open protocols and open standards.
 * [MessagePack](http://msgpack.org) is a binary-based efficient object serialization library that enables to exchange structured objects between many languages.
 * [Micronaut](https://micronaut.io/) is a modern, JVM-based, full-stack framework for building modular, easily testable microservice and serverless applications.
 * [Mobicents Media Server](http://www.mobicents.org) is a media gateway server that processes the audio and/or video streams associated with telephone calls or VoIP connections.
