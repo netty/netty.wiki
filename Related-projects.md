@@ -16,6 +16,7 @@ Make sure the list contains only open source projects documented in English and 
 * [ClusterVAS](https://gitlab.com/opentoolset/clustervas) - A docker based node manager and an orchestrator SDK for remotely managing OpenVAS instances (communication layer is built with Netty Agents based on Netty)
 * [Copycat](http://atomix.io/copycat/) is a fault-tolerant state machine replication framework built on the Raft consensus algorithm.
 * [Couchbase](http://www.couchbase.com) is a distributed NoSQL document-oriented database that is optimized for interactive applications. 
+* [drasyl](https://drasyl.org) is a high-performance framework for rapid development of distributed applications.
 * [Elastic Search](http://www.elasticsearch.org) is a distributed RESTful search engine built on top of Lucene.
 * [Eucalyptus](http://open.eucalyptus.com) is a software infrastructure for implementing on-premise cloud computing using an organization's own IT infrastructure, without modification, special-purpose hardware or reconfiguration.
 * [Finagle](http://twitter.github.io/finagle/) is an extensible RPC system for the JVM, used to construct high-concurrency servers.
