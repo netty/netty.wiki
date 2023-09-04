@@ -186,6 +186,7 @@ SOA applications
   * uses netty for micro-services provisioning, communication and cluster management.
 * [Playtika](http://playtika.com/) 
   * Uses Netty as a communication layer for multiplayer games.
+* [PITS Global Data Recovery Services](https://www.pitsdatarecovery.net/)
 * [Pivotal](http://gopivotal.com)
   * [Project Reactor](https://github.com/reactor/reactor) - a foundation for reactive fastdata applications on the JVM
 * [Trino (formerly Presto SQL)](http://trino.io) - Distributed SQL query engine for big data
