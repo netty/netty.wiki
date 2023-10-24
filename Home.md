@@ -1,6 +1,4 @@
-## ### **_
-***
-_***Every wiki page of this repository is automatically exported to the [official Netty documentation site](https://netty.io/wiki/index.html). Unless you're here to edit these pages, use the official site for a better reading experience.*
+*Every wiki page of this repository is automatically exported to the [official Netty documentation site](https://netty.io/wiki/index.html). Unless you're here to edit these pages, use the official site for a better reading experience.*
 
 Other resources:
 * [Netty home page](https://netty.io/)
