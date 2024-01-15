@@ -541,7 +541,7 @@ Much simpler and elegant, right? The same technique can be applied on the server
 ```java
 @Override
 public void channelActive(ChannelHandlerContext ctx) {
-    ChannelFuture f = ctx.writeAndFlush(new UnixTime());
+    ChannelFuture f = ctx.channel().writeAndFlush(new UnixTime());
     f.addListener(ChannelFutureListener.CLOSE);
 }
 ```
