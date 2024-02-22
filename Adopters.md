@@ -17,6 +17,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Apache Giraph](https://giraph.apache.org/)
   * Iterative graph processing system built for high scalability
   * Uses Netty for all inter node communication 
+* [Apache Pinot](https://pinot.apache.org)
+  * Realtime distributed OLAP datastore
 * [Apache Spark](http://spark.apache.org/)
   * General purpose cluster compute framework - using Netty for RPC and shuffle data communication
 * [API Simulator](http://apisimulator.io/)
