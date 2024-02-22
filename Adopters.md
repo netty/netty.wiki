@@ -170,6 +170,7 @@ SOA applications
   * [NetflixOSS Meetup](http://www.youtube.com/watch?v=aEuNBk1b5OE) (video)
   * [Ribbon](https://github.com/Netflix/ribbon) - an inter-process communication (remote procedure calls) library with built-in software load balancers
   * [RxNetty](https://github.com/Netflix/RxNetty) - the Reactive extension (Rx) adaptor for Netty
+  * [Zuul](https://github.com/netflix/zuul) - http gateway
 * [Neo4j](http://neo4j.com)
   * [Neo4j](http://neo4j.com) - Graph database
 * [NetHunt](https://nethunt.com/)
