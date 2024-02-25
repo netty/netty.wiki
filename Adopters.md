@@ -21,6 +21,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * Uses Netty for all inter node communication 
 * [Apache Pinot](https://pinot.apache.org)
   * Realtime distributed OLAP datastore
+* [Apache Pulsar](https://pulsar.apache.org)
+  * Distributed messaging platform
 * [Apache Spark](http://spark.apache.org/)
   * General purpose cluster compute framework - using Netty for RPC and shuffle data communication
 * [API Simulator](http://apisimulator.io/)
@@ -266,7 +268,6 @@ SOA applications
   * [Netflow](https://github.com/wasted/netflow)
 * [Yahoo](http://www.yahoo.com/)
   * [Making Storm fly with Netty](http://yahooeng.tumblr.com/post/64758709722/making-storm-fly-with-netty)
-  * [Pulsar](https://github.com/yahoo/pulsar) - Distributed pub/sub platform
 * [Zynga](http://zynga.com)
 * [Zems](http://zems.com)
 * [Zitga](http://zitga.com.vn)
