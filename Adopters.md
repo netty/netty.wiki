@@ -14,6 +14,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * An asynchronous messaging system, an example of Message Oriented Middleware.
 * [Apache Dubbo](https://github.com/apache/dubbo/wiki)
   * An high performance RPC framework
+* [Apache Flink](https://github.com/apache/flink)
+  * Stream processing framework
 * [Apache Giraph](https://giraph.apache.org/)
   * Iterative graph processing system built for high scalability
   * Uses Netty for all inter node communication 
