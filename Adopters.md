@@ -12,6 +12,8 @@ This page lists the organizations who adopted Netty in their projects or product
   * [SOFABolt](https://github.com/alipay/sofa-bolt) - A lightweight, easy to use and high performance remoting framework based on Netty.
 * [Apache ActiveMQ Artemis](https://activemq.apache.org/artemis/)
   * An asynchronous messaging system, an example of Message Oriented Middleware.
+* [Apache Bookkeeper](https://github.com/apache/bookkeeper)
+  * A low latency storage service optimized for append-only workloads
 * [Apache Dubbo](https://github.com/apache/dubbo/wiki)
   * An high performance RPC framework
 * [Apache Flink](https://github.com/apache/flink)
