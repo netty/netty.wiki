@@ -188,6 +188,8 @@ SOA applications
 * [Nous](https://www.nous.net/)
   * [Spark Profit](https://sparkprofit.com/) - a free trading simulator that measures your predictive skill
   * [A tweet by @justinshort](https://twitter.com/justinshort/status/491438156877529088)
+* [OpenSearch](https://github.com/opensearch-project/OpenSearch)
+  * open source fork of Elasticsearch
 * [Outbrain](http://www.outbrain.com/)
   * [OB1K](http://de.slideshare.net/eranharel/ob1k-new-better-faster-devops-friendly-java-container-by-outbrain)
 * [Playtech](http://playtech.com/)
