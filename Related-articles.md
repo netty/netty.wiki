@@ -2,6 +2,10 @@ Please make sure the newer article appears first (i.e. descending sort by public
 
 TODO: Highlight recommended readings
 
+## 2024
+
+* [Netty](https://speakerdeck.com/sullis/netty-chicago-java-user-group-2024-04-17) presentation at Chicago Java User Group - Sean Sullivan
+
 ## 2022
 
 * [Getting started with Netty 4](http://www.mastertheboss.com/jboss-frameworks/netty/jboss-netty-tutorial) by Francesco Marchioni
