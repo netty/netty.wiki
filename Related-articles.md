@@ -6,6 +6,9 @@ TODO: Highlight recommended readings
 
 * [Netty](https://speakerdeck.com/sullis/netty-chicago-java-user-group-2024-04-17) presentation at Chicago Java User Group - Sean Sullivan
 
+## 2023
+* [Netty, the IO framework that propels them all](https://www.youtube.com/watch?v=NvnOg6g4114) presentation at Devoxx Belgium - Stephane Landelle 
+
 ## 2022
 
 * [Getting started with Netty 4](http://www.mastertheboss.com/jboss-frameworks/netty/jboss-netty-tutorial) by Francesco Marchioni
