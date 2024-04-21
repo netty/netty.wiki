@@ -16,6 +16,7 @@ TODO: Highlight recommended readings
 
 
 ## 2018
+* [Need for speed: Boosting Apache Cassandra's performance using Netty](https://www.youtube.com/watch?v=ZXytCqujbwE) presentation at Devoxx Ukraine 2018 - Dinesh Joshi
 * A series of articles about Netty (in Chinese) by 闪电侠
 
 
