@@ -4,10 +4,10 @@ TODO: Highlight recommended readings
 
 ## 2024
 
-* [Netty](https://speakerdeck.com/sullis/netty-chicago-java-user-group-2024-04-17) presentation at Chicago Java User Group - Sean Sullivan
+* [Netty](https://speakerdeck.com/sullis/netty-chicago-java-user-group-2024-04-17) - presentation at Chicago Java User Group - Sean Sullivan
 
 ## 2023
-* [Netty, the IO framework that propels them all](https://www.youtube.com/watch?v=NvnOg6g4114) presentation at Devoxx Belgium - Stephane Landelle 
+* [Netty, the IO framework that propels them all](https://www.youtube.com/watch?v=NvnOg6g4114) - presentation at Devoxx Belgium - Stephane Landelle 
 
 ## 2022
 
@@ -19,7 +19,7 @@ TODO: Highlight recommended readings
 
 
 ## 2018
-* [Need for speed: Boosting Apache Cassandra's performance using Netty](https://www.youtube.com/watch?v=ZXytCqujbwE) presentation at Devoxx Ukraine 2018 - Dinesh Joshi
+* [Need for speed: Boosting Apache Cassandra's performance using Netty](https://www.youtube.com/watch?v=ZXytCqujbwE) - presentation at Devoxx Ukraine 2018 - Dinesh Joshi
 * A series of articles about Netty (in Chinese) by 闪电侠
 
 
