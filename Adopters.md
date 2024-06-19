@@ -21,6 +21,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Apache Giraph](https://giraph.apache.org/)
   * Iterative graph processing system built for high scalability
   * Uses Netty for all inter node communication 
+* [Apache NiFi](https://nifi.apache.org)
+  * NiFi automates the flow of data between systems
 * [Apache Pinot](https://pinot.apache.org)
   * Realtime distributed OLAP datastore
 * [Apache Pulsar](https://pulsar.apache.org)
