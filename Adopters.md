@@ -39,7 +39,7 @@ This page lists the organizations who adopted Netty in their projects or product
   * [Freddo Telephony](https://github.com/chillblox/freddo-telephony/)
 * [Avast Software](http://www.avast.com/)
   * Distributes their anti-virus updates to more than 100M users using Netty.
-  * [Optimizing your cloud for millions of connections](http://s3-eu-west-1.amazonaws.com/presentations2012/14_presentation.pdf) (slides)
+  * [Optimizing your cloud for millions of connections](https://web.archive.org/web/20200908120234/http://s3-eu-west-1.amazonaws.com/presentations2012/14_presentation.pdf) (slides)
   * [Streaming updates - real time system for distributing updates to millions of users](http://www.karry.cz/karry/blog/2013/10/16/avast!_streaming_updates_-_real-time_system_for_distributing_updates_to_millions_of_users/)
 * [AzRy](https://www.azry.com/)
 * [Ballerina](https://ballerina.io/)
