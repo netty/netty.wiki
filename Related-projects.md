@@ -65,7 +65,7 @@ implement ZMTP/1.0, the ZeroMQ Message Transport Protocol.
 * [NIOSMTP](https://github.com/normanmaurer/niosmtp) is an asynchronous SMTP client implementation.
 * [OpenTSDB](http://opentsdb.net) is a distributed, scalable, Time Series Database written on top of HBase to store, index, and serve the metrics collected from computer systems.
 * [Peregrine](http://peregrine_mapreduce.bitbucket.org/) is a map reduce framework designed for running iterative jobs across partitions of data. Peregrine is designed to be FAST for executing map reduce jobs by supporting a number of optimizations and features not present in other map reduce frameworks.
-* [Play Framework](http://www.playframework.org) is a clean alternative web application framework to J2EE stack, which focuses on developer productivity and targets RESTful architecture.
+* [Play Framework](http://www.playframework.com) is a clean alternative web application framework to J2EE stack, which focuses on developer productivity and targets RESTful architecture.
 * [PS3 Media Server](http://code.google.com/p/ps3mediaserver) is a DLNA compliant UPNP Media Server for PS3 which transcodes and streams any kind of media files.
 * [Protobuf-RPC-Pro](https://github.com/pjklauser/protobuf-rpc-pro) is a Java implementation for Google's Protocol Buffer RPC services.
 * [Pushy](http://relayrides.github.io/pushy/) is a Java library for sending APNs (iOS/OS X) push notifications.
