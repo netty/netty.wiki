@@ -325,6 +325,9 @@ As you can see, it is not really different from the server-side code. What about
 package io.netty.example.time;
 
 import java.util.Date;
+import io.netty.buffer.ByteBuf;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelInboundHandlerAdapter;
 
 public class TimeClientHandler extends ChannelInboundHandlerAdapter {
     @Override
@@ -375,8 +378,6 @@ The simplistic solution is to create an internal cumulative buffer and wait unti
 
 ```java
 package io.netty.example.time;
-
-import java.util.Date;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
