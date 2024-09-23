@@ -378,6 +378,10 @@ package io.netty.example.time;
 
 import java.util.Date;
 
+import io.netty.buffer.ByteBuf;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelInboundHandlerAdapter;
+
 public class TimeClientHandler extends ChannelInboundHandlerAdapter {
     private ByteBuf buf;
     
