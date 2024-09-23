@@ -380,10 +380,6 @@ The simplistic solution is to create an internal cumulative buffer and wait unti
 ```java
 package io.netty.example.time;
 
-import io.netty.buffer.ByteBuf;
-import io.netty.channel.ChannelHandlerContext;
-import io.netty.channel.ChannelInboundHandlerAdapter;
-
 public class TimeClientHandler extends ChannelInboundHandlerAdapter {
     private ByteBuf buf;
     
