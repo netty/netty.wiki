@@ -2,6 +2,40 @@ Please make sure the newer article appears first (i.e. descending sort by public
 
 TODO: Highlight recommended readings
 
+## 2025
+
+- Series of articles about **Netty source code analysis** written by **bin的技术小屋** ，based on **4.1.112.Final and 4.1.56.Final**. 
+
+    - [《时间轮在 Netty , Kafka 中的设计与实现》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247490510&idx=1&sn=3271290a590cb81f11841c3f62c949c7&chksm=ce77dd89f900549fadfd6f7f6703ef10f7736b02c2940fc3fcc31e87b1747c7ee1aa4add627d&scene=178&cur_album_id=2217816582418956300#rd) —— "Design and implementation of time wheel in Netty and Kafka"
+
+    - [《Netty 如何自动探测内存泄露的发生》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247490390&idx=1&sn=617e9304df9c2c9c9d9da882f0759dcc&chksm=ce77dd11f90054078dc7a9145e982194f102954e9727b8fc104e76d2cbf02a6e88bf9564e0e6&scene=178&cur_album_id=2217816582418956300#rd) —— "How does Netty automatically detect resource leak ?"
+
+    - [《谈一谈 Netty 的内存管理 —— 且看 Netty 如何实现 Java 版的 Jemalloc》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247490143&idx=1&sn=b85a1fe4be6578af8e968ef99fd6dd33&chksm=ce77dc18f900550ee7aa39c8e30c46eaabe984adf82c88a85abec5fd62d3cdf03af6928d9459&scene=178&cur_album_id=2217816582418956300#rd) —— "Netty's memory management based on Jemalloc4"
+
+    - [《聊一聊 Netty 数据搬运工 ByteBuf 体系的设计与实现》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247489860&idx=1&sn=f3cc139194355de6fb7463fac05a7263&chksm=ce77df03f900561506eaf41a17777ec5f8dadbb37594a60b466238eb718c9cce38ad6bf2263f&scene=178&cur_album_id=2217816582418956300#rd) —— "Design and implementation of ByteBuf"
+
+    - [《Netty 优雅停机的设计与实现》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247485290&idx=1&sn=58d7eb2c25c2e51b41e35a4ce4dab517&chksm=ce77c12df900483bf5a0edc6b31e710d6e3019deeeb788ed89faa69f9055872e85d518ee52f6&scene=178&cur_album_id=2217816582418956300#rd) —— "Design and implementation of Netty graceful shutdown"
+
+    - [《且看 Netty 如何应对 TCP 连接的正常关闭，异常关闭，半关闭场景》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247485060&idx=1&sn=736360af6eb3a4db496de2d6665ebd3c&chksm=ce77c0c3f90049d5e44692c2cf837e8d85bb28758b243d505c43c48ce703da1edadfc19360b1&scene=178&cur_album_id=2217816582418956300#rd) —— "How does Netty handle normal closing, abnormal closing, and half-closing scenarios of TCP connections?"
+
+    - [《一文聊透 Netty IO 事件的编排利器 pipeline | 详解所有 IO 事件的触发时机以及传播路径》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247484823&idx=1&sn=9396fb0f5dbac5e32d0fa1129d385fbc&chksm=ce77c3d0f9004ac678283b7d178835e740eb5e5b80740cc624ae7a307be7a7eb0c7766842878&scene=178&cur_album_id=2217816582418956300#rd) —— "Design and implementation of pipeline"
+
+    - [《一文搞懂Netty发送数据全流程 | 你想知道的细节全在这里》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247484532&idx=1&sn=c3a8b37a2eb09509d9914494ef108c68&chksm=ce77c233f9004b25a29f9fdfb179e41646092d09bc89df2147a9fab66df13231e46dd6a5c26d&scene=178&cur_album_id=2217816582418956300#rd) —— "Analysis of the entire process of Netty sending data，All the details you want to know are here"
+
+    - [《详解 Recycler 对象池的精妙设计与实现》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247484419&idx=1&sn=3a75a495f0f117cca1548da1e0f3e6e6&chksm=ce77c244f9004b52d74b8ffce149ea64e5a8f0ba6713b105d003fdaef8eaa9ad3a5a65d20427&scene=178&cur_album_id=2217816582418956300#rd) —— "Design and implementation of Recycler object pool"
+
+    - [《Netty 如何高效接收网络数据？一文聊透 ByteBuf 动态自适应扩缩容机制》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247484244&idx=1&sn=831060fc38caa201d69f87305de7f86a&chksm=ce77c513f9004c05b48f849ff99997d6d7252453135ae856a029137b88aa70b8e046013d596e&scene=178&cur_album_id=2217816582418956300#rd) —— "How Netty efficiently receives network data and ByteBuf's dynamic adaptive expansion and contraction mechanism"
+
+    - [《Netty 是如何高效接收网络连接》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247484184&idx=1&sn=726877ce28cf6e5d2ac3225fae687f19&chksm=ce77c55ff9004c493b592288819dc4d4664b5949ee97fed977b6558bc517dad0e1f73fab0f46&scene=178&cur_album_id=2217816582418956300#rd) —— "How Netty efficiently receives network connections"
+
+    - [《一文聊透 Netty 核心引擎 Reactor 的运转架构》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247484087&idx=1&sn=0c065780e0f05c23c8e6465ede86cba0&chksm=ce77c4f0f9004de63be369a664105708bc5975b52993f4a6df223caed34cc1ef6185a16acd75&scene=178&cur_album_id=2217816582418956300#rd) —— "The operating architecture of Netty's core engine Reactor - EventLoop"
+
+    - [《详细图解 Netty Reactor 启动全流程》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247484005&idx=1&sn=52f51269902a58f40d33208421109bc3&chksm=ce77c422f9004d340e5b385ef6ba24dfba1f802076ace80ad6390e934173a10401e64e13eaeb&scene=178&cur_album_id=2217816582418956300#rd) —— " the whole process of Netty's Reactor(event loop) start up"
+
+    - [《Reactor 在 Netty 中的实现(创建篇)》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247483907&idx=1&sn=084c470a8fe6234c2c9461b5f713ff30&chksm=ce77c444f9004d52e7c6244bee83479070effb0bc59236df071f4d62e91e25f01715fca53696&scene=178&cur_album_id=2217816582418956300#rd) —— "Reactor IO Model 's implementation in Netty"
+
+    - [《从内核角度看 Netty IO模型》](https://mp.weixin.qq.com/s?__biz=Mzg2MzU3Mjc3Ng==&mid=2247483737&idx=1&sn=7ef3afbb54289c6e839eed724bb8a9d6&chksm=ce77c71ef9004e08e3d164561e3a2708fc210c05408fa41f7fe338d8e85f39c1ad57519b614e&scene=178&cur_album_id=2217816582418956300#rd) —— "Netty IO model from linux kernel 's perspective"
+
 ## 2024
 
 * [Netty](https://speakerdeck.com/sullis/netty-chicago-java-user-group-2024-04-17) - presentation at Chicago Java User Group - Sean Sullivan
