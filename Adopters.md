@@ -143,6 +143,8 @@ This page lists the organizations who adopted Netty in their projects or product
 * [Kaazing](http://kaazing.com)
 * [Kakao Talk](http://www.kakao.com/talk)
   * A mobile messenger over 100 million people use.  They built their Android push server with Netty.
+* [Kroxylicious](https://kroxylicious.io/)
+  * Kroxylicious, the snappy open source proxy for Apache Kafka®.
 * [Layer](https://layer.com/)
   * Uses Netty as the communication layer for [client API](http://blog.layer.com/introducing-layer-client-api/) (a [REST](https://developer.layer.com/docs/client/rest) and [WebSocket API](https://developer.layer.com/docs/client/websockets)) for messaging platform
 * [Lettuce.IO Redis Client](https://lettuce.io/)
