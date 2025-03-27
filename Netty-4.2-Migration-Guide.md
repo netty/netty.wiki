@@ -53,6 +53,8 @@ Integrators are encouraged to stop using the incubator module, and instead move 
 * The package name changes from `io.netty.incubator.channel.uring` to `io.netty.channel.uring`.
 * Class names are now prefixed `IoUring` instead of `IOUring` (note the lower-case ‘o’).
 * A number of io_uring channel options have changed.
+* `IOUringEventLoopGroup` does not exists anymore and is superseded by `MultithreadedIoEventLoopGroup` and `IoUringIoHandler`.
+* Usage of io_uring now requires Java9+.
 
 ## Lesser compatibility changes
 
@@ -93,6 +95,7 @@ There is a static `newFactory` method for each of our transports:
 * `EpollIoHandler.newFactory()`
 * `KQueueIoHandler.newFactory()`
 * `IoUringIoHandler.newFactory()`
+* `LocalIoHandler.newFactory()`
 
 Note that you must still configure the relevant channel or channel factory in your `Bootstrap` or `ServerBootstrap` instances.
 
