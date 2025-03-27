@@ -99,6 +99,17 @@ There is a static `newFactory` method for each of our transports:
 
 Note that you must still configure the relevant channel or channel factory in your `Bootstrap` or `ServerBootstrap` instances.
 
+**✅ Extensibility of `MultiThreadIoEventLoopGroup` and `SingleThreadIoEventLoop`**
+
+`MultiThreadIoEventLoopGroup` and `SingleThreadIoEventLoop` provide various methods that can be overridden by the user and so provide the ability to:
+
+* get a count of registered channels / handles
+* understand how long the io processing vs task processing took
+* how many channels / handles were processed per loop run
+* customize / decorate promises
+
+Furthermore, it is now possible to register other things than Channels (as long as the correct `IoHandle` type is implemented), which provides a lot of possibilites to re-use netty components and also add support for other `IoHandle` implementations which does not exists as of today. For example, this could be used to implement file IO with io_uring.
+
 **✅ Use netty-pkitesting instead of SelfSignedCertificate**
 
 Netty 4.1 includes a `SelfSignedCertificate` class, which we use for testing our TLS implementation.
