@@ -101,12 +101,12 @@ Note that you must still configure the relevant channel or channel factory in yo
 
 **✅ Extensibility of `MultiThreadIoEventLoopGroup` and `SingleThreadIoEventLoop`**
 
-`MultiThreadIoEventLoopGroup` and `SingleThreadIoEventLoop` provide various methods that can be overridden by the user and so provide the ability to:
+The `MultiThreadIoEventLoopGroup` and `SingleThreadIoEventLoop` classes provide various methods that can be overridden by the user, and provide the ability to:
 
-* get a count of registered channels / handles
-* understand how long the io processing vs task processing took
-* how many channels / handles were processed per loop run
-* customize / decorate promises
+* Get a count of registered channels / handles
+* Understand how long the IO processing vs task processing took
+* Get how many channels / handles were processed per loop run
+* Customize / decorate promises
 
 Furthermore, it is now possible to register other things than Channels (as long as the correct `IoHandle` type is implemented), which provides a lot of possibilites to re-use netty components and also add support for other `IoHandle` implementations which does not exists as of today. For example, this could be used to implement file IO with io_uring.
 
