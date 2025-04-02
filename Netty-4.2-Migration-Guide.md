@@ -53,7 +53,7 @@ Integrators are encouraged to stop using the incubator module, and instead move 
 * The package name changes from `io.netty.incubator.channel.uring` to `io.netty.channel.uring`.
 * Class names are now prefixed `IoUring` instead of `IOUring` (note the lower-case ‘o’).
 * A number of io_uring channel options have changed.
-* `IOUringEventLoopGroup` does not exist anymore and is superseded by `MultithreadedIoEventLoopGroup` and `IoUringIoHandler`.
+* `IOUringEventLoopGroup` does not exist anymore and is superseded by `MultiThreadIoEventLoopGroup` and `IoUringIoHandler`.
 * Usage of io_uring now requires Java9+.
 
 ## Lesser compatibility changes
