@@ -63,6 +63,7 @@ Netty 4.2 also includes a number of compatibility breakages that are less likely
 * The `protobuf-java` dependency has received a major version bump from 2.6.1 to 3.25.5.
 * The `netty-codec` module has been split into a number of different sub-modules, which the `netty-codec` module then depends on. In other words, `netty-codec` is now multiple jar files instead of one.
 * We have dropped support for obsolete WebSocket draft specifications.
+* Dropped support for Jetty alpn/npn as ALPN is supported out of the box when using Java8.
 * The pipeline call-stack has been flattened, to reduce stack depths when processing messages through the pipeline. This may cause changes in behavior when messages are processed through the pipeline while the pipeline is concurrently modified, or when the pipeline makes use of child-executors.
 * The minimum required GLibC version is bumped from 2.12 (May 2010, e.g. CentOS 6) to 2.17 (December 2012, e.g. CentOS 7).
 * We are no longer testing our tcnative dynamic-linked OpenSSL integration with OpenSSL 1.0.1e (2013), and are now instead testing with OpenSSL 1.0.2k (2017).
