@@ -64,6 +64,8 @@ Netty 4.2 also includes a number of compatibility breakages that are less likely
 * The `netty-codec` module has been split into a number of different sub-modules, which the `netty-codec` module then depends on. In other words, `netty-codec` is now multiple jar files instead of one.
 * We have dropped support for obsolete WebSocket draft specifications.
 * The pipeline call-stack has been flattened, to reduce stack depths when processing messages through the pipeline. This may cause changes in behavior when messages are processed through the pipeline while the pipeline is concurrently modified, or when the pipeline makes use of child-executors.
+* The minimum required GLibC version is bumped from 2.12 (May 2010, e.g. CentOS 6) to 2.17 (December 2012, e.g. CentOS 7).
+* We are no longer testing our tcnative dynamic-linked OpenSSL integration with OpenSSL 1.0.1e (2013), and are now instead testing with OpenSSL 1.0.2k (2017).
 
 The complete and exhaustive list of API breakages has been compiled by RevAPI:
 https://github.com/netty/netty/blob/3ca17a96cf84cbcb08776d3731b222b82814ead7/pom.xml#L1271-L7794
