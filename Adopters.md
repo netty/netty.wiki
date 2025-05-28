@@ -192,6 +192,8 @@ SOA applications
 * [Nous](https://www.nous.net/)
   * [Spark Profit](https://sparkprofit.com/) - a free trading simulator that measures your predictive skill
   * [A tweet by @justinshort](https://twitter.com/justinshort/status/491438156877529088)
+* [Onlyplay](https://onlyplay.com)
+  * Uses Netty as a backend transport layer for games and high-performance API integrations.
 * [OpenSearch](https://github.com/opensearch-project/OpenSearch)
   * open source fork of Elasticsearch
 * [Outbrain](http://www.outbrain.com/)
