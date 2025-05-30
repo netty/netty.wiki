@@ -17,6 +17,8 @@ Netty 4.1.120 and 4.1.121 disabled its use of `sun.misc.Unsafe` by default when 
 
 This changed default is reverted in Netty 4.1.122 ([PR #15296](https://github.com/netty/netty/pull/15296)), so the behavior is restored to what it was in Netty 4.1.119.
 
+The reason we decided to revert the change in behavior is that 1) the performance regression was greater than anticipated, and 2) making use of JNI (such as when using our native transports or native TLS implementation) produced a similar warning, but with no way for us to work around it in the Netty 4.x versions.
+
 ## Netty 4.2 and Unsafe
 
 Netty 4.2.0 and 4.2.1 take no special precautions, and produce warnings the same as Netty 4.1 (excluding 4.1.120 and 4.1.121) does.
