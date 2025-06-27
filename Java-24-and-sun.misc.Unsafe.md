@@ -23,7 +23,18 @@ The reason we decided to revert the change in behavior is that 1) the performanc
 
 Netty 4.2.0 and 4.2.1 take no special precautions, and produce warnings the same as Netty 4.1 (excluding 4.1.120 and 4.1.121) does.
 
-Netty 4.2.2 adds support for using `MemorySegment` APIs to avoid relying on `Unsafe` ([PR #15231](https://github.com/netty/netty/pull/15231)).
+Netty 4.2.2 and newer adds support for using `MemorySegment` APIs to avoid relying on `Unsafe`.
+The memory segment support comes in two variants:
+
+1. Using shared memory segment arenas. ([PR #15231](https://github.com/netty/netty/pull/15231))
+   * This mechanism does not require native access.
+   * However, due to JDK bugs, it can only be used from Java 25 onwards ([PR #15338](https://github.com/netty/netty/pull/15338))
+   * This mechanism is available since Netty 4.2.2.
+2. Linking directly to the system `malloc` and `free` functions. ([PR #15366](https://github.com/netty/netty/pull/15366))
+   * This mechanism is supported from Java 24 onwards, but it requires native access to be enabled.
+   * To enable native access, the JVM must be launched with this command line argument:
+   * `--enable-native-access=io.netty.common`
+   * This mechanism is available since Netty 4.2.3.
 
 ## What Netty uses Unsafe for
 
