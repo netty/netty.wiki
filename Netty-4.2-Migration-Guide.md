@@ -4,6 +4,55 @@ Netty 4.2 is largely backwards compatible with Netty 4.1, but there are a few ch
 
 From our (the Netty team) perspective, one of the biggest changes is that we are changing the minimum Java version requirement from Java 6 to Java 8. This upgrade is a big quality-of-life improvement for us, but it likely has no impact on anyone else because there are almost no regularly maintained Java projects left that still use Java versions older than Java 8.
 
+## Recommended upgrade process
+
+The following is the recommended process for upgrading systems to Netty 4.2, that we have developed from practical experience.
+The process described here is high-level and generic, to accommodate a wide range of systems.
+Please read through the other sections of this migration guide, for details and tips that may be relevant to your specific system.
+
+Before you begin, it is recommended that your systems use the dependency management best practices.
+Specifically, you should avoid shading as much as possible, since this process hides dependencies from dependency management tools like Maven and Gradle.
+You should also be using BOM files, such as `netty-bom`, to control your dependency versions.
+Following those practices will help you avoid ending up with a mix of versions at runtime.
+
+The Netty 4.2 upgrade may take multiple sprints and deployment cycles, depending on the size and complexity of your systems.
+Plan accordingly, to ensure you have the time and resources to see the project through to its completion.
+
+These are the recommended steps for upgrading to Netty 4.2:
+
+1. **Upgrade to the latest Netty 4.1.x.** \
+Before you begin upgrading to Netty 4.2, make sure your systems are working correctly with the latest 4.1.x version.
+2. **Ensure endpoint validation is explicitly configured for client TLS connections.** \
+In Netty 4.2, the default setting for endpoint validation (aka. hostname verification) changes.
+If you have TLS clients, make sure you explicitly configure endpoint validation to either _on_ (recommended) or _off_ (for niche use cases).
+The endpoint validation _must_ be configured using the [SslContextBuilder.endpointIdentificationAlgorithm(String)](https://netty.io/4.1/api/io/netty/handler/ssl/SslContextBuilder.html#endpointIdentificationAlgorithm-java.lang.String-) API that was added in Netty 4.1.112.
+3. **Repeat step 1 and 2 for all your dependencies.** \
+It is important to ensure that all the components of your system is using the same Netty version, and are all configuring endpoint validation correctly.
+First off, this avoids any surprises from older client libraries that configure endpoint validation incorrectly, and may as a result stop working after a Netty 4.2 upgrade.
+Secondly, Netty 4.1 and 4.2 cannot co-exist on the class path, so you need to ensure you do the upgrade in a single step.
+4. **Explicitly configure your system to use the pooled allocator.** \
+Netty 4.2 changes the default allocator to `adaptive`.
+To de-risk this change, it is recommended to first upgrade to 4.2 while explicitly configuring the pooled allocator, and then remove the allocator configuration as a second step.
+To explicitly configure the pooled allocator, set this system property: `io.netty.allocator.type=pooled`.
+5. **Deploy your system with the above changes and make sure it works.** \
+The changes described in the steps 1 through 4 can all be deployed in one go, with the caveat that you may have libraries and frameworks on their own upgrade and release cycle.
+At this point, your system is still running Netty 4.1, but you are now ready for the 4.2 upgrade.
+6. **Upgrade to the latest Netty 4.2.x, and deploy it.** \
+At this step, we just bump the Netty version to the last 4.2.x, and roll it out.
+Inspect your build and ensure that you have no Netty 4.1 dependencies left.
+As your build pipelines and deployments roll-out, watch out for errors related to endpoint validation in TLS clients, as this is the main risk for most systems.
+Once this is done and everything looks good, then you can choose to stop here if you are not interested in the `adaptive` allocator, otherwise you can proceed.
+7. **Switch to the adaptive allocator.** \
+The `adaptive` allocator is the new default, but it is not necessary the best choice for everyone.
+It will be better for some workloads, and worse for others.
+If you have a load-test or soak-test environment, try the `adaptive` allocator there first.
+Simply remove the `io.netty.allocator.type=pooled` system property that we added in step 4.
+If it looks good, then proceed with deploying the change through your environments to production, and watch out for heap and direct memory usage and GC activity as the changes rolls out.
+If you see a significant increase in memory usage from the `adaptive` allocator, feel free to obtain a flight recording using our [Netty Allocator Events.jfc](https://github.com/netty/netty/blob/4.2/microbench/src/main/resources/Netty%20Allocator%20Events.jfc) recording profile, and open an issue about it with a recording attached.
+If the `adaptive` allocator is performing poorly for your workload, you can simply stay with the `pooled` allocator while we work to make the `adaptive` allocator better.
+
+Following the above steps will give you a good chance at successfully upgrading to Netty 4.2, with few or no surprises.
+
 ## Compatibility highlights
 
 These are the most important compatibility breakages. The Netty team has done extensive validation testing of 4.2 in a number of large and high-profile projects, and these are the things that integrators are most likely to run into when upgrading their Netty dependencies from 4.1 to 4.2:
