@@ -26,15 +26,17 @@ Netty 4.2.0 and 4.2.1 take no special precautions, and produce warnings the same
 Netty 4.2.2 and newer adds support for using `MemorySegment` APIs to avoid relying on `Unsafe`.
 The memory segment support comes in two variants:
 
-1. Using shared memory segment arenas. ([PR #15231](https://github.com/netty/netty/pull/15231))
-   * This mechanism does not require native access.
-   * However, due to JDK bugs, it can only be used from Java 25 onwards ([PR #15338](https://github.com/netty/netty/pull/15338))
-   * This mechanism is available since Netty 4.2.2.
-2. Linking directly to the system `malloc` and `free` functions. ([PR #15366](https://github.com/netty/netty/pull/15366))
+1. **Preferred:** Linking directly to the system `malloc` and `free` functions. ([PR #15366](https://github.com/netty/netty/pull/15366))
    * This mechanism is supported from Java 24 onwards, but it requires native access to be enabled.
    * To enable native access, the JVM must be launched with this command line argument:
    * `--enable-native-access=io.netty.common`
    * This mechanism is available since Netty 4.2.3.
+   * This mechanism is the preferred way, because it has the least amount of overhead when allocating and deallocating.
+2. **Fallback:** Using shared memory segment arenas. ([PR #15231](https://github.com/netty/netty/pull/15231))
+   * This mechanism does not require native access.
+   * However, due to JDK bugs, it can only be used from Java 25 onwards ([PR #15338](https://github.com/netty/netty/pull/15338))
+   * This mechanism is available since Netty 4.2.2.
+   * This mechanism is the last resort fall-back because it does not require native access. However, releasing shared arenas is expensive because it involves thread-local handshakes (a cheaper form of safepoint) and JIT de-optimization.
 
 ## What Netty uses Unsafe for
 
