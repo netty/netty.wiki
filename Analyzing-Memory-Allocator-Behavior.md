@@ -24,6 +24,8 @@ Instead, these events must be explicitly enabled by the FlightRecorder profile b
 The Netty team has put together a FlightRecorder profile which includes _only_ the Netty allocator events, and disables all others.
 This profile can be downloaded here: https://github.com/netty/netty/blob/4.2/microbench/src/main/resources/Netty%20Allocator%20Events.jfc
 
+Using this profile also has the advantage that the produced recording can be shared publicly, as it will contain no personal or private information, and no intellectual property.
+
 Once the profile has been downloaded onto the system running your Netty application, you can obtain an allocation profile by running these commands:
 
 * Obtain the PID of the Netty application you wish to profile, using:
