@@ -17,12 +17,15 @@ If you are on Linux, you have to install the following packages:
 
 # apt-get install autoconf automake libtool make tar \
                   libaio-dev libssl-dev libapr1-dev \
-                  lksctp-tools
+                  lksctp-tools cmake ninja-build
 ```
+
+You also need to install a Rust toolchain, e.g. through `rustup`.
 
 Or if using MacOS:
 ```
-brew install autoconf automake libtool openssl
+brew install autoconf automake libtool cmake ninja rustup openssl
+rustup default stable
 ```
 
 And need to pay attention to the configuration of git.
