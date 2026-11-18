@@ -3,6 +3,26 @@ Java 24 integrated [JEP 498](https://openjdk.org/jeps/498) and started printing 
 Netty has historically been relying on these methods to more efficiently work with native (off-heap) memory.
 This means applications that use Netty, and run on Java 24 or greater, may see these warnings.
 
+## Recommended settings for Netty 4.2 on Java 25+
+
+On Java 25 and newer, Netty 4.2 does not use `sun.misc.Unsafe` by default. Grant Netty native access, so it can allocate and free direct memory with `malloc` and `free`:
+
+```
+--enable-native-access=ALL-UNNAMED
+```
+
+Use `--enable-native-access=io.netty.common` instead when Netty is on the module path. For an executable JAR started with `java -jar`, the manifest attribute `Enable-Native-Access: ALL-UNNAMED` does the same.
+
+If native access cannot be granted, set this instead:
+
+```
+-Dio.netty.ignoreExpensiveClean=true
+```
+
+Without native access, Netty falls back to shared memory segment arenas (see below). Since Netty 4.2.11 ([PR #16443](https://github.com/netty/netty/pull/16443)), unpooled direct buffers (e.g. from `UnpooledByteBufAllocator` or `Unpooled.directBuffer()`) do not free their native memory on `release()` in this mode; it is freed only after the GC collects the buffer. With a GC that runs rarely, such as SerialGC in a small container, memory keeps growing until the container is OOM-killed ([#16606](https://github.com/netty/netty/issues/16606)). `-Dio.netty.ignoreExpensiveClean=true` makes these buffers free their memory on `release()` again, at the cost of a thread-local handshake per release. GraalVM native images never use the `malloc`/`free` mechanism, so the same applies to them.
+
+Setting both is harmless: with native access granted, `io.netty.ignoreExpensiveClean` has no effect.
+
 ## Netty 4.1 and Unsafe
 
 To avoid these warnings being printed when using Netty 4.1, users have to explicitly allow Unsafe memory access using the following command line argument for the JVM:
